@@ -1,4 +1,5 @@
-This is done through the Admin UI (e.g. https://check-api.checkmedia.org/admin)
+This is done through the [Admin UI](https://check-api.checkmedia.org/admin):
+
 - [Create a new API key](https://check-api.checkmedia.org/admin/api_key/new) `/admin/api_key/new`
 - Make sure to choose a valid and appropriate expiration date
 - Note down the API key

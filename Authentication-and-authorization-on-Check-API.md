@@ -43,6 +43,3 @@ Please remember to replace `TOKEN` by the token you received.
 * WIP: [[Check Types, Queries and Mutations]]
 * WIP: [[Querying the database through Check API]]
 * WIP: [[API Reference]]
-
-***
-If you have issues or questions about using Check API, create a topic on [Discourse under category "Developer Support"](https://meedan.discourse.group/c/developer-support/5) and use tag `graphql` to get help.

@@ -7,7 +7,7 @@ Check API is the API service supporting [Check](https://checkmedia.org/) and the
 
 ## Authentication
 
-To communicate with CheckAPI you'll need a token. If you are a workspace owner [send us a message through the help balloon on Check](https://checkmedia.org) to create a Bot and receive an API key token for your workspace.
+To communicate with Check API you'll need a token. If you are a workspace owner [send us a message through the help balloon on Check](https://checkmedia.org) to create a Bot and receive an API key token for your workspace.
 
 The authentication token must be sent on header key `X-Check-Token` for all requests to the GraphQL endpoint: `https://check-api.checkmedia.org/api/graphql`.
 
@@ -26,7 +26,7 @@ Please remember to replace `TOKEN` by the token you received.
 
 The API key token is generated having `editor` permissions, authorizing the requestor to manage almost everything on your workspace scope.
 
-When authenticated, CheckAPI will identify the token and allow the requestor to retrieve and send data to your workspace.
+When authenticated, Check API will identify the token and allow the requestor to retrieve and send data to your workspace.
 
 To confirm which workspace your token have access to, you can send this query:
 

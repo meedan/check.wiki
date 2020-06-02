@@ -20,7 +20,7 @@ curl -X POST \
      --data '{ "query": "query { me { name } }" }' \
      https://check-api.checkmedia.org/api/graphql
 ```
-Please remember to replace `TOKEN` by the token you received.
+Please remember to replace `TOKEN` with the token you received.
 
 ## Authorization
 
@@ -28,16 +28,15 @@ The API key token is generated having `editor` permissions, authorizing the requ
 
 When authenticated, Check API will identify the token and allow the requestor to retrieve and send data to your workspace.
 
-To confirm which workspace your token have access to, you can send this query:
+To confirm which workspace(a) your token has access to, you can send this query:
 
 ```
 curl -X POST \
      -H 'X-Check-Token: TOKEN' \
      -H 'Content-Type: application/json' \
      --data '{ "query": "query { me { teams { edges { node { name } } } } }" }' \
-     http://localhost:3000/api/graphql
+     https://check-api.checkmedia.org/api/graphql
 ```
-Please remember to replace `TOKEN` by the token you received.
 
 ## Additional reading:
 * WIP: [[Check Types, Queries and Mutations]]

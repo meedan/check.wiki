@@ -14,7 +14,7 @@ To have access to the GraphQL interface:
 1. Open http://localhost:3000/graphiql
 1. Paste the token in "API Key" at the top of the page, then click "Set API Key" 
 
-After authenticating you can use the web interface to query CheckAPI and manage all the content your token allows you to access.
+After authenticating you can use the web interface to query Check API and manage all the content your token allows you to access.
 
 In the left pane you can add the queries and mutations using the autocomplete function. Just start typing and it will list some suggestions according to the data model. To start using, copy and paste the query below:
 
@@ -38,7 +38,7 @@ Clicking on the "play" button you'll get the response in the right pane. The res
 }
 ```
 
-By clicking on "Docs" on top right of the page you can see the documentation and browse the schema and its description. All the [[Types, Queries and Mutations]] are listed there. Use it as reference when describing a query.
+By clicking on "Docs" at the top right of the page you can see the documentation and browse the schema and its description. All the [[Types, Queries and Mutations]] are listed there. Use it as reference when describing a query.
 
 ## GraphQL query examples
 

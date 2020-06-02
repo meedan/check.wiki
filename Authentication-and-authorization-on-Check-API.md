@@ -38,7 +38,7 @@ curl -X POST \
      https://check-api.checkmedia.org/api/graphql
 ```
 
-## Additional reading:
+## Additional reading
 * WIP: [[Check Types, Queries and Mutations]]
 * WIP: [[Querying the database through Check API]]
 * WIP: [[API Reference]]

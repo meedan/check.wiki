@@ -28,7 +28,7 @@ The API key token is generated having `editor` permissions, authorizing the requ
 
 When authenticated, Check API will identify the token and allow the requestor to retrieve and send data to your workspace.
 
-To confirm which workspace(a) your token has access to, you can send this query:
+To confirm which workspace(s) your token has access to, you can send this query:
 
 ```
 curl -X POST \

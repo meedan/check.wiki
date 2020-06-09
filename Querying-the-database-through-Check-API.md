@@ -40,9 +40,12 @@ Clicking on the "play" button you'll get the response in the right pane. The res
 
 By clicking on "Docs" at the top right of the page you can see the documentation and browse the schema and its description. All the [[Types, Queries and Mutations]] are listed there. Use it as reference when describing a query.
 
-## Querying Check GraphQL in different languages
+## Other ways to query Check GraphQL
 
-TODO
+Using a command line tool, the format is: `curl -XPOST -H 'X-Check-Token: <API Key token>' -d "query=<query>" https://check-api.checkmedia.org/api/graphql`.
+
+The same query example as above:  
+`curl -XPOST -H 'X-Check-Token: <API Key token>' -d "query=query { about { name } }" https://check-api.checkmedia.org/api/graphql`
 
 ## Additional reading:
 * WIP: [[GraphQL query examples]]

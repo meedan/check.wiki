@@ -7,4 +7,4 @@
 
 **API Reference**
 - [API endpoints](https://github.com/meedan/check-api/blob/master/doc/api.md)
-- [GraphQL queries and mutations](https://github.com/meedan/check-api/blob/master/doc/graphql.md is the auto-generate)
+- [GraphQL queries and mutations](https://github.com/meedan/check-api/blob/master/doc/graphql.md)

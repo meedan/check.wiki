@@ -40,8 +40,10 @@ Clicking on the "play" button you'll get the response in the right pane. The res
 
 By clicking on "Docs" at the top right of the page you can see the documentation and browse the schema and its description. All the [[Types, Queries and Mutations]] are listed there. Use it as reference when describing a query.
 
-## GraphQL query examples
+## Querying Check GraphQL in different languages
 
 TODO
 
 ## Additional reading:
+* WIP: [[GraphQL query examples]]
+* WIP: [[API Reference]]

@@ -6,7 +6,7 @@ Check API data can be retrieved using GraphQL, a query language that returns onl
 
 ## GraphQL web interface
 
-Check API has a web interface where users can test GraphQL queries and mutations.
+Check API has a web interface where users can perform GraphQL queries and mutations and see their responses.
 
 If you are [[running Check locally]] an API key with the token `dev` is created by default. This token allows you to manage everything in your workspace.
 

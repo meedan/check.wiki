@@ -1,0 +1,402 @@
+**Please note that this page is a work in progress, with some content and links missing**
+
+_To know how to use the queries below, read about [[querying the database through Check API]]_
+***
+
+This is a list of common queries performed on Check API and its responses. Read the [Check API GraphQL reference](https://github.com/meedan/check-api/blob/master/doc/graphql.md) for additional information about the fields and operations available.
+
+## Get Team Information
+
+Get the teams that are associated with the token used in authentication and for each team returns the `name`, `slug` and `dbid`.
+
+__Query__
+
+```
+query {
+  me {
+    teams {
+      edges {
+        node {
+          name
+          slug
+          dbid
+        }
+      }
+    }
+  }
+}
+```
+
+__Response__
+
+```
+{
+  "data": {
+    "me": {
+      "teams": {
+        "edges": [
+          {
+            "node": {
+              "name": "Studio Ghibli",
+              "slug": "studio-ghibli",
+              "dbid": 3
+            }
+          },
+        ]
+      }
+    }
+  }
+}
+```
+## Get list of projects from a team
+
+List all projects under a team and returns the `title`, `id` and `dbid` for each of them.
+
+__Query__
+
+```
+query {
+  team(slug: "studio-ghibli") {
+    projects {
+      edges {
+        node {
+          title
+          id
+          dbid
+        }
+      }
+    }
+  }
+}
+```
+
+__Response__
+
+```
+{
+  "data": {
+    "team": {
+      "projects": {
+        "edges": [
+          {
+            "node": {
+              "title": "My Neighbor Totoro",
+              "id": "UHJvamVjdC82\n",
+              "dbid": 6
+            }
+          },
+          {
+            "node": {
+              "title": "Ponyo",
+              "id": "UHJvamVjdC8y\n",
+              "dbid": 2
+            }
+          },
+          {
+            "node": {
+              "title": "Princess Mononoke",
+              "id": "UHJvamVjdC81\n",
+              "dbid": 5
+            }
+          },
+          {
+            "node": {
+              "title": "Spirited Away",
+              "id": "UHJvamVjdC80\n",
+              "dbid": 4
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+```
+## Create a project in a team
+
+Using the team `dbid` from the first query as `id`, you can create a project under a team.
+
+__Query__
+
+```
+mutation {
+  createProject(input: {
+    clientMutationId: "1",
+    title: "The Cat Returns",
+    team_id: 3
+  }) {
+    project {
+      dbid
+    }
+  }
+}
+```
+__Response__
+
+```
+{
+  "data": {
+    "createProject": {
+      "project": {
+        "dbid": 12
+      }
+    }
+  }
+}
+```
+## Add new auto task to a team
+
+Using the team `dbid` from the first query as `id`, the query below adds a new auto task to a team and gets the updated list of auto tasks as response. The type inside add_auto_task can be `geolocation`, `datetime`, `free_text`, `single_choice`, `multiple_choice` or `image_upload`. For `free_text` and `single_choices`, an additional field options should exist inside add_auto_task, which is a JSON string with format `[{\"label\":\"Option A\"},{\"label\":\"Option B\"}]`.
+
+__Query__
+
+```
+mutation {
+ updateTeam(input: {
+    clientMutationId: "1",
+    id: "VGVhbS8z\n",
+    add_auto_task: "{
+      \"label\": \"Did you watch this movie?\",
+      \"type\": \"single_choice\",
+      \"description\": \"\",
+      \"options\": [{\"label\":\"Yes\"},{\"label\":\"No\"}]
+    }"
+  }) {
+    team {
+      team_tasks {
+        edges {
+          node {
+            label
+            description
+            options
+            type
+          }
+        }
+      }
+    }
+  }
+}
+```
+__Response__
+
+```
+{
+  "data": {
+    "updateTeam": {
+      "team": {
+        "team_tasks": {
+          "edges": [
+            {
+              "node": {
+                "label": "What's the name of the movie?",
+                "description": null,
+                "options": [],
+                "type": "free_text"
+              }
+            },
+            {
+              "node": {
+                "label": "Did you watch this movie?",
+                "description": "",
+                "options": [
+                  {
+                    "label": "Yes"
+                  },
+                  {
+                    "label": "No"
+                  }
+                ],
+                "type": "single_choice"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
+```
+## Get tasks created automatically for project items
+
+The auto tasks can be configured to be created only in specific projects. This query returns the tasks that will be created automatically when creating items in a project.
+To run the query and get the auto tasks you will need the project `dbid` (<a href="#get-list-of-projects-from-a-team">projects query example</a>) and the team `dbid` (<a href="#get-team-information">teams query example</a>). The values should be sent with this format: "<project dbid>,<team dbid>".
+
+__Query__
+
+```
+query {
+  project(ids: "4,3") {
+    auto_tasks
+  }
+}
+```
+
+__Response__
+
+```
+{
+  "data": {
+    "project": {
+      "auto_tasks": [
+        {
+          "id": 1,
+          "label": "What's the name of the movie?",
+          "task_type": "free_text",
+          "description": null,
+          "options": [],
+          "project_ids": [],
+          "mapping": null,
+          "required": true,
+          "team_id": 3,
+          "created_at": "2020-04-20T01:20:16.764Z",
+          "updated_at": "2020-04-20T01:20:16.764Z",
+          "json_schema": null,
+          "projects": [],
+          "type": "free_text"
+        },
+        {
+          "id": 6,
+          "label": "Did you watch this movie?",
+          "task_type": "single_choice",
+          "description": "",
+          "options": [
+            {
+              "label": "Yes"
+            },
+            {
+              "label": "No"
+            }
+          ],
+          "project_ids": [],
+          "mapping": null,
+          "required": false,
+          "team_id": 3,
+          "created_at": "2020-06-09T22:46:23.784Z",
+          "updated_at": "2020-06-09T22:46:23.784Z",
+          "json_schema": null,
+          "projects": [],
+          "type": "single_choice"
+        }
+      ]
+    }
+  }
+}
+```
+## Create an item
+
+You can add a link, a claim, a picture or a video to an existent project, optionally with responses to auto tasks. When answering the auto tasks, you should send the `slug` of the task to identify it
+
+### Create a link
+
+
+__Query__
+
+```
+mutation create { 
+  createProjectMedia(input: {
+    project_id: 4,
+    url: "https://en.wikipedia.org/wiki/Spirited_Away",
+    clientMutationId: "1",
+    set_tasks_responses: "{
+      \"what_s_the_name_of_the_movie\": \"Spirited Away\",
+      \"did_you_watch_this_movie\": \"Yes\"
+    }"
+  }) {
+    project_media {
+      title
+      dbid
+      id
+    }
+  }
+}
+```
+
+__Response__
+
+```
+{
+  "data": {
+    "createProjectMedia": {
+      "project_media": {
+        "title": "Spirited Away - Wikipedia",
+        "dbid": 108,
+        "id": "UHJvamVjdE1lZGlhLzEwOA==\n"
+      }
+    }
+  }
+}
+```
+
+### Create a claim
+
+You can add a link to an existent project and.
+
+__Query__
+
+```
+mutation create { 
+  createProjectMedia(input: {
+    project_id: 4,
+    quote: "Once you've met someone you never really forget them. It just takes a while for your memories to return.",
+    clientMutationId: "1"
+  }) {
+    project_media {
+      title
+      dbid
+      id
+    }
+  } 
+}
+
+```
+__Response__
+
+```
+{
+  "data": {
+    "createProjectMedia": {
+      "project_media": {
+        "title": "Once you've met someone you never really forget them. It just takes a while for your memories to return.",
+        "dbid": 107,
+        "id": "UHJvamVjdE1lZGlhLzEwNw==\n"
+      }
+    }
+  }
+}
+```
+## Updating an item
+
+We can update the title and description of an item. You'll need the project media `id`.
+
+__Query__
+
+```
+mutation {
+  updateProjectMedia(input: {
+    clientMutationId: "1",
+    id: "UHJvamVjdE1lZGlhLzEwOA==\n",
+    metadata: "{\"title\": \"Spirited Away\", \"description\":\"A Japanese animated fantasy film\"}"
+  }) {
+    project_media {
+      title
+      description
+    }
+  }
+}
+
+```
+__Response__
+
+```
+{
+  "data": {
+    "updateProjectMedia": {
+      "project_media": {
+        "title": "Spirited Away",
+        "description": "A Japanese animated fantasy film"
+      }
+    }
+  }
+}
+
+```

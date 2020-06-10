@@ -5,7 +5,7 @@ _To know how to use the queries below, read about [[querying the database throug
 
 This is a list of common queries performed on Check API and its responses. Read the [Check API GraphQL reference](https://github.com/meedan/check-api/blob/master/doc/graphql.md) for additional information about the fields and operations available.
 
-## Get Team Information
+## Get team information
 
 Get the teams that are associated with the token used in authentication and for each team returns the `name`, `slug` and `dbid`.
 

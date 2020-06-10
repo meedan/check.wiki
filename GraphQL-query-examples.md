@@ -366,13 +366,15 @@ __Response__
 ```
 ## Updating an item
 
-We can update the title and description of an item. You'll need the project media `id`.
+You can update the title and description of an item and change its project. You'll need the project media `id`.
+Please note the `metadata` field should be sent in JSON string format.
 
 __Query__
 
 ```
 mutation {
   updateProjectMedia(input: {
+    project_id: 4,
     clientMutationId: "1",
     id: "UHJvamVjdE1lZGlhLzEwOA==\n",
     metadata: "{\"title\": \"Spirited Away\", \"description\":\"A Japanese animated fantasy film\"}"
@@ -380,6 +382,7 @@ mutation {
     project_media {
       title
       description
+      project_id
     }
   }
 }
@@ -393,7 +396,8 @@ __Response__
     "updateProjectMedia": {
       "project_media": {
         "title": "Spirited Away",
-        "description": "A Japanese animated fantasy film"
+        "description": "A Japanese animated fantasy film",
+        "project_id": 4
       }
     }
   }

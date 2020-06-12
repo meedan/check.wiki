@@ -404,6 +404,93 @@ __Response__
 }
 
 ```
+## Create a task in a specific item
+
+In addition to being able to create tasks for teams and projects, you can create a task for a specific item. The available options are similar to <a href="##add-new-auto-task-to-a-team">adding new tasks</a>
+
+__Query__
+
+```
+mutation create {
+  createTask(input: {
+    label: "Do you recommend this movie?",
+    type: "single_choice",
+    description: "Tell us",
+    jsonoptions: "[{\"label\":\"Yes\"},{\"label\":\"No\"}]",
+    annotated_type: "ProjectMedia",
+    annotated_id: "108"
+  }) {
+    task {
+      label
+    }
+  }
+}
+```
+__Response__
+
+```
+{
+  "data": {
+    "createTask": {
+      "task": {
+        "label": "Do you recommend this movie?"
+      }
+    }
+  }
+}
+```
+## Get the tasks and responses from an item
+
+Sending the `dbid` of an item as `ids` you can request the tasks and the responses.
+
+__Query__
+
+```
+query {
+  project_media(ids: "108") {
+    tasks {
+      edges {
+        node {
+          label
+          first_response_value
+        }
+      }
+    }
+  }
+}
+```
+__Response__
+
+```
+{
+  "data": {
+    "project_media": {
+      "tasks": {
+        "edges": [
+          {
+            "node": {
+              "label": "Do you recommend this movie?",
+              "first_response_value": null
+            }
+          },
+          {
+            "node": {
+              "label": "What's the name of the movie?",
+              "first_response_value": "Spirited Away"
+            }
+          },
+          {
+            "node": {
+              "label": "Did you watch this movie?",
+              "first_response_value": "Yes"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+```
 
 ## Add a comment
 

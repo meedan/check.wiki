@@ -539,6 +539,163 @@ __Response__
 }
 ```
 
+## Get data from items
+
+### List items of a team
+
+With the `slug` or the `dbid` of a team you can get the projects and the data from project medias.
+
+__Query__
+
+```
+query {
+  team(id: 3) {
+    name
+    projects_count
+    projects(last: 3) {
+      edges {
+        node {
+          title
+          project_medias(first: 1) {
+            edges {
+              node {
+                type
+                title
+                picture
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+__Response__
+
+```
+{
+  "data": {
+    "team": {
+      "name": "Studio Ghibli",
+      "projects_count": 6,
+      "projects": {
+        "edges": [
+          {
+            "node": {
+              "title": "Spirited Away",
+              "project_medias": {
+                "edges": [
+                  {
+                    "node": {
+                      "type": "Link",
+                      "title": "Slackline-Tutorial: How to take nice Leashfalls on Highlines",
+                      "picture": "https://i.ytimg.com/vi/kQsrpDnOuKU/maxresdefault.jpg"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "node": {
+              "title": "The Cat Returns",
+              "project_medias": {
+                "edges": [
+                  {
+                    "node": {
+                      "type": "Link",
+                      "title": "The Cat Returns - Wikipedia",
+                      "picture": "https://upload.wikimedia.org/wikipedia/en/8/8e/Cat_Returns.jpg"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "node": {
+              "title": "The Tale of the Princess Kaguya",
+              "project_medias": {
+                "edges": [
+                  {
+                    "node": {
+                      "type": "Link",
+                      "title": "The Tale of the Princess Kaguya - Wikipedia",
+                      "picture": "https://upload.wikimedia.org/wikipedia/en/6/68/The_Tale_of_the_Princess_Kaguya_%28poster%29.jpg"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+```
+### List items of a project
+
+Sending the `dbid` of a project as `id` you can get the data from project medias. The query below is also returning the field `archived`, that has a boolean value and is `true` when the item is on trash and `false` otherwise
+
+__Query__
+
+```
+query {
+  project(id: "4") {
+    title
+    project_medias(first: 2) {
+      edges {
+        node {
+          archived
+          title
+          media {
+            picture
+            url
+          }
+        }
+      }
+    }
+  }
+}
+```
+__Response__
+
+```
+{
+  "data": {
+    "project": {
+      "title": "Spirited Away",
+      "project_medias": {
+        "edges": [
+          {
+            "node": {
+              "archived": true,
+              "title": "Spirited Away",
+              "media": {
+                "picture": "https://upload.wikimedia.org/wikipedia/en/d/db/Spirited_Away_Japanese_poster.png",
+                "url": "https://en.wikipedia.org/wiki/Spirited_Away"
+              }
+            }
+          },
+          {
+            "node": {
+              "archived": false,
+              "title": "Once you've met someone you never really forget them. It just takes a while for your memories to return.",
+              "media": {
+                "picture": "",
+                "url": null
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
 ## Add a tag to an item
 
 A tag can be added to an item sending the type `ProjectMedia` as `annotated_type` and the `dbid` as `annotated_id`

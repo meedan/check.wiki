@@ -695,6 +695,72 @@ __Response__
   }
 }
 ```
+### Log details of items
+
+On Check the log details are displayed on `Timeline`. When getting the data you can see the changes on field `object_changes_json` in JSON format.
+
+__Query__
+
+```
+query me {
+  project_media(ids: "108") {
+    title
+    log(last: 4) {
+      edges {
+        node {
+          event_type
+          object_changes_json
+          created_at
+        }
+      }
+    }
+  }
+}
+```
+__Response__
+
+```
+{
+  "data": {
+    "project_media": {
+      "title": "Spirited Away",
+      "log": {
+        "edges": [
+          {
+            "node": {
+              "event_type": "update_dynamicannotationfield",
+              "object_changes_json": "{\"value\":[\"--- undetermined\\n\",\"--- verified\\n\"]}",
+              "created_at": "1591989930"
+            }
+          },
+          {
+            "node": {
+              "event_type": "update_projectmedia",
+              "object_changes_json": "{\"archived\":[false,true]}",
+              "created_at": "1591994647"
+            }
+          },
+          {
+            "node": {
+              "event_type": "update_projectmedia",
+              "object_changes_json": "{\"archived\":[true,false]}",
+              "created_at": "1591994829"
+            }
+          },
+          {
+            "node": {
+              "event_type": "update_dynamicannotationfield",
+              "object_changes_json": "{\"value\":[\"--- '{\\\"title\\\":\\\"Spirited Away\\\",\\\"description\\\":\\\"A\\\"}'\\n\",\"--- '{\\\"title\\\":\\\"Spirited Away\\\",\\\"description\\\":\\\"A 2001 Japanese animated fantasy film\\n  written and directed by Hayao Miyazaki\\\"}'\\n\"],\"value_json\":[\"{\\\"title\\\":\\\"Spirited Away\\\",\\\"description\\\":\\\"A\\\"}\",\"{\\\"title\\\":\\\"Spirited Away\\\",\\\"description\\\":\\\"A 2001 Japanese animated fantasy film written and directed by Hayao Miyazaki\\\"}\"]}",
+              "created_at": "1591995024"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
 
 ## Add a tag to an item
 

@@ -7,7 +7,7 @@ This is a list of common queries performed on Check API and its responses. Read 
 
 ## Get team information
 
-Get the teams that are associated with the token used in authentication and for each team returns the `name`, `slug` and `dbid`.
+Get the teams that are associated with the token used in authentication and for each team returns the `name`, `slug` `id` and `dbid`.
 
 __Query__
 
@@ -20,6 +20,7 @@ query {
           name
           slug
           dbid
+          id
         }
       }
     }
@@ -39,7 +40,8 @@ __Response__
             "node": {
               "name": "Studio Ghibli",
               "slug": "studio-ghibli",
-              "dbid": 3
+              "dbid": 3,
+              "id": "VGVhbS8z\n"
             }
           },
         ]
@@ -146,7 +148,7 @@ __Response__
 ```
 ## Add new auto task to a team
 
-Using the team `dbid` from the first query as `id`, the query below adds a new auto task to a team and gets the updated list of auto tasks as response. The type inside add_auto_task can be `geolocation`, `datetime`, `free_text`, `single_choice`, `multiple_choice` or `image_upload`. For `free_text` and `single_choices`, an additional field options should exist inside add_auto_task, which is a JSON string with format `[{\"label\":\"Option A\"},{\"label\":\"Option B\"}]`.
+Using the team `id` from the first query, the query below adds a new auto task to a team and gets the updated list of auto tasks as response. The type inside add_auto_task can be `geolocation`, `datetime`, `free_text`, `single_choice`, `multiple_choice` or `image_upload`. For `free_text` and `single_choices`, an additional field options should exist inside add_auto_task, which is a JSON string with format `[{\"label\":\"Option A\"},{\"label\":\"Option B\"}]`.
 
 __Query__
 

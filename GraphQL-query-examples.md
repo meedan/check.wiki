@@ -364,7 +364,7 @@ __Response__
   }
 }
 ```
-## Updating an item
+## Update an item
 
 You can update the title and description of an item and change its project. You'll need the project media `id`.
 Please note the `metadata` field should be sent in JSON string format.
@@ -403,4 +403,214 @@ __Response__
   }
 }
 
+```
+
+## Add a comment
+
+You can add notes related to an item.
+
+### Comment on an item
+
+A comment can be added to an item sending the type `ProjectMedia` as `annotated_type` and the `dbid` as `annotated_id`
+
+__Query__
+
+```
+mutation {
+  createComment(input: {
+    clientMutationId: "1",
+    text: "A comment created on an item",
+    annotated_id: "108",
+    annotated_type: "ProjectMedia"
+  }) {
+    comment {
+      text
+    }
+  }
+}
+```
+__Response__
+
+```
+{
+  "data": {
+    "createComment": {
+      "comment": {
+        "text": "A comment created on an item"
+      }
+    }
+  }
+}
+```
+
+### Comment on a task
+
+A comment can also be added to an item sending the type `ProjectMedia` as `annotated_type` and the `dbid` as `annotated_id`
+
+__Query__
+
+```
+mutation {
+  createComment(input: {
+    clientMutationId: "1",
+    text: "A comment created on a task",
+    annotated_id: "698",
+    annotated_type: "Task"
+  }) {
+    comment {
+      text
+    }
+  }
+}
+```
+
+__Response__
+
+```
+{
+  "data": {
+    "createComment": {
+      "comment": {
+        "text": "A comment created on a task"
+      }
+    }
+  }
+}
+```
+
+## Search items
+
+You can search for items by sending the criteria. On the example below, we get the URL, tasks and task responses of all medias marked as verified and that belong to project with database id `4`.
+
+__Query__
+
+```
+query {
+  search(query: "{\"verification_status\":[\"verified\"],\"projects\":[\"4\"]}") {
+    medias(first: 1) {
+      edges {
+        node {
+          tasks(first: 1) {
+            edges {
+              node {
+                label
+                first_response_value
+              }
+            }
+          }
+          media {
+            url
+          }
+        }
+      }
+    }
+  }
+}
+```
+__Response__
+
+```
+{
+  "data": {
+    "search": {
+      "medias": {
+        "edges": [
+          {
+            "node": {
+              "tasks": {
+                "edges": [
+                  {
+                    "node": {
+                      "label": "What's the name of the movie?",
+                      "first_response_value": "Spirited Away"
+                    }
+                  }
+                ]
+              },
+              "media": {
+                "url": "https://en.wikipedia.org/wiki/Spirited_Away"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
+## Add a tag to an item
+
+A tag can be added to an item sending the type `ProjectMedia` as `annotated_type` and the `dbid` as `annotated_id`
+
+__Query__
+
+```
+mutation {
+  createTag(input:{
+    clientMutationId: "1",
+    tag: "character",
+    annotated_id: "27",
+    annotated_type: "ProjectMedia"
+  }) {
+    tagEdge {
+      node {
+        dbid
+        tag
+      }
+    }
+  }
+}
+```
+
+__Response__
+
+```
+{
+  "data": {
+    "createTag": {
+      "tagEdge": {
+        "node": {
+          "dbid": "740",
+          "tag": "1"
+        }
+      }
+    }
+  }
+}
+```
+
+## Add related item
+
+Items can be listed as secondary items of other items by adding them as related. In order to add a related item, you'll need the `id` of the child item and the `dbid` of the parent item, that should be sent as `related_to_id`.
+
+__Query__
+
+```
+mutation {
+  updateProjectMedia(input:{
+    clientMutationId: "1",
+    id:"UHJvamVjdE1lZGlhLzEwNw==\n",
+    related_to_id: 26
+  }) {
+    related_to {
+      dbid
+      title
+    }
+  }
+}
+```
+__Response__
+
+```
+{
+  "data": {
+    "updateProjectMedia": {
+      "related_to": {
+        "dbid": 26,
+        "title": "Zeniba"
+      }
+    }
+  }
+}
 ```

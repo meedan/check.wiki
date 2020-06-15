@@ -569,7 +569,11 @@ __Response__
 
 ## Search items
 
-You can search for items by sending the criteria. On the example below, we get the URL, tasks and task responses of all medias marked as verified and that belong to project with database id `4`.
+You can search for items by sending the criteria. 
+
+### Search by a specific status
+
+On the example below, we get the URL, tasks and task responses of all medias marked as verified and that belong to project with database id `4`.
 
 __Query__
 
@@ -619,6 +623,67 @@ __Response__
               "media": {
                 "url": "https://en.wikipedia.org/wiki/Spirited_Away"
               }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+```
+### Search by tags
+
+On the example below, we get the title, tags and last status of medias tagged with "a-tag" or "character".
+
+__Query__
+
+```
+query {
+  search(query: "{\"tags\": [\"a-tag\", \"character\"]}") {
+    medias(first: 1) {
+      edges {
+        node {
+          title
+          last_status
+          tags {
+            edges {
+              node {
+                tag_text
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+__Response__
+
+```
+{
+  "data": {
+    "search": {
+      "medias": {
+        "edges": [
+          {
+            "node": {
+              "last_status": "resolved",
+              "tags": {
+                "edges": [
+                  {
+                    "node": {
+                      "tag_text": "character"
+                    }
+                  },
+                  {
+                    "node": {
+                      "tag_text": "other-tag"
+                    }
+                  }
+                ]
+              },
+              "title": "Haku"
             }
           }
         ]

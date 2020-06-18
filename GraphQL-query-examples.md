@@ -1,3 +1,33 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Get team information](#get-team-information)
+- [Get list of projects from a team](#get-list-of-projects-from-a-team)
+- [Create a project in a team](#create-a-project-in-a-team)
+- [Add new auto task to a team](#add-new-auto-task-to-a-team)
+- [Get tasks created automatically for project items](#get-tasks-created-automatically-for-project-items)
+- [Create an item](#create-an-item)
+  - [Create a link](#create-a-link)
+  - [Create a claim](#create-a-claim)
+- [Update an item](#update-an-item)
+- [Get data from items](#get-data-from-items)
+  - [List items of a team](#list-items-of-a-team)
+  - [List items of a project](#list-items-of-a-project)
+- [Create a task in a specific item](#create-a-task-in-a-specific-item)
+- [Get the tasks and responses from an item](#get-the-tasks-and-responses-from-an-item)
+- [Add a comment](#add-a-comment)
+  - [Comment on an item](#comment-on-an-item)
+  - [Comment on a task](#comment-on-a-task)
+  - [Log details of items](#log-details-of-items)
+- [Add a tag to an item](#add-a-tag-to-an-item)
+- [Add related item](#add-related-item)
+- [Search items](#search-items)
+  - [Search by a specific status](#search-by-a-specific-status)
+  - [Search by tags](#search-by-tags)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 **Please note that this page is a work in progress, with some content and links missing**
 
 _To know how to use the queries below, read about [[querying the database through Check API]]_
@@ -294,7 +324,7 @@ You can add a link, a claim, a picture or a video to an existent project, option
 __Query__
 
 ```
-mutation create { 
+mutation create {
   createProjectMedia(input: {
     project_id: 4,
     url: "https://en.wikipedia.org/wiki/Spirited_Away",
@@ -336,7 +366,7 @@ You can add a link to an existent project and.
 __Query__
 
 ```
-mutation create { 
+mutation create {
   createProjectMedia(input: {
     project_id: 4,
     quote: "Once you've met someone you never really forget them. It just takes a while for your memories to return.",
@@ -347,7 +377,7 @@ mutation create {
       dbid
       id
     }
-  } 
+  }
 }
 
 ```
@@ -406,6 +436,165 @@ __Response__
 }
 
 ```
+
+## Get data from items
+
+### List items of a team
+
+With the `slug` or the `dbid` of a team you can get the projects and the data from project medias.
+
+__Query__
+
+```
+query {
+  team(id: 3) {
+    name
+    projects_count
+    projects(last: 3) {
+      edges {
+        node {
+          title
+          project_medias(first: 1) {
+            edges {
+              node {
+                type
+                title
+                picture
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+__Response__
+
+```
+{
+  "data": {
+    "team": {
+      "name": "Studio Ghibli",
+      "projects_count": 6,
+      "projects": {
+        "edges": [
+          {
+            "node": {
+              "title": "Spirited Away",
+              "project_medias": {
+                "edges": [
+                  {
+                    "node": {
+                      "type": "Link",
+                      "title": "Slackline-Tutorial: How to take nice Leashfalls on Highlines",
+                      "picture": "https://i.ytimg.com/vi/kQsrpDnOuKU/maxresdefault.jpg"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "node": {
+              "title": "The Cat Returns",
+              "project_medias": {
+                "edges": [
+                  {
+                    "node": {
+                      "type": "Link",
+                      "title": "The Cat Returns - Wikipedia",
+                      "picture": "https://upload.wikimedia.org/wikipedia/en/8/8e/Cat_Returns.jpg"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "node": {
+              "title": "The Tale of the Princess Kaguya",
+              "project_medias": {
+                "edges": [
+                  {
+                    "node": {
+                      "type": "Link",
+                      "title": "The Tale of the Princess Kaguya - Wikipedia",
+                      "picture": "https://upload.wikimedia.org/wikipedia/en/6/68/The_Tale_of_the_Princess_Kaguya_%28poster%29.jpg"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
+### List items of a project
+
+Sending the `dbid` of a project as `id` you can get the data from project medias. The query below is also returning the field `archived`, that has a boolean value and is `true` when the item is on trash and `false` otherwise
+
+__Query__
+
+```
+query {
+  project(id: "4") {
+    title
+    project_medias(first: 2) {
+      edges {
+        node {
+          archived
+          title
+          media {
+            picture
+            url
+          }
+        }
+      }
+    }
+  }
+}
+```
+__Response__
+
+```
+{
+  "data": {
+    "project": {
+      "title": "Spirited Away",
+      "project_medias": {
+        "edges": [
+          {
+            "node": {
+              "archived": true,
+              "title": "Spirited Away",
+              "media": {
+                "picture": "https://upload.wikimedia.org/wikipedia/en/d/db/Spirited_Away_Japanese_poster.png",
+                "url": "https://en.wikipedia.org/wiki/Spirited_Away"
+              }
+            }
+          },
+          {
+            "node": {
+              "archived": false,
+              "title": "Once you've met someone you never really forget them. It just takes a while for your memories to return.",
+              "media": {
+                "picture": "",
+                "url": null
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
 ## Create a task in a specific item
 
 In addition to being able to create tasks for teams and projects, you can create a task for a specific item. The available options are similar to <a href="##add-new-auto-task-to-a-team">adding new tasks</a>
@@ -567,288 +756,6 @@ __Response__
 }
 ```
 
-## Search items
-
-You can search for items by sending the criteria. 
-
-### Search by a specific status
-
-On the example below, we get the URL, tasks and task responses of all medias marked as verified and that belong to project with database id `4`.
-
-__Query__
-
-```
-query {
-  search(query: "{\"verification_status\":[\"verified\"],\"projects\":[\"4\"]}") {
-    medias(first: 1) {
-      edges {
-        node {
-          tasks(first: 1) {
-            edges {
-              node {
-                label
-                first_response_value
-              }
-            }
-          }
-          media {
-            url
-          }
-        }
-      }
-    }
-  }
-}
-```
-__Response__
-
-```
-{
-  "data": {
-    "search": {
-      "medias": {
-        "edges": [
-          {
-            "node": {
-              "tasks": {
-                "edges": [
-                  {
-                    "node": {
-                      "label": "What's the name of the movie?",
-                      "first_response_value": "Spirited Away"
-                    }
-                  }
-                ]
-              },
-              "media": {
-                "url": "https://en.wikipedia.org/wiki/Spirited_Away"
-              }
-            }
-          }
-        ]
-      }
-    }
-  }
-}
-```
-### Search by tags
-
-On the example below, we get the title, tags and last status of medias tagged with "a-tag" or "character".
-
-__Query__
-
-```
-query {
-  search(query: "{\"tags\": [\"a-tag\", \"character\"]}") {
-    medias(first: 1) {
-      edges {
-        node {
-          title
-          last_status
-          tags {
-            edges {
-              node {
-                tag_text
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-}
-```
-__Response__
-
-```
-{
-  "data": {
-    "search": {
-      "medias": {
-        "edges": [
-          {
-            "node": {
-              "last_status": "resolved",
-              "tags": {
-                "edges": [
-                  {
-                    "node": {
-                      "tag_text": "character"
-                    }
-                  },
-                  {
-                    "node": {
-                      "tag_text": "other-tag"
-                    }
-                  }
-                ]
-              },
-              "title": "Haku"
-            }
-          }
-        ]
-      }
-    }
-  }
-}
-```
-
-## Get data from items
-
-### List items of a team
-
-With the `slug` or the `dbid` of a team you can get the projects and the data from project medias.
-
-__Query__
-
-```
-query {
-  team(id: 3) {
-    name
-    projects_count
-    projects(last: 3) {
-      edges {
-        node {
-          title
-          project_medias(first: 1) {
-            edges {
-              node {
-                type
-                title
-                picture
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-}
-```
-__Response__
-
-```
-{
-  "data": {
-    "team": {
-      "name": "Studio Ghibli",
-      "projects_count": 6,
-      "projects": {
-        "edges": [
-          {
-            "node": {
-              "title": "Spirited Away",
-              "project_medias": {
-                "edges": [
-                  {
-                    "node": {
-                      "type": "Link",
-                      "title": "Slackline-Tutorial: How to take nice Leashfalls on Highlines",
-                      "picture": "https://i.ytimg.com/vi/kQsrpDnOuKU/maxresdefault.jpg"
-                    }
-                  }
-                ]
-              }
-            }
-          },
-          {
-            "node": {
-              "title": "The Cat Returns",
-              "project_medias": {
-                "edges": [
-                  {
-                    "node": {
-                      "type": "Link",
-                      "title": "The Cat Returns - Wikipedia",
-                      "picture": "https://upload.wikimedia.org/wikipedia/en/8/8e/Cat_Returns.jpg"
-                    }
-                  }
-                ]
-              }
-            }
-          },
-          {
-            "node": {
-              "title": "The Tale of the Princess Kaguya",
-              "project_medias": {
-                "edges": [
-                  {
-                    "node": {
-                      "type": "Link",
-                      "title": "The Tale of the Princess Kaguya - Wikipedia",
-                      "picture": "https://upload.wikimedia.org/wikipedia/en/6/68/The_Tale_of_the_Princess_Kaguya_%28poster%29.jpg"
-                    }
-                  }
-                ]
-              }
-            }
-          }
-        ]
-      }
-    }
-  }
-}
-```
-### List items of a project
-
-Sending the `dbid` of a project as `id` you can get the data from project medias. The query below is also returning the field `archived`, that has a boolean value and is `true` when the item is on trash and `false` otherwise
-
-__Query__
-
-```
-query {
-  project(id: "4") {
-    title
-    project_medias(first: 2) {
-      edges {
-        node {
-          archived
-          title
-          media {
-            picture
-            url
-          }
-        }
-      }
-    }
-  }
-}
-```
-__Response__
-
-```
-{
-  "data": {
-    "project": {
-      "title": "Spirited Away",
-      "project_medias": {
-        "edges": [
-          {
-            "node": {
-              "archived": true,
-              "title": "Spirited Away",
-              "media": {
-                "picture": "https://upload.wikimedia.org/wikipedia/en/d/db/Spirited_Away_Japanese_poster.png",
-                "url": "https://en.wikipedia.org/wiki/Spirited_Away"
-              }
-            }
-          },
-          {
-            "node": {
-              "archived": false,
-              "title": "Once you've met someone you never really forget them. It just takes a while for your memories to return.",
-              "media": {
-                "picture": "",
-                "url": null
-              }
-            }
-          }
-        ]
-      }
-    }
-  }
-}
-```
 ### Log details of items
 
 On Check the log details are displayed on `Timeline`. When getting the data you can see the changes on field `object_changes_json` in JSON format.
@@ -991,3 +898,131 @@ __Response__
   }
 }
 ```
+
+## Search items
+
+You can search for items by sending the criteria.
+
+### Search by a specific status
+
+On the example below, we get the URL, tasks and task responses of all medias marked as verified and that belong to project with database id `4`.
+
+__Query__
+
+```
+query {
+  search(query: "{\"verification_status\":[\"verified\"],\"projects\":[\"4\"]}") {
+    medias(first: 1) {
+      edges {
+        node {
+          tasks(first: 1) {
+            edges {
+              node {
+                label
+                first_response_value
+              }
+            }
+          }
+          media {
+            url
+          }
+        }
+      }
+    }
+  }
+}
+```
+__Response__
+
+```
+{
+  "data": {
+    "search": {
+      "medias": {
+        "edges": [
+          {
+            "node": {
+              "tasks": {
+                "edges": [
+                  {
+                    "node": {
+                      "label": "What's the name of the movie?",
+                      "first_response_value": "Spirited Away"
+                    }
+                  }
+                ]
+              },
+              "media": {
+                "url": "https://en.wikipedia.org/wiki/Spirited_Away"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+```
+### Search by tags
+
+On the example below, we get the title, tags and last status of medias tagged with "a-tag" or "character".
+
+__Query__
+
+```
+query {
+  search(query: "{\"tags\": [\"a-tag\", \"character\"]}") {
+    medias(first: 1) {
+      edges {
+        node {
+          title
+          last_status
+          tags {
+            edges {
+              node {
+                tag_text
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+__Response__
+
+```
+{
+  "data": {
+    "search": {
+      "medias": {
+        "edges": [
+          {
+            "node": {
+              "last_status": "resolved",
+              "tags": {
+                "edges": [
+                  {
+                    "node": {
+                      "tag_text": "character"
+                    }
+                  },
+                  {
+                    "node": {
+                      "tag_text": "other-tag"
+                    }
+                  }
+                ]
+              },
+              "title": "Haku"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
+

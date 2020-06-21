@@ -11,6 +11,8 @@
   - [Create a link](#create-a-link)
   - [Create a claim](#create-a-claim)
 - [Update an item](#update-an-item)
+  - [Update title, description and move to another project](#update-title-description-and-move-to-another-project)
+  - [Bulk send or restore trashed items](#bulk-send-or-restore-trashed-items)
 - [Get data from items](#get-data-from-items)
   - [List items of a team](#list-items-of-a-team)
   - [List items of a project](#list-items-of-a-project)
@@ -398,6 +400,9 @@ __Response__
 ```
 ## Update an item
 
+
+### Update title, description and move to another project
+
 You can update the title and description of an item and change its project. You'll need the project media `id`.
 Please note the `metadata` field should be sent in JSON string format.
 
@@ -435,6 +440,41 @@ __Response__
   }
 }
 
+```
+
+### Bulk send or restore trashed items
+
+It's possible to bulk send or restore trashed items using the mutation to update an item.
+An item is in the trash when the attribute `archived` is `true`. If you want to send the items to trash, the mutation must include `archived: 1`. If the goal is to restore the items from trash, must include `archived: 0`.
+The example below send the items listed on `ids` to trash.
+
+
+__Query__
+
+```
+mutation {
+  updateProjectMedia(input: {
+    clientMutationId: "1",
+    id: "UHJvamVjdE1lZGlhLzEwOA==\n",
+    ids: ["UHJvamVjdE1lZGlhLzEwOA==\n", "UHJvamVjdE1lZGlhLzEwNw==\n"],
+    archived: 1
+  }) { affectedIds }
+}
+
+```
+__Response__
+
+```
+{
+  "data": {
+    "updateProjectMedia": {
+      "affectedIds": [
+        "UHJvamVjdE1lZGlhLzEwOA==\n",
+        "UHJvamVjdE1lZGlhLzEwNw==\n"
+      ]
+    }
+  }
+}
 ```
 
 ## Get data from items

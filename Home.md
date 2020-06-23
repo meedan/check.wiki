@@ -1,13 +1,5 @@
-Welcome to Check!
+Welcome to Check, a platform for collaborative fact-checking and media annotation.
 
-This Wiki serves as documentation for developers who wish to hack on Check. For now, documentation is scattered among the following places:
+This wiki serves as a guide to developers who are interested to start coding on Check. This typically means interacting with the Check API, which is introduced in the next pages here.
 
-- The [README](/meedan/check/blob/develop/README.md) on this present repo.
-- Various READMEs on the repos of services that make up Check (linked from the local README).
-
-This Wiki will contain documentation that fits nowhere else:
-
-- An outline of Check development topics
-- Links to relevant documentation
-- Administration and development recipes
-- Useful code snippets
+To get started, it's best to understand the basics about Check's technical architecture, and to install it locally. You can find information about those topics [on this repo's README](https://github.com/meedan/check#check).

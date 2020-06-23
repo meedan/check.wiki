@@ -48,5 +48,6 @@ The same query example as above:
 `curl -XPOST -H 'X-Check-Token: <API Key token>' -d "query=query { about { name } }" https://check-api.checkmedia.org/api/graphql`
 
 ## Additional reading:
-* WIP: [[GraphQL query examples]]
-* WIP: [[API Reference]]
+* [[GraphQL query examples]]
+* [API endpoints](https://github.com/meedan/check-api/blob/master/doc/api.md)
+* [GraphQL queries and mutations](https://github.com/meedan/check-api/blob/master/doc/graphql.md)

@@ -8,7 +8,7 @@ Check API data can be retrieved using GraphQL, a query language that returns onl
 
 Check API has a web interface where users can perform GraphQL queries and mutations and see their responses.
 
-If you are [[running Check locally]] an API key with the token `dev` is created by default. This token allows you to manage everything in your workspace.
+If you are [running Check locally](https://github.com/meedan/check#quick-start) an API key with the token `dev` is created by default. This token allows you to manage everything in your workspace.
 
 To have access to the GraphQL interface:
 1. Open http://localhost:3000/graphiql

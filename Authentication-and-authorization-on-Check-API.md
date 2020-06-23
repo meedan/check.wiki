@@ -3,7 +3,7 @@
 _Before reading this, make sure you are familiar with [[Glossary of Check terms]]_
 ***
 
-Check API is the API service supporting [Check](https://checkmedia.org/) and the data is available through GraphQL queries.
+Check API is the API service supporting [Check](https://meedan.com/check) and the data is available through GraphQL queries.
 
 ## Authentication
 

@@ -32,7 +32,7 @@
 
 **Please note that this page is a work in progress, with some content and links missing**
 
-_To know how to use the queries below, read about [[querying the database through Check API]]_
+_To learn how to use the queries below, read about [[querying the database through Check API]]_
 ***
 
 This is a list of common queries performed on Check API and its responses. Read the [Check API GraphQL reference](https://github.com/meedan/check-api/blob/master/doc/graphql.md) for additional information about the fields and operations available.

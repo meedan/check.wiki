@@ -39,6 +39,5 @@ curl -X POST \
 ```
 
 ## Additional reading
-* WIP: [[Check Types, Queries and Mutations]]
-* WIP: [[Querying the database through Check API]]
-* WIP: [[API Reference]]
+* [[Check types, queries and mutations]]
+* [[Querying the database through Check API]]

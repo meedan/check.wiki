@@ -13,6 +13,9 @@
 - [Update an item](#update-an-item)
   - [Update title, description and move to another project](#update-title-description-and-move-to-another-project)
   - [Bulk send or restore trashed items](#bulk-send-or-restore-trashed-items)
+- [Delete items](#delete-items)
+  - [Delete one item](#delete-one-item)
+  - [Bulk delete items](#bulk-delete-items)
 - [Get data from items](#get-data-from-items)
   - [List items of a team](#list-items-of-a-team)
   - [List items of a project](#list-items-of-a-project)
@@ -400,7 +403,6 @@ __Response__
 ```
 ## Update an item
 
-
 ### Update title, description and move to another project
 
 You can update the title and description of an item and change its project. You'll need the project media `id`.
@@ -471,6 +473,67 @@ __Response__
       "affectedIds": [
         "UHJvamVjdE1lZGlhLzEwOA==\n",
         "UHJvamVjdE1lZGlhLzEwNw==\n"
+      ]
+    }
+  }
+}
+```
+
+## Delete items
+
+To not show items on your team you can [send items to trash](#bulk-send-or-restore-trashed-items) or delete them. After sending the queries to delete an item, the item will not be listed in any list, it will be completely removed from the team. 
+
+### Delete one item
+
+The example below delete the item on `id`.
+
+__Query__
+
+```
+mutation {
+  destroyProjectMedia(input: {
+    clientMutationId: "1", 
+    id: "UHJvamVjdE1lZGlhLzM4MDM2OQ==\n"
+  }) { deletedId }
+}
+```
+
+__Response__
+
+```
+{
+  "data": {
+    "destroyProjectMedia": {
+      "deletedId": "UHJvamVjdE1lZGlhLzM4MDM2OQ==\n"
+    }
+  }
+}
+```
+
+### Bulk delete items
+
+The example below delete the item listed on `ids`.
+
+__Query__
+
+```
+mutation {
+  destroyProjectMedia(input: {
+    clientMutationId: "1",
+    id: "UHJvamVjdE1lZGlhLzI5NTI2Ng==\n",
+    ids: ["UHJvamVjdE1lZGlhLzI5NTI2Ng==\n", "UHJvamVjdE1lZGlhLzE4Mjg0\n"]
+  }) { affectedIds }
+}
+```
+__Response__
+
+```
+{
+  "data": {
+    "destroyProjectMedia": {
+      "affectedIds": [
+        "UHJvamVjdE1lZGlhLzI5NTI2Ng==\n",
+        "UHJvamVjdE1lZGlhLzE4Mjg0\n"
       ]
     }
   }

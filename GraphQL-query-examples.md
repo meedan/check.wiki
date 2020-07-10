@@ -481,7 +481,7 @@ __Response__
 
 ## Delete items
 
-To not show items on your team you can [send items to trash](#bulk-send-or-restore-trashed-items) or delete them. After sending the queries to delete an item, the item will not be listed in any list, it will be completely removed from the team. 
+To not show items on your team you can [send items to trash](#bulk-send-or-restore-trashed-items) or delete them. After sending the queries to delete an item, it will not be listed in any list anymore. It will be completely removed from the team. 
 
 ### Delete one item
 

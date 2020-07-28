@@ -448,7 +448,6 @@ __Response__
 
 It's possible to bulk send or restore trashed items using the mutation to update an item.
 An item is in the trash when the attribute `archived` is `true`. If you want to send the items to trash, the mutation must include `archived: 1`. If the goal is to restore the items from trash, must include `archived: 0`.
-The example below send the items listed on `ids` to trash.
 
 
 __Query__
@@ -458,9 +457,8 @@ mutation {
   updateProjectMedia(input: {
     clientMutationId: "1",
     id: "UHJvamVjdE1lZGlhLzEwOA==\n",
-    ids: ["UHJvamVjdE1lZGlhLzEwOA==\n", "UHJvamVjdE1lZGlhLzEwNw==\n"],
     archived: 1
-  }) { affectedIds }
+  }) { affectedId }
 }
 
 ```
@@ -470,10 +468,7 @@ __Response__
 {
   "data": {
     "updateProjectMedia": {
-      "affectedIds": [
-        "UHJvamVjdE1lZGlhLzEwOA==\n",
-        "UHJvamVjdE1lZGlhLzEwNw==\n"
-      ]
+      "affectedId": "UHJvamVjdE1lZGlhLzEwOA==\n"
     }
   }
 }
@@ -520,9 +515,8 @@ __Query__
 mutation {
   destroyProjectMedia(input: {
     clientMutationId: "1",
-    id: "UHJvamVjdE1lZGlhLzI5NTI2Ng==\n",
-    ids: ["UHJvamVjdE1lZGlhLzI5NTI2Ng==\n", "UHJvamVjdE1lZGlhLzE4Mjg0\n"]
-  }) { affectedIds }
+    id: "UHJvamVjdE1lZGlhLzI5NTI2Ng==\n"
+  }) { deletedId }
 }
 ```
 __Response__
@@ -531,10 +525,7 @@ __Response__
 {
   "data": {
     "destroyProjectMedia": {
-      "affectedIds": [
-        "UHJvamVjdE1lZGlhLzI5NTI2Ng==\n",
-        "UHJvamVjdE1lZGlhLzE4Mjg0\n"
-      ]
+      "deletedId": "UHJvamVjdE1lZGlhLzI5NTI2Ng==\n"
     }
   }
 }

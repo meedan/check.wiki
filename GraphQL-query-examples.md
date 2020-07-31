@@ -25,7 +25,7 @@
   - [Comment on an item](#comment-on-an-item)
   - [Comment on a task](#comment-on-a-task)
 - [Get comments of an item](#get-comments-of-an-item)
-  - [Log details of items](#log-details-of-items)
+- [Log details of items](#log-details-of-items)
 - [Add a tag to an item](#add-a-tag-to-an-item)
 - [Add related item](#add-related-item)
 - [Search items](#search-items)
@@ -918,7 +918,7 @@ __Response__
 }
 ```
 
-### Log details of items
+## Log details of items
 
 On Check the log details are displayed on `Timeline`. When getting the data you can see the changes on field `object_changes_json` in JSON format.
 

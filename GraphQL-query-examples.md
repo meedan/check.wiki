@@ -30,6 +30,8 @@
 - [Search items](#search-items)
   - [Search by a specific status](#search-by-a-specific-status)
   - [Search by tags](#search-by-tags)
+- [List teams a user is related to](#list-teams-a-user-is-related-to)
+- [Update the relation between a team and a user](#update-the-relation-between-a-team-and-a-user)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -691,7 +693,7 @@ __Response__
 
 ## Create a task in a specific item
 
-In addition to being able to create tasks for teams and projects, you can create a task for a specific item. The available options are similar to <a href="##add-new-auto-task-to-a-team">adding new tasks</a>
+In addition to being able to create tasks for teams and projects, you can create a task for a specific item. The available options are similar to <a href="#add-new-auto-task-to-a-team">adding new tasks</a>
 
 __Query__
 
@@ -1119,4 +1121,124 @@ __Response__
 }
 ```
 
+## List teams a user is related to
+
+A `team_user` is a relation between a Team and a User on Check. On the example below, we get the list of team a user is related to and some fields: the `id` (used to update the relation), the team's name, the role and status the user has on the team.
+
+__Query__
+
+```
+query {
+  me {
+    team_users {
+      edges {
+        node {
+          id
+          team {
+            name
+          }
+          role
+          status
+        }
+      }
+    }
+  }
+}
+```
+__Response__
+
+```
+{
+  "data": {
+    "me": {
+      "team_users": {
+        "edges": [
+          {
+            "node": {
+              "id": "VGVhbVVzZXIvNjQ=\n",
+              "role": "journalist",
+              "status": "banned",
+              "team": {
+                "name": "Aardman Animations"
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "VGVhbVVzZXIvMTA4OA==\n",
+              "role": "contributor",
+              "status": "member",
+              "team": {
+                "name": "Laika"
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "VGVhbVVzZXIvOTU4\n",
+              "role": "owner",
+              "status": "member",
+              "team": {
+                "name": "Blue Sky Studios"
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "VGVhbVVzZXIvNDMzMg==\n",
+              "role": "editor",
+              "status": "member",
+              "team": {
+                "name": "Studio Ghibli"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
+## Update the relation between a team and a user
+
+To update the relation between a team and a user you will need the `team_user id` (<a href="#list-teams-a-user-is-related-to>adding new tasks">see how to get the id</a>).
+Each `team_user` has a role (owner, editor, journalist, contributor or annotator) and a status (member, requested, invited or banned) that grants the user specific permissions on the team.
+On the example below, we change the user's role to journalist.
+
+__Query__
+
+```
+mutation {
+  updateTeamUser(input: { clientMutationId: "1", id: "VGVhbVVzZXIvMTA4OA==\n", role: "journalist"}) {
+    team_user {
+      role
+      status
+      id
+      team {
+        name
+      }
+    }
+  }
+}
+```
+
+__Response__
+
+```
+{
+  "data": {
+    "updateTeamUser": {
+      "team_user": {
+        "id": "VGVhbVVzZXIvMTA4OA==\n",
+        "role": "journalist",
+        "status": "member",
+        "team": {
+          "name": "Laika"
+        }
+      }
+    }
+  }
+}
+```
 

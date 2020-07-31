@@ -24,6 +24,7 @@
 - [Add a comment](#add-a-comment)
   - [Comment on an item](#comment-on-an-item)
   - [Comment on a task](#comment-on-a-task)
+- [Get comments of an item](#get-comments-of-an-item)
   - [Log details of items](#log-details-of-items)
 - [Add a tag to an item](#add-a-tag-to-an-item)
 - [Add related item](#add-related-item)
@@ -846,6 +847,71 @@ __Response__
     "createComment": {
       "comment": {
         "text": "A comment created on a task"
+      }
+    }
+  }
+}
+```
+
+## Get comments of an item
+
+The comments of an item are saved as annotations and displayed in `Notes` tab. If you want to display the comments of an specific item, you need to send as argument `ids` the `dbid` (database id) of the item.
+The example below shows how to query the item with `dbid 123456` and get the comments and some details: the text added, the creation time as integer and the name of the user who added the comment.
+
+__Query__
+
+```
+query {
+  project_media(ids: "123456") {
+    annotations(annotation_type: "comment") {
+      edges {
+        node {
+          ... on Comment {
+            text
+            created_at
+            annotator {
+              user {
+                name
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+__Response__
+
+```
+{
+  "data": {
+    "project_media": {
+      "annotations": {
+        "edges": [
+          {
+            "node": {
+              "annotator": {
+                "user": {
+                  "name": "Totoro"
+                }
+              },
+              "created_at": "1596166712",
+              "text": "A comment created on an item"
+            }
+          },
+          {
+            "node": {
+              "annotator": {
+                "user": {
+                  "name": "Chihiro"
+                }
+              },
+              "created_at": "1596166481",
+              "text": "This is a very nice movie!"
+            }
+          }
+        ]
       }
     }
   }

@@ -7,7 +7,7 @@ Check API is the API service supporting [Check](https://meedan.com/check) and th
 
 ## Authentication
 
-To communicate with Check API you'll need a token. If you are a workspace owner [send us a message through the help balloon on Check](https://checkmedia.org) to create a Bot and receive an API key token for your workspace.
+To communicate with Check API you'll need a token. If you are a workspace owner [send us a message through Intercom (orange balloon) on Check](https://checkmedia.org) to create a Bot and receive an API key token for your workspace.
 
 The authentication token must be sent on header key `X-Check-Token` for all requests to the GraphQL endpoint: `https://check-api.checkmedia.org/api/graphql`.
 

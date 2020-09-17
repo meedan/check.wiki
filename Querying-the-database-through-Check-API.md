@@ -18,7 +18,7 @@ After authenticating you can use the web interface to query Check API and manage
 
 In the left pane you can add the queries and mutations using the autocomplete function. Just start typing and it will list some suggestions according to the data model. To start using, copy and paste the query below:
 
-```
+```graphql
 query {
   about {
     name
@@ -28,7 +28,7 @@ query {
 
 Clicking on the "play" button you'll get the response in the right pane. The response to the query above should be
 
-```
+```graphql
 {
   "data": {
     "about": {

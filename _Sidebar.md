@@ -3,11 +3,11 @@
 - [[Types, queries and mutations]]
 - [[Querying the database through Check API]]
 - [[GraphQL query examples]]
+- [[Creating bots for Check API]]
 
 **API Reference**
 - [API endpoints](https://github.com/meedan/check-api/blob/master/doc/api.md)
 - [GraphQL queries and mutations](https://github.com/meedan/check-api/blob/master/doc/graphql.md)
 
 ### Contributing
-- [[Creating bots for Check API]]
 - [[Coding Guidelines]]

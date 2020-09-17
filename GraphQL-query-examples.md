@@ -1,6 +1,13 @@
+**Please note that this page is a work in progress**
+
+_To learn how to use the queries below, read about [[querying the database through Check API]]_
+***
+
+This is a list of common queries performed on Check API and its responses. Read the [Check API GraphQL reference](https://github.com/meedan/check-api/blob/master/doc/graphql.md) for additional information about the fields and operations available.
+
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+**Table of Contents**  <!-- *generated with [DocToc](https://github.com/thlorenz/doctoc)* -->
 
 - [Get team information](#get-team-information)
 - [Get list of projects from a team](#get-list-of-projects-from-a-team)
@@ -36,20 +43,13 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-**Please note that this page is a work in progress, with some content and links missing**
-
-_To learn how to use the queries below, read about [[querying the database through Check API]]_
-***
-
-This is a list of common queries performed on Check API and its responses. Read the [Check API GraphQL reference](https://github.com/meedan/check-api/blob/master/doc/graphql.md) for additional information about the fields and operations available.
-
 ## Get team information
 
 Get the teams that are associated with the token used in authentication and for each team returns the `name`, `slug` `id` and `dbid`.
 
 __Query__
 
-```
+```graphql
 query {
   me {
     teams {
@@ -68,7 +68,7 @@ query {
 
 __Response__
 
-```
+```graphql
 {
   "data": {
     "me": {
@@ -94,7 +94,7 @@ List all projects under a team and returns the `title`, `id` and `dbid` for each
 
 __Query__
 
-```
+```graphql
 query {
   team(slug: "studio-ghibli") {
     projects {
@@ -112,7 +112,7 @@ query {
 
 __Response__
 
-```
+```graphql
 {
   "data": {
     "team": {
@@ -158,7 +158,7 @@ Using the team `dbid` from the first query as `id`, you can create a project und
 
 __Query__
 
-```
+```graphql
 mutation {
   createProject(input: {
     clientMutationId: "1",
@@ -173,7 +173,7 @@ mutation {
 ```
 __Response__
 
-```
+```graphql
 {
   "data": {
     "createProject": {
@@ -190,7 +190,7 @@ Using the team `id` from the first query, the query below adds a new auto task t
 
 __Query__
 
-```
+```graphql
 mutation {
  updateTeam(input: {
     clientMutationId: "1",
@@ -219,7 +219,7 @@ mutation {
 ```
 __Response__
 
-```
+```graphql
 {
   "data": {
     "updateTeam": {
@@ -263,7 +263,7 @@ To run the query and get the auto tasks you will need the project `dbid` (<a hre
 
 __Query__
 
-```
+```graphql
 query {
   project(ids: "4,3") {
     auto_tasks
@@ -273,7 +273,7 @@ query {
 
 __Response__
 
-```
+```graphql
 {
   "data": {
     "project": {
@@ -331,7 +331,7 @@ You can add a link, a claim, a picture or a video to an existent project, option
 
 __Query__
 
-```
+```graphql
 mutation create {
   createProjectMedia(input: {
     project_id: 4,
@@ -353,7 +353,7 @@ mutation create {
 
 __Response__
 
-```
+```graphql
 {
   "data": {
     "createProjectMedia": {
@@ -373,7 +373,7 @@ You can add a link to an existent project and.
 
 __Query__
 
-```
+```graphql
 mutation create {
   createProjectMedia(input: {
     project_id: 4,
@@ -391,7 +391,7 @@ mutation create {
 ```
 __Response__
 
-```
+```graphql
 {
   "data": {
     "createProjectMedia": {
@@ -413,7 +413,7 @@ Please note the `metadata` field should be sent in JSON string format.
 
 __Query__
 
-```
+```graphql
 mutation {
   updateProjectMedia(input: {
     project_id: 4,
@@ -432,7 +432,7 @@ mutation {
 ```
 __Response__
 
-```
+```graphql
 {
   "data": {
     "updateProjectMedia": {
@@ -455,7 +455,7 @@ An item is in the trash when the attribute `archived` is `true`. If you want to 
 
 __Query__
 
-```
+```graphql
 mutation {
   updateProjectMedia(input: {
     clientMutationId: "1",
@@ -467,7 +467,7 @@ mutation {
 ```
 __Response__
 
-```
+```graphql
 {
   "data": {
     "updateProjectMedia": {
@@ -487,7 +487,7 @@ The example below delete the item on `id`.
 
 __Query__
 
-```
+```graphql
 mutation {
   destroyProjectMedia(input: {
     clientMutationId: "1", 
@@ -498,7 +498,7 @@ mutation {
 
 __Response__
 
-```
+```graphql
 {
   "data": {
     "destroyProjectMedia": {
@@ -514,7 +514,7 @@ The example below delete the item listed on `ids`.
 
 __Query__
 
-```
+```graphql
 mutation {
   destroyProjectMedia(input: {
     clientMutationId: "1",
@@ -524,7 +524,7 @@ mutation {
 ```
 __Response__
 
-```
+```graphql
 {
   "data": {
     "destroyProjectMedia": {
@@ -542,7 +542,7 @@ With the `slug` or the `dbid` of a team you can get the projects and the data fr
 
 __Query__
 
-```
+```graphql
 query {
   team(id: 3) {
     name
@@ -568,7 +568,7 @@ query {
 ```
 __Response__
 
-```
+```graphql
 {
   "data": {
     "team": {
@@ -637,7 +637,7 @@ Sending the `dbid` of a project as `id` you can get the data from project medias
 
 __Query__
 
-```
+```graphql
 query {
   project(id: "4") {
     title
@@ -658,7 +658,7 @@ query {
 ```
 __Response__
 
-```
+```graphql
 {
   "data": {
     "project": {
@@ -698,7 +698,7 @@ In addition to being able to create tasks for teams and projects, you can create
 
 __Query__
 
-```
+```graphql
 mutation create {
   createTask(input: {
     label: "Do you recommend this movie?",
@@ -716,7 +716,7 @@ mutation create {
 ```
 __Response__
 
-```
+```graphql
 {
   "data": {
     "createTask": {
@@ -733,7 +733,7 @@ Sending the `dbid` of an item as `ids` you can request the tasks and the respons
 
 __Query__
 
-```
+```graphql
 query {
   project_media(ids: "108") {
     tasks {
@@ -749,7 +749,7 @@ query {
 ```
 __Response__
 
-```
+```graphql
 {
   "data": {
     "project_media": {
@@ -790,7 +790,7 @@ A comment can be added to an item sending the type `ProjectMedia` as `annotated_
 
 __Query__
 
-```
+```graphql
 mutation {
   createComment(input: {
     clientMutationId: "1",
@@ -806,7 +806,7 @@ mutation {
 ```
 __Response__
 
-```
+```graphql
 {
   "data": {
     "createComment": {
@@ -824,7 +824,7 @@ A comment can also be added to an item sending the type `ProjectMedia` as `annot
 
 __Query__
 
-```
+```graphql
 mutation {
   createComment(input: {
     clientMutationId: "1",
@@ -841,7 +841,7 @@ mutation {
 
 __Response__
 
-```
+```graphql
 {
   "data": {
     "createComment": {
@@ -860,7 +860,7 @@ The example below shows how to query the item with `dbid 123456` and get the com
 
 __Query__
 
-```
+```graphql
 query {
   project_media(ids: "123456") {
     annotations(annotation_type: "comment") {
@@ -883,7 +883,7 @@ query {
 ```
 __Response__
 
-```
+```graphql
 {
   "data": {
     "project_media": {
@@ -924,7 +924,7 @@ On Check the log details are displayed on `Timeline`. When getting the data you 
 
 __Query__
 
-```
+```graphql
 query me {
   project_media(ids: "108") {
     title
@@ -942,7 +942,7 @@ query me {
 ```
 __Response__
 
-```
+```graphql
 {
   "data": {
     "project_media": {
@@ -991,7 +991,7 @@ A tag can be added to an item sending the type `ProjectMedia` as `annotated_type
 
 __Query__
 
-```
+```graphql
 mutation {
   createTag(input:{
     clientMutationId: "1",
@@ -1011,7 +1011,7 @@ mutation {
 
 __Response__
 
-```
+```graphql
 {
   "data": {
     "createTag": {
@@ -1032,7 +1032,7 @@ Items can be listed as secondary items of other items by adding them as related.
 
 __Query__
 
-```
+```graphql
 mutation {
   updateProjectMedia(input:{
     clientMutationId: "1",
@@ -1048,7 +1048,7 @@ mutation {
 ```
 __Response__
 
-```
+```graphql
 {
   "data": {
     "updateProjectMedia": {
@@ -1071,7 +1071,7 @@ On the example below, we get the URL, tasks and task responses of all medias mar
 
 __Query__
 
-```
+```graphql
 query {
   search(query: "{\"verification_status\":[\"verified\"],\"projects\":[\"4\"]}") {
     medias(first: 1) {
@@ -1096,7 +1096,7 @@ query {
 ```
 __Response__
 
-```
+```graphql
 {
   "data": {
     "search": {
@@ -1131,7 +1131,7 @@ On the example below, we get the title, tags and last status of medias tagged wi
 
 __Query__
 
-```
+```graphql
 query {
   search(query: "{\"tags\": [\"a-tag\", \"character\"]}") {
     medias(first: 1) {
@@ -1154,7 +1154,7 @@ query {
 ```
 __Response__
 
-```
+```graphql
 {
   "data": {
     "search": {
@@ -1193,7 +1193,7 @@ A `team_user` is a relation between a Team and a User on Check. On the example b
 
 __Query__
 
-```
+```graphql
 query {
   me {
     team_users {
@@ -1213,7 +1213,7 @@ query {
 ```
 __Response__
 
-```
+```graphql
 {
   "data": {
     "me": {
@@ -1274,7 +1274,7 @@ On the example below, we change the user's role to journalist.
 
 __Query__
 
-```
+```graphql
 mutation {
   updateTeamUser(input: { clientMutationId: "1", id: "VGVhbVVzZXIvMTA4OA==\n", role: "journalist"}) {
     team_user {
@@ -1291,7 +1291,7 @@ mutation {
 
 __Response__
 
-```
+```graphql
 {
   "data": {
     "updateTeamUser": {

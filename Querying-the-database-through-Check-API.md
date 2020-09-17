@@ -42,10 +42,15 @@ By clicking on "Docs" at the top right of the page you can see the documentation
 
 ## Other ways to query Check GraphQL
 
-Using a command line tool, the format is: `curl -XPOST -H 'X-Check-Token: <API Key token>' -d "query=<query>" https://check-api.checkmedia.org/api/graphql?team=<your_team_slug>`.
+Using a command line tool, the format is:
+```bash
+curl -XPOST -H 'X-Check-Token: <API Key token>' -d "query=<query>" https://check-api.checkmedia.org/api/graphql?team=<your_team_slug>
+```
 
-The same query example as above:  
-`curl -XPOST -H 'X-Check-Token: <API Key token>' -d "query=query { about { name } }" https://check-api.checkmedia.org/api/graphql?team=<your_team_slug>`
+Including the same query example as above:  
+```bash
+curl -XPOST -H 'X-Check-Token: <API Key token>' -d "query=query { about { name } }" https://check-api.checkmedia.org/api/graphql?team=<your_team_slug>
+```
 
 ## Additional reading:
 * [[GraphQL query examples]]

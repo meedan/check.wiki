@@ -123,9 +123,9 @@ Create a file named `config.js` and add the Check API domain and the workspace-s
 ```node
 const config = {
   checkApiUrl: 'https://check-api.checkmedia.org',
-    checkApiAccessToken: <token>
-    };
-    module.exports = config;
+  checkApiAccessToken: <token>
+};
+module.exports = config;
 ```
 
 #### Define the build script

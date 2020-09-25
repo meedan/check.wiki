@@ -32,6 +32,7 @@ This is a list of common queries performed on Check API and its responses. Read 
   - [Comment on an item](#comment-on-an-item)
   - [Comment on a task](#comment-on-a-task)
 - [Get comments of an item](#get-comments-of-an-item)
+- [Get status details of an item](#get-status-details-of-an-item)
 - [Log details of items](#log-details-of-items)
 - [Add a tag to an item](#add-a-tag-to-an-item)
 - [Add related item](#add-related-item)
@@ -406,10 +407,9 @@ __Response__
 ```
 ## Update an item
 
-### Update title, description and move to another project
+### Move the item to another project
 
-You can update the title and description of an item and change its project. You'll need the project media `id`.
-Please note the `metadata` field should be sent in JSON string format.
+To change the project of an item you'll need the project media `id`.
 
 __Query__
 
@@ -418,8 +418,7 @@ mutation {
   updateProjectMedia(input: {
     project_id: 4,
     clientMutationId: "1",
-    id: "UHJvamVjdE1lZGlhLzEwOA==\n",
-    metadata: "{\"title\": \"Spirited Away\", \"description\":\"A Japanese animated fantasy film\"}"
+    id: "UHJvamVjdE1lZGlhLzEwOA==\n"
   }) {
     project_media {
       title
@@ -437,8 +436,6 @@ __Response__
   "data": {
     "updateProjectMedia": {
       "project_media": {
-        "title": "Spirited Away",
-        "description": "A Japanese animated fantasy film",
         "project_id": 4
       }
     }
@@ -472,6 +469,44 @@ __Response__
   "data": {
     "updateProjectMedia": {
       "affectedId": "UHJvamVjdE1lZGlhLzEwOA==\n"
+    }
+  }
+}
+```
+
+### Customize title and description if an item
+
+To customize the `title` and `description` displayed on analysis sidebar and report you'll need the `id` of the project_media's `last_status_obj`. Check [Get status details of an item](#get-status-details-of-an-item) to know how to get the `id`.
+The `title` and `description` are saved as annotation fields. Please note the `set_fields` field should be sent in JSON string format.
+
+The example below shows how to add a customized `title` and `description` on item that has the status with the `id` sent on input.
+
+__Query__
+
+```graphql
+mutation {
+  updateDynamic(input: {
+    id: "RHluYW1pYy83MDE1NTY1\n",
+    set_fields: "{ \"title\": \"Spirited Away\", \"content\": \"A 2001 Japanese animated fantasy film\" }"
+    clientMutationId: "1"
+  }) {
+    project_media {
+      title
+      description
+    }
+  }
+}
+```
+__Response__
+
+```graphql
+{
+  "data": {
+    "updateDynamic": {
+      "project_media": {
+        "description": "A 2001 Japanese animated fantasy film",
+        "title": "Spirited Away"
+      }
     }
   }
 }
@@ -855,7 +890,7 @@ __Response__
 
 ## Get comments of an item
 
-The comments of an item are saved as annotations and displayed in `Notes` tab. If you want to display the comments of an specific item, you need to send as argument `ids` the `dbid` (database id) of the item.
+The comments of an item are saved as annotations and displayed in `Notes` tab. If you want to display the comments of an specific item, you need to send the argument `ids` with the `dbid` (database id) of the item.
 The example below shows how to query the item with `dbid 123456` and get the comments and some details: the text added, the creation time as integer and the name of the user who added the comment.
 
 __Query__
@@ -913,6 +948,60 @@ __Response__
           }
         ]
       }
+    }
+  }
+}
+```
+
+## Get status details of an item
+
+The status of an item is a `dynamic` annotation. This annotation has fields for the verification status and for custom title and description. To display the last status details of an specific item, you need to send the argument `ids` with the `dbid` (database id) of the item.
+The example below shows how to query the item with `dbid 108` and get the last status `id`, `data` and `content` and get the `title` and `description` of the item.
+
+__Query__
+
+```graphql
+query {
+  project_media(ids: "108") {
+    last_status_obj {
+      id
+      data
+      content
+    }
+    title
+    description
+  }
+}
+```
+__Response__
+
+```graphql
+{
+  "data": {
+    "project_media": {
+      "last_status_obj": {
+        "content": "[{\"id\":1752,\"annotation_id\":1666,\"field_name\":\"verification_status_status\",\"annotation_type\":\"verification_status\",\"field_type\":\"select\",\"value\":\"in_progress\",\"value_json\":{},\"created_at\":\"2019-03-10T12:12:55.593Z\",\"updated_at\":\"2019-03-10T12:12:55.593Z\",\"formatted_value\":\"In progress\"}]",
+        "data": {
+          "fields": [
+            {
+              "annotation_id": 1666,
+              "annotation_type": "verification_status",
+              "created_at": "2019-03-10T12:12:55.593Z",
+              "field_name": "verification_status_status",
+              "field_type": "select",
+              "formatted_value": "In progress",
+              "id": 6939752,
+              "updated_at": "2019-03-10T12:12:55.593Z",
+              "value": "in_progress",
+              "value_json": {}
+            }
+          ],
+          "indexable": "in_progress"
+        },
+        "id": "RHluYW1pYy83MDE1NTY1\n"
+      },
+      "title": "Spirited Away - Wikipedia"
+      "description": "A Japanese animated fantasy film"
     }
   }
 }

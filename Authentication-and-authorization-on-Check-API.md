@@ -18,7 +18,7 @@ curl -X POST \
      -H 'X-Check-Token: TOKEN' \
      -H 'Content-Type: application/json' \
      --data '{ "query": "query { me { name } }" }' \
-     https://check-api.checkmedia.org/api/graphql
+     https://check-api.checkmedia.org/api/graphql?team=<your_team_slug>
 ```
 Please remember to replace `TOKEN` with the token you received.
 
@@ -35,7 +35,7 @@ curl -X POST \
      -H 'X-Check-Token: TOKEN' \
      -H 'Content-Type: application/json' \
      --data '{ "query": "query { me { teams { edges { node { name } } } } }" }' \
-     https://check-api.checkmedia.org/api/graphql
+     https://check-api.checkmedia.org/api/graphql?team=<your_team_slug>
 ```
 
 ## Additional reading

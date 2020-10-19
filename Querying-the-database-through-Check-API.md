@@ -4,6 +4,18 @@ _Before starting with queries, read about [[Authentication and authorization on 
 ***
 Check API data can be retrieved using GraphQL, a query language that returns only the data requested by the client and provides a full description of API data model. For those who are not familiar with GraphQL, this link can give an overview about how to query a GraphQL server: https://graphql.org/learn/queries/
 
+## Querying Check GraphQL
+
+Using a command line tool, the format is:
+```bash
+curl -XPOST -H 'X-Check-Token: <API Key token>' -d "query=<query>" https://check-api.checkmedia.org/api/graphql?team=<your_team_slug>
+```
+
+Including the same query example as above:  
+```bash
+curl -XPOST -H 'X-Check-Token: <API Key token>' -d "query=query { about { name } }" https://check-api.checkmedia.org/api/graphql?team=<your_team_slug>
+```
+
 ## GraphQL web interface
 
 Check API has a web interface where users can perform GraphQL queries and mutations and see their responses.
@@ -39,18 +51,6 @@ Clicking on the "play" button you'll get the response in the right pane. The res
 ```
 
 By clicking on "Docs" at the top right of the page you can see the documentation and browse the schema and its description. All the [[Types, Queries and Mutations]] are listed there. Use it as reference when describing a query.
-
-## Other ways to query Check GraphQL
-
-Using a command line tool, the format is:
-```bash
-curl -XPOST -H 'X-Check-Token: <API Key token>' -d "query=<query>" https://check-api.checkmedia.org/api/graphql?team=<your_team_slug>
-```
-
-Including the same query example as above:  
-```bash
-curl -XPOST -H 'X-Check-Token: <API Key token>' -d "query=query { about { name } }" https://check-api.checkmedia.org/api/graphql?team=<your_team_slug>
-```
 
 ## Additional reading:
 * [[GraphQL query examples]]

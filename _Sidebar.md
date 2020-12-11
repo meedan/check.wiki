@@ -1,6 +1,5 @@
 ### Check API
 - [[Authentication and authorization on Check API]]
-- [[Types, queries and mutations]]
 - [[Querying the database through Check API]]
 - [[GraphQL query examples]]
 - [[Creating bots for Check API]]

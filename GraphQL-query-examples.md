@@ -1217,13 +1217,77 @@ __Response__
 ```
 ### Search by tags
 
-On the example below, we get the title, tags and last status of medias tagged with "a-tag" or "character".
+#### Find items with any of the tags listed
+
+On the example below, we get the title, tags and last status of medias tagged with "a-tag" *OR* "character".
 
 __Query__
 
 ```graphql
 query {
   search(query: "{\"tags\": [\"a-tag\", \"character\"]}") {
+    medias(first: 1) {
+      edges {
+        node {
+          title
+          last_status
+          tags {
+            edges {
+              node {
+                tag_text
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+__Response__
+
+```graphql
+{
+  "data": {
+    "search": {
+      "medias": {
+        "edges": [
+          {
+            "node": {
+              "last_status": "resolved",
+              "tags": {
+                "edges": [
+                  {
+                    "node": {
+                      "tag_text": "character"
+                    }
+                  },
+                  {
+                    "node": {
+                      "tag_text": "other-tag"
+                    }
+                  }
+                ]
+              },
+              "title": "Haku"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
+#### Find items with all the tags listed
+
+On the example below, we get the title, tags and last status of medias tagged with "a-tag" *AND* "character".
+
+__Query__
+
+```graphql
+query {
+  search(query: "{\"tags\": [\"a-tag\", \"character\"],\"tags_operator\":\"and\"}") {
     medias(first: 1) {
       edges {
         node {

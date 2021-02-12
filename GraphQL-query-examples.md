@@ -326,7 +326,7 @@ __Response__
 ```
 ## Create an item
 
-You can add a link, a claim, a picture or a video to an existent project, optionally with responses to auto tasks. When answering the auto tasks, you should send the `slug` of the task to identify it
+You can add a link, a claim, a picture or a video to an existent project, optionally with responses to tasks and metadata fields. When answering them, you should send the `slug` of the task or metadata field in order to identify it. Optionally you can also send a `project_id` to identify the list in which the item should be created.
 
 ### Create a link
 
@@ -371,7 +371,7 @@ __Response__
 
 ### Create a claim
 
-You can add a link to an existent project and.
+Similar to the above.
 
 __Query__
 

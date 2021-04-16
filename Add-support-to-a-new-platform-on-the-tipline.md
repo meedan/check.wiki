@@ -1,6 +1,12 @@
 # Add support to a new platform on the tipline
 
-Check Tipline currently integrates with [Zendesk Sunshine Conversations, formerly Smooch](https://smooch.io). So, any platform supported by Smooch can be supported by Check. A few places in different components need to be changed in order to support a new platform.
+Check Tipline currently integrates with [Zendesk Sunshine Conversations, formerly Smooch](https://smooch.io). So, any platform supported by Smooch can be supported by Check. But it's important to be sure if these features are available for the new platform on Smooch:
+
+* Human-to-human conversation: Does the profile information in the channel created by the Smooch Slack integration for a given user contain any information that can uniquely identify that user (for example, a user ID or phone number)?
+* Report confirmation: Does the integration support the event `message:delivery:channel`?
+* 24 hours window: Does the integration support sending messages to users after 24 hours since their last message?
+
+A few places in different components need to be changed in order to support a new platform.
 
 ## Check API
 
@@ -14,6 +20,7 @@ Check Tipline currently integrates with [Zendesk Sunshine Conversations, formerl
 
 * Add a new `<SmoochBotIntegrationButton />` component for that integration in `src/app/components/team/SmoochBot/SmoochBotIntegrations.js`
 * Display the icon for requests that come through that integration, in `src/app/components/annotations/TiplineRequest.js`
+* Make sure that the user is able to advertise the tipline in the report visual card, in files `src/app/components/team/TeamReport/TeamReportComponent.js`, `src/app/components/media/ReportDesigner/ReportDesignerPreview.js` and `src/app/components/media/ReportDesigner/ReportDesignerImagePreview.js`
 
 ## Check Slack Bot
 

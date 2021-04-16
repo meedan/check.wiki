@@ -8,5 +8,8 @@
 - [API endpoints](https://github.com/meedan/check-api/blob/master/doc/api.md)
 - [GraphQL queries and mutations](https://github.com/meedan/check-api/blob/master/doc/graphql.md)
 
+### Extending
+- [[Add support to a new platform on the tipline]]
+
 ### Contributing
 - [[Coding Guidelines]]

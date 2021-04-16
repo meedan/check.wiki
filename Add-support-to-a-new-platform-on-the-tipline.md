@@ -13,7 +13,7 @@ A few places in different components need to be changed in order to support a ne
 * Add the identifier of the new integration to the constant `SUPPORTED_INTEGRATIONS` in `app/models/bot/smooch.rb`
 * Add the logic to get the user external identifier based on the plaform, to method `smooch_user_external_identifier` in `app/models/bot/smooch.rb`
 * Add the logic to match a Slack channel to a Smooch user in Check, to method `get_indentifier`, in `app/models/bot/smooch.rb`
-* Make sure that the user is able to advertise the tipline in the report visual card, by adding a value to a report setting... this can be done in `config/initializers/report_designer.rb`
+* Make sure that the user is able to advertise the tipline in the report visual card, by adding a value to a report setting... this can be done in `config/initializers/report_designer.rb` and `public/report-design-default-image-template.html`
 * If the service requires a special API endpoint to be called when a message is sent more than 24 hours since the last message from the user, add that logic to `check-api/app/models/concerns/smooch_resend.rb`
 
 ## Check Web

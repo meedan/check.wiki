@@ -17,8 +17,9 @@ After receiving your token you can validate the authentication with a simple que
 curl -X POST \
      -H 'X-Check-Token: TOKEN' \
      -H 'Content-Type: application/json' \
+     -H 'X-Check-Team: <your_team_slug>' \
      --data '{ "query": "query { me { name } }" }' \
-     https://check-api.checkmedia.org/api/graphql?team=<your_team_slug>
+     "https://check-api.checkmedia.org/api/graphql"
 ```
 Please remember to replace `TOKEN` with the token you received.
 

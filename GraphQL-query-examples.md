@@ -1074,6 +1074,67 @@ __Response__
 }
 ```
 
+## Get report content of an item
+
+The report of an item is a `dynamic` annotation with `annotation_type: report_design`. 
+The example below shows how to query the item with `dbid 110` and get the report `id`, `dbid` and `data` and get the `title` and `description` of the item.
+
+__Query__
+
+```graphql
+query {
+  project_media(ids: "110") {
+    title
+    description
+    annotation(annotation_type: "report_design") {
+      id
+      dbid
+      data
+    }
+  }
+}
+```
+__Response__
+
+```graphql
+{
+  "data": {
+    "project_media": {
+      "annotation": {
+        "data": {
+          "first_published": "1621627340",
+          "last_published": "1621627366",
+          "options": [
+            {
+              "description": "This summer's Olympics will go ahead even if Tokyo remains in a state of a emergency, says IOC vice-president John Coates.",
+              "headline": "State of emergency won't stop Games - IOC",
+              "image": "https://assets.checkmedia.org/medias/f98cee0dfe2f8e7acc12d258ec478d93/picture.jpg",
+              "introduction": "Regarding what you sent to us on {{query_date}}, we reached the conclusion that it is *{{status}}*.",
+              "language": "en",
+              "previous_published_status_label": "True",
+              "status_label": "True",
+              "text": "",
+              "theme_color": "#41b070",
+              "title": "",
+              "url": "meedan.com",
+              "use_introduction": true,
+              "use_text_message": false,
+              "use_visual_card": true,
+              "visual_card_url": "https://check-api-live.s3.eu-west-1.amazonaws.com/narcissus/screenshot-bf9fa222789763ff732e1724545e6f017c3357cd.png"
+            }
+          ],
+          "published_count": 1,
+          "state": "published"
+        },
+        "dbid": "9161120",
+        "id": "QW5ub3RhdGlvbi85MTYxMTIw\n"
+      },
+      "description": "This summer's Olympics will go ahead even if Tokyo remains in a state of a emergency, says IOC vice-president John Coates.",
+      "title": "State of emergency won't stop Games - IOC"
+    }
+  }
+}
+```
 
 ## Add a tag to an item
 

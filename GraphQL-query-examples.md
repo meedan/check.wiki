@@ -35,6 +35,7 @@ This is a list of common queries performed on Check API and its responses. Read 
 - [Get comments of an item](#get-comments-of-an-item)
 - [Get status details of an item](#get-status-details-of-an-item)
 - [Log details of items](#log-details-of-items)
+- [Get report content of an item](#get-report-content-of-an-item)
 - [Add a tag to an item](#add-a-tag-to-an-item)
 - [Add related item](#add-related-item)
 - [Search items](#search-items)

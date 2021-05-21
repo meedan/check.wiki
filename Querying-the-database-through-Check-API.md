@@ -8,12 +8,22 @@ Check API data can be retrieved using GraphQL, a query language that returns onl
 
 Using a command line tool, the format is:
 ```bash
-curl -XPOST -H 'X-Check-Token: <API Key token>' -d "query=<query>" https://check-api.checkmedia.org/api/graphql?team=<your_team_slug>
+curl -X POST \
+     -H 'X-Check-Token: TOKEN' \
+     -H 'Content-Type: application/json' \
+     -H 'X-Check-Team: <your_team_slug>' \
+     --data '<query>' \
+     "https://check-api.checkmedia.org/api/graphql"
 ```
 
 Including the same query example as above:  
 ```bash
-curl -XPOST -H 'X-Check-Token: <API Key token>' -d "query=query { about { name } }" https://check-api.checkmedia.org/api/graphql?team=<your_team_slug>
+curl -X POST \
+     -H 'X-Check-Token: TOKEN' \
+     -H 'Content-Type: application/json' \
+     -H 'X-Check-Team: <your_team_slug>' \
+     --data '{ "query": "query { about { name } }" }' \
+     "https://check-api.checkmedia.org/api/graphql"
 ```
 
 ## GraphQL web interface

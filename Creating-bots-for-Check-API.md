@@ -16,6 +16,7 @@ Bots can interact with Check API by subscribing to events and modifying the data
 - [Developing a bot](#developing-a-bot)
   - [Setup your bot](#setup-your-bot)
   - [Write the code](#write-the-code)
+  - [Generate ZIP file](#generate-zip-file)
 - [Deploying a bot to AWS Lambda](#deploying-a-bot-to-aws-lambda)
 - [Examples](#examples)
   - [YouTube Data Bot](#youtube-data-bot)
@@ -214,6 +215,13 @@ const replyToCheck = (pmid, team_slug, text, callback) => {
     callback(null);
   });
 };
+```
+### Generate ZIP file
+
+To generate the ZIP file to upload to AWS Lambda:
+
+```
+npm run-script build
 ```
 
 ## Deploying a bot to AWS Lambda

@@ -79,6 +79,8 @@ When you ask for a token please send:
 
 If you want a different permission to your bot, please inform that too.
 
+If you want to try it locally, please read [[Create Bots on Check]]
+
 #### Create a folder for your project
 
 ```console

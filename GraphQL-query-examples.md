@@ -41,6 +41,7 @@ This is a list of common queries performed on Check API and its responses. Read 
 - [Search items](#search-items)
   - [Search by a specific status](#search-by-a-specific-status)
   - [Search by tags](#search-by-tags)
+  - [Search by range](#search-by-range)
 - [List teams a user is related to](#list-teams-a-user-is-related-to)
 - [Update the relation between a team and a user](#update-the-relation-between-a-team-and-a-user)
 
@@ -1394,6 +1395,63 @@ __Response__
                 ]
               },
               "title": "Haku"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
+### Search by range
+
+#### Find items between date range
+
+Currently the items can be searched by 4 criteria related to date:
+  - `created_at`: the first time the item was added to Check
+  - `updated_at`: when the item was updated for the last time. The items are updated when annotating, commenting, changing status...
+  - `last_seen`: the last time the item was sent to Check
+  - `published_at`: the time an item was published
+
+The criteria must be sent on a key `range` and should include the `start_time` and `end_time` to define the range.
+
+On the example below, we get the title, url and last status of medias created between 2 dates.
+
+__Query__
+
+```graphql
+query {
+  search(query: "{\"range\":{\"created_at\":{\"start_time\":\"2021-06-17T07:00:00.000Z\",\"end_time\":\"2021-06-26T06:59:59.000Z\"}}}") {
+    medias {
+      edges {
+        node {
+          title
+          last_status
+          media {
+            url
+          }
+        }
+      }
+    }
+  }
+}
+```
+__Response__
+
+```graphql
+{
+  "data": {
+    "search": {
+      "medias": {
+        "edges": [
+          {
+            "node": {
+              "last_status": "resolved",
+              "media": {
+                "url": "https://en.wikipedia.org/wiki/Spirited_Away"
+              },
+              "title": "Spirited Away"
             }
           }
         ]

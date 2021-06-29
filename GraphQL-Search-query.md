@@ -20,6 +20,7 @@
 - [Filters combination](#filters-combination)
 - [Sorting options](#sorting-options)
 - [Search on similar items](#search-on-similar-items)
+- [Results pagination](#results-pagination)
 
 ## Definition
 
@@ -475,6 +476,28 @@ By default the query only searches on main items and not on items that are marke
 ```graphql
 query {
   search(query: "{\"keyword\":\"Spirited\",\"show_similar\":true}") {
+    number_of_results
+    medias {
+      edges {
+        node {
+          title
+          media {
+            url
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+## Results pagination
+
+By default the query returns 50 items. To return other amount of items you should include `\"eslimit\":<number_of_items>`. We advise you to use no more than the default value of 50 and use `\"eslimit\":<number_of_items_to_jump>` to get the items in batches.
+
+```graphql
+query {
+  search(query: "{\"keyword\":\"Spirited\",\"eslimit\":2,\"esoffset\":2}") {
     number_of_results
     medias {
       edges {

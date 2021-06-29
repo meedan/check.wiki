@@ -1,4 +1,4 @@
-# GraphQL Search query
+**Table of Contents**
 
 - [Definition](#definition)
 - [Supported filter parameters examples](#supported-filter-parameters-examples)

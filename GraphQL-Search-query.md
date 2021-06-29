@@ -18,6 +18,7 @@
   - [source](#source)
   - [team tasks](#team-tasks)
 - [Filters combination](#filters-combination)
+- [Sorting options](#sorting-options)
 
 ## Definition
 
@@ -406,6 +407,51 @@ The filter parameters listed here can be used together in a query. By default th
 ```graphql
 query {
   search(query: "{\"projects\":[\"427\",\"637\"],\"keyword\":\"Spirited\",\"operator\":\"AND\"}") {
+    number_of_results
+    medias {
+      edges {
+        node {
+          title
+          media {
+            url
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+## Sorting options
+
+The query accept `sort` and `sort_type` parameters to sort the results.
+
+`sort` can be:
+* `comment_count`: number of comments added to the item
+* `demand`: number of times the item was sent to Check
+* `last_seen`: last time the item was added
+* `media_published_at`: when the report was published
+* `published_at`: last time the item was published
+* `reaction_count`: number of reactions on social networks
+* `recent_activity`: last time the item was updated
+* `recent_added`: when the item was added for the first time
+* `related`: number of items linked where the item is the source (main)
+* `related_count`: number of items related where the item is source (main) or target (secondary)
+* `report_status`: group the items by report status and list them
+* `share_count`: number of times the item was shared on social netowrks
+* `status_index`: label of the verification status
+* `suggestions_count`: number of items suggested to be similar
+* `tags_as_sentence`: list of tags
+* `type_of_media`: group the items by type of media and list them
+* `title`: the item's title
+ 
+`sort_type` can be:
+* `asc`: to show the results in ascendant order
+* `desc`: to show the results in descendant order. This is the default sorting
+
+```graphql
+query {
+  search(query: "{\"keyword\":\"Spirited\",\"sort\":\"recent_added\",\"sort_type\":\"asc\"}") {
     number_of_results
     medias {
       edges {

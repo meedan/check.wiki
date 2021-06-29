@@ -2,6 +2,7 @@
 
 - [Definition](#definition)
 - [Supported filter parameters examples](#supported-filter-parameters-examples)
+  - [team](#team)
   - [projects](#projects)
   - [project groups](#project-groups)
   - [keyword](#keyword)
@@ -27,6 +28,29 @@ The `search` query returns medias that meet the filter parameters sent as argume
 The argument should be given like a JSON string: `"{\"keyword\":\"search keyword\"}"`
 
 ## Supported filter parameters examples
+
+### team
+
+The team in queries are also known as workspace on Check Web interface.
+Return all the items from the team sent on query. The search will return the items only if you have permission access to the team.
+
+```graphql
+query {
+  search(query: "{\"team-_id\":[\"248\"]}") {
+    number_of_results
+    medias {
+      edges {
+        node {
+          title
+          media {
+            url
+          }
+        }
+      }
+    }
+  }
+}
+```
 
 ### projects
 

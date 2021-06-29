@@ -19,6 +19,7 @@
   - [team tasks](#team-tasks)
 - [Filters combination](#filters-combination)
 - [Sorting options](#sorting-options)
+- [Search on similar items](#search-on-similar-items)
 
 ## Definition
 
@@ -452,6 +453,28 @@ The query accept `sort` and `sort_type` parameters to sort the results.
 ```graphql
 query {
   search(query: "{\"keyword\":\"Spirited\",\"sort\":\"recent_added\",\"sort_type\":\"asc\"}") {
+    number_of_results
+    medias {
+      edges {
+        node {
+          title
+          media {
+            url
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+## Search on similar items
+
+By default the query only searches on main items and not on items that are marked as similar of others. To search on secondary items too you should include `\"show_similar\":true`
+
+```graphql
+query {
+  search(query: "{\"keyword\":\"Spirited\",\"show_similar\":true}") {
     number_of_results
     medias {
       edges {

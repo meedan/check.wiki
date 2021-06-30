@@ -35,7 +35,7 @@ The argument should be given like a JSON string: `"{\"keyword\":\"search keyword
 ### team
 
 The team in queries are also known as workspace on Check Web interface.
-Return all the items from the team sent on query. The search will return the items only if you have permission access to the team.
+Return all the items from the team sent on query. The search will return the items only if you have permission access to the team. By default the team is the current team of the person or bot who made the request.
 
 ```graphql
 query {
@@ -282,6 +282,8 @@ Return the items of type sent on query. The type can be:
 
 If more than one media type is sent, the search will handle them as an *OR* and return the items with any of the types listed.
 
+By default all media types are sent: `claims`, `links`, `images`, `videos`, `audios` and `blank`.
+
 ```graphql
 query {
   search(query: "{\"show\":[\"images\",\"videos\"]}") {
@@ -404,11 +406,11 @@ query {
 
 ## Filters combination
 
-The filter parameters listed here can be used together in a query. By default the search will assume the operator `OR` and return the items that match any of the criteria. To search for items that match all the filters as operator `AND`, you should include `\"operator\":\"AND\"`
+The filter parameters listed here can be used together in a query. By default the search will assume the operator `AND` and return the items that match all the criteria. To search for items that match any of the filters as operator `OR`, you should include `\"operator\":\"OR\"`
 
 ```graphql
 query {
-  search(query: "{\"projects\":[\"427\",\"637\"],\"keyword\":\"Spirited\",\"operator\":\"AND\"}") {
+  search(query: "{\"projects\":[\"427\",\"637\"],\"keyword\":\"Spirited\",\"operator\":\"OR\"}") {
     number_of_results
     medias {
       edges {
@@ -449,7 +451,9 @@ The query accept `sort` and `sort_type` parameters to sort the results.
  
 `sort_type` can be:
 * `asc`: to show the results in ascendant order
-* `desc`: to show the results in descendant order. This is the default sorting
+* `desc`: to show the results in descendant order
+
+By default the `sort_type` is `desc` and `sort` is `last_seen` if tipline installed and `recent_added` otherwise.
 
 ```graphql
 query {
@@ -471,7 +475,9 @@ query {
 
 ## Search on similar items
 
-By default the query only searches on main items and not on items that are marked as similar of others. To search on secondary items too you should include `\"show_similar\":true`
+The search can be performed only on main items or include the items that are marked as similar of others. The query accepts the key `show_similar` to enable/disable the search on similar/secondary items.
+
+By default the key has value `false` and will search only on main items. To search on secondary items too you should include `\"show_similar\":true`
 
 ```graphql
 query {
@@ -493,7 +499,13 @@ query {
 
 ## Results pagination
 
-By default the query returns 50 items. To return other amount of items you should include `\"eslimit\":<number_of_items>`. We advise you to use no more than the default value of 50 and use `\"eslimit\":<number_of_items_to_jump>` to get the items in batches.
+The query accepts two keys to paginate the results:
+- `eslimit`: limit the number of items to be returned on results
+- `esoffset`: the (zero-based) offset of the first item in the result to return
+
+By default the `eslimit` is 50 and `esoffset` is 0, so the query returns 50 items starting from the first item that matches the query.
+
+To return other amount of items you should include `\"eslimit\":<number_of_items>`. We advise you to use no more than the default value of 50 and use `\"eslimit\":<number_of_items_to_jump>` to get the items in batches.
 
 ```graphql
 query {

@@ -39,7 +39,7 @@ Return all the items from the team sent on query. The search will return the ite
 
 ```graphql
 query {
-  search(query: "{\"team-_id\":[\"248\"]}") {
+  search(query: "{\"team_id\":[\"248\"]}") {
     number_of_results
     medias {
       edges {

@@ -22,6 +22,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
 **Table of Contents**  <!-- *generated with [DocToc](https://github.com/thlorenz/doctoc)* -->
 
 - [Get team information](#get-team-information)
+- [Get team tags](#get-team-tags)
 - [Get list of projects from a team](#get-list-of-projects-from-a-team)
 - [Create a project in a team](#create-a-project-in-a-team)
 - [Add new auto task to a team](#add-new-auto-task-to-a-team)
@@ -104,6 +105,57 @@ __Response__
   }
 }
 ```
+
+## Get team tags
+
+Get the list of tags present on a team.
+
+__Query__
+
+```graphql
+query {
+  team(slug: "studio-ghibli") {
+    tag_texts {
+      edges {
+        node {
+          text
+        }
+      }
+    }
+  }
+}
+```
+
+__Response__
+
+```graphql
+{
+  "data": {
+    "team": {
+      "tag_texts": {
+        "edges": [
+          {
+            "node": {
+              "text": "character"
+            }
+          },
+          {
+            "node": {
+              "text": "movie"
+            }
+          },
+          {
+            "node": {
+              "text": "music"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
 ## Get list of projects from a team
 
 List all projects under a team and returns the `title`, `id` and `dbid` for each of them.

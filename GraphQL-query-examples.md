@@ -24,6 +24,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
 - [Get team information](#get-team-information)
 - [Get team tags](#get-team-tags)
 - [Get list of projects from a team](#get-list-of-projects-from-a-team)
+- [Get list of status of a team](#get-list-of-status-of-a-team)
 - [Create a project in a team](#create-a-project-in-a-team)
 - [Add new auto task to a team](#add-new-auto-task-to-a-team)
 - [Get tasks created automatically for project items](#get-tasks-created-automatically-for-project-items)
@@ -220,6 +221,116 @@ __Response__
   }
 }
 ```
+
+## Get list of status of a team
+
+List all the possible status of a team. In the example below we also send `items_count` and `published_reports_count` with `true` to show the numbers of items and published reports with the status. By default they are `false` and the query will return only the status information.
+
+__Query__
+
+```graphql
+query {
+  team(slug: "studio-ghibli") {
+    verification_statuses(items_count: true, published_reports_count: true)
+  }
+}
+```
+
+__Response__
+
+```graphql
+{
+  "data": {
+    "team": {
+      "verification_statuses": {
+        "active": "in_progress",
+        "default": "undetermined",
+        "label": "Status",
+        "statuses": [
+          {
+            "id": "in_progress",
+            "items_count": 62,
+            "label": "Em Progresso",
+            "locales": {
+              "en": {
+                "description": "",
+                "label": "In Progress",
+                "message": "We started looking into that!"
+              },
+              "fr": {
+                "description": "",
+                "label": "en cours"
+              },
+              "pt": {
+                "description": "",
+                "label": "Em Progresso",
+                "message": "Começamos a investigar isso!"
+              }
+            },
+            "published_reports_count": 1,
+            "should_send_message": true,
+            "style": {
+              "color": "#ff864d"
+            }
+          },
+          {
+            "id": "verified",
+            "items_count": 219,
+            "label": "Verdadeiro",
+            "locales": {
+              "en": {
+                "description": "",
+                "label": "True"
+              },
+              "fr": {
+                "description": "",
+                "label": "Vrai"
+              },
+              "pt": {
+                "description": "",
+                "label": "Verdadeiro",
+                "message": ""
+              }
+            },
+            "published_reports_count": 75,
+            "should_send_message": false,
+            "style": {
+              "color": "#41b070"
+            }
+          },
+          {
+            "id": "misleading",
+            "items_count": 50,
+            "label": "Enganoso",
+            "locales": {
+              "en": {
+                "description": "",
+                "label": "Misleading"
+              },
+              "fr": {
+                "description": "",
+                "label": "Fallacieux"
+              },
+              "pt": {
+                "description": "",
+                "label": "Enganoso",
+                "message": ""
+              }
+            },
+            "published_reports_count": 27,
+            "style": {
+              "backgroundColor": "#fc52ff",
+              "borderColor": "#fc52ff",
+              "color": "#fc52ff"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
 ## Create a project in a team
 
 Using the team `dbid` from the first query as `id`, you can create a project under a team.

@@ -11,6 +11,7 @@ A few places in different components need to be changed in order to support a ne
 ## Check API
 
 * Add the identifier of the new integration to the constant `SUPPORTED_INTEGRATION_NAMES` in `app/models/bot/smooch.rb`
+* Add the identifier for the new integration to the `CheckChannels` in `lib/check_channels.rb`
 * Add the logic to get the user external identifier based on the plaform, to method `smooch_user_external_identifier` in `app/models/bot/smooch.rb`
 * Add the logic to match a Slack channel to a Smooch user in Check, to method `get_indentifier`, in `app/models/bot/smooch.rb`
 * Make sure that the user is able to advertise the tipline in the report visual card, by adding a value to a report setting... this can be done in `config/initializers/report_designer.rb` and `public/report-design-default-image-template.html`

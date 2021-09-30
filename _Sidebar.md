@@ -3,6 +3,7 @@
 - [[Querying the database through Check API]]
 - [[GraphQL query examples]]
 - [[Creating bots for Check API]]
+  - [[Create Bots on Check]]
 
 ### API Reference
 - [API endpoints](https://github.com/meedan/check-api/blob/master/doc/api.md)

@@ -21,7 +21,7 @@ bot_user.set_request_url = "<webhook>"
 bot_user.team_author_id = team.id
 bot_user.set_events = [{ event: 'publish_report', graphql: "data, project_media { title, dbid, status, report_status, media { quote, url }}" }]
 
-# If needed, add the headers to include when sending the notification
+# If needed, set the headers to include when sending the notification
 bot_user.set_headers = { 'X-Header' => 'ABCDEFG' }
 
 bot_user.save

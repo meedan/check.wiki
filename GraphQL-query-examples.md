@@ -31,6 +31,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
 - [Create an item](#create-an-item)
   - [Create a link](#create-a-link)
   - [Create a claim](#create-a-claim)
+  - [Create a link and answer team tasks](#create-a-link-and-answer-team-tasks)
 - [Update an item](#update-an-item)
   - [Move the item to another project](#move-the-item-to-another-project)
   - [Bulk send or restore trashed items](#bulk-send-or-restore-trashed-items)

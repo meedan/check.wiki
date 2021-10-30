@@ -516,9 +516,7 @@ mutation create {
     project_id: 4,
     url: "https://en.wikipedia.org/wiki/Spirited_Away",
     clientMutationId: "1",
-    set_tasks_responses: "{
-      \"what_s_the_name_of_the_movie\": \"Spirited Away\",
-      \"did_you_watch_this_movie\": \"Yes\"
+    set_tasks_responses: "{ \"what_s_the_name_of_the_movie\": \"Spirited Away\", \"did_you_watch_this_movie\": \"Yes\"
     }"
   }) {
     project_media {

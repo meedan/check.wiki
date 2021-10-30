@@ -435,18 +435,25 @@ __Response__
   }
 }
 ```
-## Get tasks created automatically for project items
+## Get metadata/annotations created automatically for items
 
-The auto tasks can be configured to be created only in specific projects. This query returns the tasks that will be created automatically when creating items in a project.
-To run the query and get the auto tasks you will need the project `dbid` (<a href="#get-list-of-projects-from-a-team">projects query example</a>) and the team `dbid` (<a href="#get-team-information">teams query example</a>). The values should be sent with this format: "<project dbid>,<team dbid>".
+The metadata/annotations created automatically when creating items are also called "team tasks". This query returns the tasks that will be created automatically when creating items in a team.
+The `fieldset` shows the type "metadata" or "tasks".
 
 __Query__
 
 ```graphql
 query {
-  project(ids: "4,3") {
-    auto_tasks
-  }
+  team {
+    team_tasks {
+      edges {
+        node {
+          label
+          fieldset
+        }
+      }
+    }
+  } 
 }
 ```
 
@@ -505,8 +512,8 @@ __Response__
 
 You can add a link, a claim, a picture or a video to an existent project, optionally with responses to tasks and metadata fields. When answering them, you should send the `slug` of the task or metadata field in order to identify it. Optionally you can also send a `project_id` to identify the list in which the item should be created.
 
-### Create a link
 
+### Create a link
 
 __Query__
 
@@ -515,9 +522,7 @@ mutation create {
   createProjectMedia(input: {
     project_id: 4,
     url: "https://en.wikipedia.org/wiki/Spirited_Away",
-    clientMutationId: "1",
-    set_tasks_responses: "{ \"what_s_the_name_of_the_movie\": \"Spirited Away\", \"did_you_watch_this_movie\": \"Yes\"
-    }"
+    clientMutationId: "1"
   }) {
     project_media {
       title
@@ -581,6 +586,48 @@ __Response__
   }
 }
 ```
+### Create a link and answer team tasks
+
+The example below creates an item and answers some team tasks.
+The format to send the tasks response is `set_tasks_responses = { task_slug (string) => response (string) }`, where:
+- `task_slug` is the slug of a task label. Example: `What's the name of the movie` will be `what_s_the_name_of_the_movie`
+- `response` is the task answer
+To see the available team tasks and labels, see <a href="#get-tasks-created-automatically-for-project-items">how to get metadata/annotations created automatically for items</a>
+
+__Query__
+
+```graphql
+mutation create {
+  createProjectMedia(input: {
+    url: "https://en.wikipedia.org/wiki/Spirited_Away",
+    clientMutationId: "1",
+    set_tasks_responses: "{ \"what_s_the_name_of_the_movie\": \"Spirited Away\", \"did_you_watch_this_movie\": \"Yes\" }"
+  }) {
+    project_media {
+      title
+      dbid
+      id
+    }
+  }
+}
+```
+
+__Response__
+
+```graphql
+{
+  "data": {
+    "createProjectMedia": {
+      "project_media": {
+        "title": "Spirited Away - Wikipedia",
+        "dbid": 108,
+        "id": "UHJvamVjdE1lZGlhLzEwOA==\n"
+      }
+    }
+  }
+}
+```
+
 ## Update an item
 
 ### Move the item to another project

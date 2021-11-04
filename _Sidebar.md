@@ -2,6 +2,7 @@
 - [[Authentication and authorization on Check API]]
 - [[Querying the database through Check API]]
 - [[GraphQL query examples]]
+- [[GraphQL Search query]]
 - [[Creating bots for Check API]]
   - [[Create Bots on Check]]
 

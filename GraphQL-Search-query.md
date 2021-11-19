@@ -1,6 +1,14 @@
-**Table of Contents**
+_Before starting with the search query, read about [[Querying the database through Check API]]_
+***
 
-- [Definition](#definition)
+## The search query
+
+`search(query: String!): CheckSearch`
+
+The `search` query returns medias that meet the filter parameters sent as argument.
+
+The argument should be given like a JSON string: `"{\"keyword\":\"search keyword\"}"`
+
 - [Supported filter parameters examples](#supported-filter-parameters-examples)
   - [team](#team)
   - [projects](#projects)
@@ -21,16 +29,11 @@
 - [Sorting options](#sorting-options)
 - [Search on similar items](#search-on-similar-items)
 - [Results pagination](#results-pagination)
-
-## Definition
-
-`search(query: String!): CheckSearch`
-
-The `search` query returns medias that meet the filter parameters sent as argument.
-
-The argument should be given like a JSON string: `"{\"keyword\":\"search keyword\"}"`
+- [Escaping characters on queries](#escaping-characters-on-queries)
 
 ## Supported filter parameters examples
+
+These are the parameters that can be used to filter the results.
 
 ### team
 
@@ -524,3 +527,42 @@ query {
   }
 }
 ```
+## Escaping characters on queries
+
+The examples listed above shows the query when using a GraphQL interface to send the requests.
+
+If you are sending the requests using a programming language or `cURL` you need to escape the query content. Escaping is language dependent and so you'll need to see how it works for the language you are using. 
+
+These examples show how to send the request to get the number of items (medias) of a team and the title and description of one item. Both requests will return the same data.
+
+The first example can be used in a GraphQL interface and the second example escapes the characters to be used on a `cURL` request. The same escaping idea can be adapted to use the others filter parameters.
+
+**GraphQL interface**
+
+```graphql
+query {
+  search(query: "{\"team_id\":[\"2\"],\"eslimit\":1}") {
+    number_of_results
+    medias {
+      edges {
+        node {
+          title
+          description
+        }
+      }
+    }
+  }
+}
+```
+
+**cURL request**
+
+```bash
+curl 'https://check-api.checkmedia.org/api/graphql' \
+  -H 'X-Check-Token: TOKEN' \
+  -H 'X-Check-Team: <your_team_slug>' \
+  -H 'Content-Type: application/json' \
+  --data-raw '{"query":"query { search(query: \"{\\\"team_id\\\":[\\\"2\\\"],\\\"eslimit\\\":1}\") { number_of_results medias { edges { node { title description } } } } }"}'
+```
+
+If you are using GQL (a GraphQL client for Python 3.6+) you should read [Escaping special characters in JSON queries](https://meedan.discourse.group/t/escaping-special-characters-in-json-queries/45/2)

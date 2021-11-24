@@ -26,9 +26,10 @@ bot_user.set_headers = { 'X-Header' => 'ABCDEFG' }
 
 bot_user.save
 
-# Add Bot as editor of the Team
-tu = TeamUser.new team: team, user: bot_user
-tu.role = 'editor'
-tu.status = 'member'
-tu.save
+# A TeamBotInstallation will be created automatically adding the bot to the team with the role `contributor`
+# Change the Bot's role to `editor` or `admin` of the Team to give more permissions to manage your workspace
+team_bot_installation = TeamBotInstallation.find_by team: team, user: bot_user
+team_bot_installation.role = 'editor'  # or 'admin'
+team_bot_installation.status = 'member'
+team_bot_installation.save
 ```

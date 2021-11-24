@@ -451,6 +451,11 @@ query {
         node {
           label
           fieldset
+          description
+          options
+          type
+          project_ids
+          required
         }
       }
     }
@@ -463,48 +468,41 @@ __Response__
 ```graphql
 {
   "data": {
-    "project": {
-      "auto_tasks": [
-        {
-          "id": 1,
-          "label": "What's the name of the movie?",
-          "task_type": "free_text",
-          "description": null,
-          "options": [],
-          "project_ids": [],
-          "mapping": null,
-          "required": true,
-          "team_id": 3,
-          "created_at": "2020-04-20T01:20:16.764Z",
-          "updated_at": "2020-04-20T01:20:16.764Z",
-          "json_schema": null,
-          "projects": [],
-          "type": "free_text"
-        },
-        {
-          "id": 6,
-          "label": "Did you watch this movie?",
-          "task_type": "single_choice",
-          "description": "",
-          "options": [
-            {
-              "label": "Yes"
-            },
-            {
-              "label": "No"
+    "team": {
+      "team_task": {
+        "edges": [
+          {
+            "node": {
+              "label": "What's the name of the movie?",
+              "fieldset": "tasks",
+              "description": null,
+              "options": [],
+              "type": "free_text",
+              "project_ids": [],
+              "required": true,
+              "json_schema": null
             }
-          ],
-          "project_ids": [],
-          "mapping": null,
-          "required": false,
-          "team_id": 3,
-          "created_at": "2020-06-09T22:46:23.784Z",
-          "updated_at": "2020-06-09T22:46:23.784Z",
-          "json_schema": null,
-          "projects": [],
-          "type": "single_choice"
-        }
-      ]
+          },
+          {
+            "node": {
+              "label": "Did you watch this movie?",
+              "fieldset": "metadata",
+              "description": "",
+              "options": [
+                {
+                  "label": "Yes"
+                },
+                {
+                  "label": "No"
+                }
+              ],
+              "type": "single_choice",
+              "project_ids": [],
+              "required": false,
+              "json_schema": null
+            }
+          }
+       ]
     }
   }
 }

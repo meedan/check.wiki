@@ -33,7 +33,7 @@ This is the basic steps a bot will take when interacting with Check API.
 
 The bot should define the events it will listen to. When an action occurs on your workspace and your bot is listening to the related event, Check API will make an HTTP POST request to the the webhook URL with the event data information. The webhook URL is configured on your bot.
 
-Your bot can subscribe to creation and updates of `project_media`, `source` and `annotations`.
+Your bot can subscribe to creation and updates of `project_media`, `source` and `annotations`. The exact list of events can be accessed through Check API Rails console by calling `BotUser::EVENTS`.
 
 ### Execute something
 

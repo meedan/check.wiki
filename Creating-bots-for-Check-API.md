@@ -13,7 +13,6 @@ Bots can interact with Check API by subscribing to events and modifying the data
   - [Listen to events](#listen-to-events)
   - [Execute something](#execute-something)
   - [Respond to Check API](#respond-to-check-api)
-  - [Bots that run lengthy tasks](#bots-that-run-lengthy-tasks)
 - [Developing a bot](#developing-a-bot)
   - [Setup your bot](#setup-your-bot)
   - [Write the code](#write-the-code)
@@ -57,10 +56,6 @@ The bot can call a GraphQL mutation and change its workspace. The bot can edit l
 Check will identify the requests with the token and all the content added by your bot will have the bot name as the author.
 
 To know how to get an API key token for your bot see [how to get an authentication token](#get-an-authentication-token). To learn how to query, please read [[Querying the database through Check API]] and [[GraphQL query examples]].
-
-### Bots that run lengthy tasks
-
-If a bot needs to run a lengthy task, it may be necessary to split the job into two different lambdas, so the request initiated by Check-API doesn't stay hanging or time out. A common solution is having the bot split across two lambdas, where the first one just needs to invoke the second one and return. Then the second lambda can take its time processing and writing back to Check when it's done. See the [Health Desk Bot](#health-desk-bot) for such an example.
 
 ## Developing a bot
 
@@ -224,6 +219,28 @@ const replyToCheck = (pmid, team_slug, text, callback) => {
   });
 };
 ```
+#### Bots that run lengthy tasks
+
+If a bot needs to run a lengthy task, it may be necessary to split the job into two different lambdas, so the request initiated by Check-API doesn't stay hanging or time out. A common solution is having the bot split across two lambdas, where the first one just needs to invoke the second one and return. Then the second lambda can take its time processing and writing back to Check when it's done. See the [Health Desk Bot](#health-desk-bot) for a full example.
+
+```node
+const aws = require('aws-sdk');
+
+aws.config.loadFromPath('./aws.json');
+      const lambda = new aws.Lambda({ region: config.awsRegion });
+      const payload = JSON.stringify({ data: data });
+      console.log('payload', payload);
+
+      const lambdaRequest = lambda.invoke({ FunctionName: config.functionName, InvocationType: 'Event', Payload: payload });
+      lambdaRequest.send();
+```
+
+Where:
+`payload` is the data relayed to the second lambda
+`config.functionName` contains the name of the lambda function being invoked
+
+Important note: Make sure to invoke the lambda without passing any callbacks to `lambda.invoke`, as it would cause the execution to be synchronous and it defeats the purpose of having a second lambda.
+
 ### Generate ZIP file
 
 To generate the ZIP file to upload to AWS Lambda:

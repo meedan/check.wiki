@@ -13,6 +13,7 @@ Bots can interact with Check API by subscribing to events and modifying the data
   - [Listen to events](#listen-to-events)
   - [Execute something](#execute-something)
   - [Respond to Check API](#respond-to-check-api)
+  - [Bots that run lengthy tasks](#bots-that-run-lengthy-tasks)
 - [Developing a bot](#developing-a-bot)
   - [Setup your bot](#setup-your-bot)
   - [Write the code](#write-the-code)
@@ -55,6 +56,10 @@ The bot can call a GraphQL mutation and change its workspace. The bot can edit l
 Check will identify the requests with the token and all the content added by your bot will have the bot name as the author.
 
 To know how to get an API key token for your bot see [how to get an authentication token](#get-an-authentication-token). To learn how to query, please read [[Querying the database through Check API]] and [[GraphQL query examples]].
+
+### Bots that run lengthy tasks
+
+If a bot needs to run a lengthy task, it may be necessary to split the job into two different lambdas, so the request initiated by Check-API doesn't stay hanging or time out. A common solution is having the bot split across two lambdas, where the first one just needs to invoke the second one and return. Then the second lambda can take its time processing and writing back to Check when it's done. See the [[Health Desk Bot]] for such an example.
 
 ## Developing a bot
 

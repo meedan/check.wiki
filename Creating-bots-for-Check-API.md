@@ -23,6 +23,7 @@ Bots can interact with Check API by subscribing to events and modifying the data
   - [YouTube Data Bot](#youtube-data-bot)
   - [Alegre](#alegre)
   - [EXIF Bot](#exif-bot)
+  - [Health Desk Bot](#health-desk-bot)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -59,7 +60,7 @@ To know how to get an API key token for your bot see [how to get an authenticati
 
 ### Bots that run lengthy tasks
 
-If a bot needs to run a lengthy task, it may be necessary to split the job into two different lambdas, so the request initiated by Check-API doesn't stay hanging or time out. A common solution is having the bot split across two lambdas, where the first one just needs to invoke the second one and return. Then the second lambda can take its time processing and writing back to Check when it's done. See the [[Health Desk Bot]] for such an example.
+If a bot needs to run a lengthy task, it may be necessary to split the job into two different lambdas, so the request initiated by Check-API doesn't stay hanging or time out. A common solution is having the bot split across two lambdas, where the first one just needs to invoke the second one and return. Then the second lambda can take its time processing and writing back to Check when it's done. See the [Health Desk Bot](#health-desk-bot) for such an example.
 
 ## Developing a bot
 

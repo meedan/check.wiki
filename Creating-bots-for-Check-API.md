@@ -282,3 +282,14 @@ The claims included in your workspace will be analyzed and the language will be 
 This bot listen to two different events and it does different actions for each event:
  * For `create_project_media` event: if it's an uploaded image, it extracts EXIF data and posts it to Check as a comment, with a link for the full report.
  * For `create_annotation_task_geolocation` and `update_annotation_task_geolocation`: if it's an uploaded image, it extracts GPS data, geocodes it and posts the result as a task response to any unanswered geolocation task.
+
+### Health Desk Bot
+
+**_Source code_**: https://github.com/meedan/check-bots/tree/develop/health-desk-bot
+
+**_Listening to events_**: `create_project_media`
+
+**_What it does_**:
+
+This bot listens for new item creation events and it looks up similar content in Health Desk articles indexed in Alegre. The functionality is split across two different lambda functions. The first one, `health-desk-bot-lambda`, receives the events from Check-API and starts the lookup jobs by the second lambda `health-desk-bot-lambda-bg` which will respond with a note to the Check item if the content matches a Health Desk article.
+

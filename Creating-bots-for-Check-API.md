@@ -235,9 +235,7 @@ aws.config.loadFromPath('./aws.json');
       lambdaRequest.send();
 ```
 
-Where:
-`payload` is the data relayed to the second lambda
-`config.functionName` contains the name of the lambda function being invoked
+Where `payload` is the data relayed to the second lambda and `config.functionName` contains the name of the lambda function being invoked.
 
 Important note: Make sure to invoke the lambda without passing any callbacks to `lambda.invoke`, as it would cause the execution to be synchronous and it defeats the purpose of having a second lambda.
 

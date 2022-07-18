@@ -508,7 +508,7 @@ The query accepts two keys to paginate the results:
 
 By default the `eslimit` is 50 and `esoffset` is 0, so the query returns 50 items starting from the first item that matches the query.
 
-To return other amount of items you should include `\"eslimit\":<number_of_items>`. We advise you to use no more than the default value of 50 and use `\"eslimit\":<number_of_items_to_jump>` to get the items in batches.
+To return other amount of items you should include `\"eslimit\":<number_of_items>`. We advise you to use no more than the default value of 50 and use `\"esoffset\":<number_of_items_to_jump>` to get the items in batches.
 
 ```graphql
 query {

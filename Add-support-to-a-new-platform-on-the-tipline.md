@@ -6,6 +6,8 @@ Check Tipline currently integrates with [Zendesk Sunshine Conversations, formerl
 * Report confirmation: Does the integration support the event `message:delivery:channel`?
 * 24 hours window: Does the integration support sending messages to users after 24 hours since their last message?
 
+The features that each platform supports are listed here: https://docs.smooch.io/guide/channel-capabilities/.
+
 A few places in different components need to be changed in order to support a new platform.
 
 ## Check API

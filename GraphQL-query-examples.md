@@ -59,6 +59,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
   - [Search by range](#search-by-range)
 - [List teams a user is related to](#list-teams-a-user-is-related-to)
 - [Update the relation between a team and a user](#update-the-relation-between-a-team-and-a-user)
+- [Create a fact-check](#create-fact-check)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -1801,3 +1802,44 @@ __Response__
 }
 ```
 
+## Create fact-check
+
+Create a fact-check not related to any media, but with a claim, tags, status and the fact-check itself.
+
+__Query__
+
+```graphql
+mutation create {
+  createProjectMedia(input: {
+    media_type: "Blank",
+    set_tags: ["science", "astronomy"],
+    set_status: "verified",
+    set_claim_description: "Earth is round.",
+    set_fact_check: {
+      title: "TRUE: Earth is round",
+      summary: "Scientific evidences show that Earth is round.",
+      url: "https://en.wikipedia.org/wiki/Earth",
+      language: "en",
+      publish_report: true
+    }
+  }) {
+    project_media {
+      dbid
+    }
+  }
+}
+```
+
+__Response__
+
+```graphql
+{
+  "data": {
+    "createProjectMedia": {
+      "project_media": {
+        "dbid": 12,
+      }
+    }
+  }
+}
+```

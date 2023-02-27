@@ -1811,15 +1811,15 @@ __Query__
 ```graphql
 mutation create {
   createProjectMedia(input: {
-    set_tags: ["science", "astronomy"], # Array of strings
-    set_status: "verified", # One of the statuses supported by the workspace (the identifier, not the label)
+    set_tags: ["science", "astronomy"], # Array of strings (optional)
+    set_status: "verified", # One of the statuses supported by the workspace (the identifier, not the label) (optional)
     set_claim_description: "Earth is round.",
     set_fact_check: {
       title: "TRUE: The Earth is round",
       summary: "Scientific evidences show that the Earth is round.",
       url: "https://en.wikipedia.org/wiki/Earth",
-      language: "en", # Must be the ISO-361 code of a language supported by the workspace
-      publish_report: true # If `true`, it can match incoming tipline queries
+      language: "en", # Must be the ISO-361 code of a language supported by the workspace (optional)
+      publish_report: true # If `true`, it can match incoming tipline queries (optional)
     }
   }) {
     project_media {

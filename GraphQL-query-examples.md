@@ -1811,7 +1811,6 @@ __Query__
 ```graphql
 mutation create {
   createProjectMedia(input: {
-    media_type: "Blank", # `media_type` can also be one of `Text`, `Link`, `UploadedVideo`, `UploadedImage`, `UploadedAudio`
     set_tags: ["science", "astronomy"], # Array of strings
     set_status: "verified", # One of the statuses supported by the workspace (the identifier, not the label)
     set_claim_description: "Earth is round.",

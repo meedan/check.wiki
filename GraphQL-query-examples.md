@@ -1843,3 +1843,46 @@ __Response__
   }
 }
 ```
+
+__Example with cURL__
+
+```graphql
+#!/bin/bash
+
+export CHECK_TOKEN=
+export CHECK_WORKSPACE_SLUG=
+
+query=$(cat <<-END
+{
+  "query" : "mutation create {
+               createProjectMedia(input: {
+                 media_type: \"Blank\",
+                 set_tags: [\"science\", \"astronomy\"],
+                 set_status: \"verified\",
+                 set_claim_description: \"Earth is round.\",
+                 set_fact_check: {
+                   title: \"TRUE: Earth is round\",
+                   summary: \"Scientific evidences show that Earth is round.\",
+                   url: \"https://en.wikipedia.org/wiki/Earth\",
+                   language: \"en\",
+                   publish_report: true
+                 }
+               }) {
+                 project_media {
+                   dbid
+                 }
+               }
+             }"
+}
+END
+)
+echo $query > query.json
+
+curl -X POST \
+     -H "X-Check-Token: $CHECK_TOKEN" \
+     -H "Content-Type: application/json" \
+     -H "X-Check-Team: $CHECK_WORKSPACE_SLUG" \
+     -d @query.json \
+     "https://check-api.checkmedia.org/api/graphql"
+echo
+```

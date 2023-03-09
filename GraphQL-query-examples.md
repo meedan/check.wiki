@@ -1812,6 +1812,7 @@ __Query__
 mutation create {
   createProjectMedia(input: {
     media_type: "Blank",
+    channel: { main: 1 }, # This will make this item be listed under "Imported reports"
     set_tags: ["science", "astronomy"], # Array of strings (optional)
     set_status: "verified", # One of the statuses supported by the workspace (the identifier, not the label) (optional)
     set_claim_description: "Earth is round.",
@@ -1857,6 +1858,7 @@ query=$(cat <<-END
   "query" : "mutation create {
                createProjectMedia(input: {
                  media_type: \"Blank\",
+                 channel: { main: 1 },
                  set_tags: [\"science\", \"astronomy\"],
                  set_status: \"verified\",
                  set_claim_description: \"Earth is round.\",

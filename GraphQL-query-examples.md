@@ -1847,7 +1847,7 @@ __Response__
 
 __Example with cURL__
 
-```graphql
+```bash
 #!/bin/bash
 
 export CHECK_TOKEN="your-api-key"

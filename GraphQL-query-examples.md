@@ -1850,8 +1850,8 @@ __Example with cURL__
 ```graphql
 #!/bin/bash
 
-export CHECK_TOKEN=
-export CHECK_WORKSPACE_SLUG=
+export CHECK_TOKEN="your-api-key"
+export CHECK_WORKSPACE_SLUG="your-check-workspace-slug"
 
 query=$(cat <<-END
 {

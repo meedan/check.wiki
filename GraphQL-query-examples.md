@@ -1888,3 +1888,7 @@ curl -X POST \
      "https://check-api.checkmedia.org/api/graphql"
 echo
 ```
+
+Here is how each field maps to what is displayed in the Check UI:
+
+![Fact-check API Diagram](https://user-images.githubusercontent.com/117518/224375539-c0c8f3d8-69e8-4e59-95e5-2410eaa333e8.png)

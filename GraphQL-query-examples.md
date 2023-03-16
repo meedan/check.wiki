@@ -1916,7 +1916,11 @@ query=$(cat <<-END
                  }
                }) {
                  project_media {
-                   dbid
+                   claim_description {
+                     fact_check {
+                       id # Keep track of the fact-check ID so you can update it later
+                     }
+                   }
                  }
                }
              }"
@@ -1937,3 +1941,37 @@ echo
 Here is how each field maps to what is displayed in the Check UI:
 
 ![Fact-check API Diagram](https://user-images.githubusercontent.com/117518/224375539-c0c8f3d8-69e8-4e59-95e5-2410eaa333e8.png)
+
+## Update a fact-check
+
+__Query__
+
+```graphql
+mutation update {
+  updateFactCheck(input: {
+    id: "The fact-check Base 64 ID",
+    title: "New fact-check title",
+    summary: "New fact-check summary",
+    url: "New fact-check URL",
+    language: "New fact-check language"
+  }) {
+    fact_check {
+      updated_at
+    }
+  }
+}
+```
+
+__Response__
+
+```graphql
+{
+  "data": {
+    "updateFactCheck": {
+      "fact_check": {
+        "updated_at": "1679006014"
+      }
+    }
+  }
+}
+```

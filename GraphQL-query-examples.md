@@ -59,6 +59,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
   - [Search by range](#search-by-range)
 - [List teams a user is related to](#list-teams-a-user-is-related-to)
 - [Update the relation between a team and a user](#update-the-relation-between-a-team-and-a-user)
+- [Get medias, their tipline requests and fact-checks](#get-medias-requests-fact-checks)
 - [Create a fact-check](#create-fact-check)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -1795,6 +1796,50 @@ __Response__
         "status": "member",
         "team": {
           "name": "Laika"
+        }
+      }
+    }
+  }
+}
+```
+
+## Get medias, requests, fact-checks
+
+__Query__
+
+```graphql
+query {
+  search(query: "{\"channels\":[\"any_tipline\"],\"eslimit\":50,\"esoffset\":0}") { # Change eslimit and esoffset in order to paginate
+    number_of_results
+    medias {
+      edges {
+        node {
+          id
+          last_status
+          requests { # Tipline requests
+            edges {
+              node {
+                id
+                value_json
+              }
+            }
+          }
+          media { # Media attached
+            id
+            type
+            quote # Present only if type is claim (text)
+            url # Present only if type is link
+            file_path # Present only if type is an uploaded audio, image or video
+          }
+          claim_description {
+            description # The claim being fact-checked
+            fact_check { # The fact-check
+              id
+              title
+              summary
+              url
+            }
+          }
         }
       }
     }

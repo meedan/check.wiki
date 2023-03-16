@@ -61,6 +61,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
 - [Update the relation between a team and a user](#update-the-relation-between-a-team-and-a-user)
 - [Get medias, their tipline requests and fact-checks](#get-medias-requests-fact-checks)
 - [Create a fact-check](#create-fact-check)
+- [Update a fact-check](#update-a-fact-check)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 

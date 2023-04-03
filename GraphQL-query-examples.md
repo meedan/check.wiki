@@ -1857,7 +1857,7 @@ __Query__
 ```graphql
 mutation create {
   createProjectMedia(input: {
-    media_type: "Blank", # To be used when there is no media... if there is a media, replace this by either "url" (for link media) or "quote" (for text media)
+    media_type: "Blank", # To be used when there is no media... if there is a media, replace this by either "url" (for link media) or "quote" (for text media)... when "url" is present, creation takes longer because it's going to be parsed
     channel: { main: 1 }, # This will make this item be listed under "Imported reports"
     set_tags: ["science", "astronomy"], # Array of strings (optional)
     set_status: "verified", # One of the statuses supported by the workspace (the identifier, not the label) (optional)

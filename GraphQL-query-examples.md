@@ -1871,20 +1871,32 @@ mutation create {
     }
   }) {
     project_media {
-      dbid
-    }
+      id # Use this ID to update the item
+      full_url # Link to the created item
+      claim_description {
+        fact_check {
+          id # Use this ID to update the fact-check
+        }
+      }
+    }    
   }
 }
 ```
 
 __Response__
 
-```graphql
+```json
 {
   "data": {
     "createProjectMedia": {
       "project_media": {
-        "dbid": 12,
+        "id": "UHJvamVjdE1lZGlhLzE4ODgzNTe=\n",
+        "full_url": "https://checkmedia.org/slug/project/1234/media/1234",
+        "claim_description": {
+          "fact_check": {
+            "id": "RmFjdENoZWNrLzQxNTYwMW==\n"
+          }
+        }
       }
     }
   }

@@ -60,6 +60,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
 - [List teams a user is related to](#list-teams-a-user-is-related-to)
 - [Update the relation between a team and a user](#update-the-relation-between-a-team-and-a-user)
 - [Get medias, their tipline requests and fact-checks](#get-medias-requests-fact-checks)
+- [Get imported fact-checks](#get-imported-fact-checks)
 - [Create a fact-check](#create-fact-check)
 - [Update a fact-check](#update-a-fact-check)
 
@@ -1846,6 +1847,31 @@ query {
     }
   }
 }
+```
+
+## Get imported fact-checks
+
+__Query__
+
+```graphql
+query {
+    search(query: "{\"channels\":[\"1\"]}") {
+      number_of_results
+      medias {
+        edges {
+          node {
+            id
+            claim_description {
+              fact_check {
+                id
+                url
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 ```
 
 ## Create fact-check

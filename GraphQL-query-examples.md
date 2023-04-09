@@ -63,6 +63,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
 - [Get imported fact-checks](#get-imported-fact-checks)
 - [Create a fact-check](#create-fact-check)
 - [Update a fact-check](#update-a-fact-check)
+- [Delete a fact-check](#delete-a-fact-check)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -1916,11 +1917,11 @@ __Response__
   "data": {
     "createProjectMedia": {
       "project_media": {
-        "id": "UHJvamVjdE1lZGlhLzE4ODgzNTe=\n",
+        "id": "The item Base 64 ID",
         "full_url": "https://checkmedia.org/slug/project/1234/media/1234",
         "claim_description": {
           "fact_check": {
-            "id": "RmFjdENoZWNrLzQxNTYwMW==\n"
+            "id": "The fact-check Base 64 ID"
           }
         }
       }
@@ -2010,6 +2011,32 @@ __Response__
       "fact_check": {
         "updated_at": "1679006014"
       }
+    }
+  }
+}
+```
+
+## Delete a fact-check
+
+The example below deletes a fact-check based on its ID.
+
+__Query__
+
+```graphql
+mutation {
+  destroyFactCheck(input: {
+    id: "The fact-check Base 64 ID"
+  }) { deletedId }
+}
+```
+
+__Response__
+
+```graphql
+{
+  "data": {
+    "destroyFactCheck": {
+      "deletedId": "The fact-check Base 64 ID"
     }
   }
 }

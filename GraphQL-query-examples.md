@@ -2004,7 +2004,7 @@ mutation update {
 
 __Response__
 
-```graphql
+```json
 {
   "data": {
     "updateFactCheck": {
@@ -2032,7 +2032,7 @@ mutation {
 
 __Response__
 
-```graphql
+```json
 {
   "data": {
     "destroyFactCheck": {

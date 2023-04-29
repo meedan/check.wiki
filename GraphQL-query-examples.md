@@ -1957,6 +1957,7 @@ query=$(cat <<-END
                }) {
                  project_media {
                    claim_description {
+                     id # Keep track of the claim ID so you can update it later
                      fact_check {
                        id # Keep track of the fact-check ID so you can update it later
                      }

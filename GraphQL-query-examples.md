@@ -65,7 +65,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
 - [Update a fact-check](#update-a-fact-check)
 - [Delete a fact-check](#delete-a-fact-check)
 - [Update a claim](#update-a-claim)
-- [Delete an item](#delete-an-item)
+- [Send item to trash](#send-item-to-trash)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -2077,17 +2077,22 @@ __Response__
 }
 ```
 
-## Delete an item
+## Send item to trash
 
-The example below deletes a `ProjectMedia` based on its ID, along with its claim and fact-check.
+The example below sends an item to the trash based on its ID.
 
 __Query__
 
 ```graphql
 mutation {
-  destroyProjectMedia(input: {
-    id: "The item Base 64 ID"
-  }) { deletedId }
+  updateProjectMedia(input: {
+    id: "The item Base 64 ID",
+    archived: 1
+  }) {
+    project_media {
+      id
+    }
+  }
 }
 ```
 
@@ -2096,8 +2101,10 @@ __Response__
 ```json
 {
   "data": {
-    "destroyProjectMedia": {
-      "deletedId": "The item Base 64 ID"
+    "updateProjectMedia": {
+      "project_media": {
+        "id": "The item Base 64 ID"
+      }
     }
   }
 }

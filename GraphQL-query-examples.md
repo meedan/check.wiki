@@ -64,6 +64,8 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
 - [Create a fact-check](#create-fact-check)
 - [Update a fact-check](#update-a-fact-check)
 - [Delete a fact-check](#delete-a-fact-check)
+- [Update a claim](#update-a-claim)
+- [Delete an item](#delete-an-item)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -1956,10 +1958,11 @@ query=$(cat <<-END
                  }
                }) {
                  project_media {
+                   id # Keep track of the item ID so you can update or delete it later
                    claim_description {
-                     id # Keep track of the claim ID so you can update it later
+                     id # Keep track of the claim ID so you can update or delete it later
                      fact_check {
-                       id # Keep track of the fact-check ID so you can update it later
+                       id # Keep track of the fact-check ID so you can update or delete it later
                      }
                    }
                  }
@@ -2038,6 +2041,63 @@ __Response__
   "data": {
     "destroyFactCheck": {
       "deletedId": "The fact-check Base 64 ID"
+    }
+  }
+}
+```
+
+## Update a claim
+
+__Query__
+
+```graphql
+mutation update {
+  updateClaimDescription(input: {
+    id: "The claim Base 64 ID",
+    description: "New claim description"
+  }) {
+    claim_description {
+      updated_at
+    }
+  }
+}
+```
+
+__Response__
+
+```json
+{
+  "data": {
+    "updateClaimDescription": {
+      "claim_description": {
+        "updated_at": "1679006014"
+      }
+    }
+  }
+}
+```
+
+## Delete an item
+
+The example below deletes a `ProjectMedia` based on its ID, along with its claim and fact-check.
+
+__Query__
+
+```graphql
+mutation {
+  destroyProjectMedia(input: {
+    id: "The item Base 64 ID"
+  }) { deletedId }
+}
+```
+
+__Response__
+
+```json
+{
+  "data": {
+    "destroyProjectMedia": {
+      "deletedId": "The item Base 64 ID"
     }
   }
 }

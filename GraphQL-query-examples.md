@@ -1922,6 +1922,7 @@ __Response__
         "id": "The item Base 64 ID",
         "full_url": "https://checkmedia.org/slug/project/1234/media/1234",
         "claim_description": {
+          "id": "The claim Base 64 ID"
           "fact_check": {
             "id": "The fact-check Base 64 ID"
           }
@@ -2054,7 +2055,8 @@ __Query__
 mutation update {
   updateClaimDescription(input: {
     id: "The claim Base 64 ID",
-    description: "New claim description"
+    description: "New claim description",
+    context: "New context for the claim"
   }) {
     claim_description {
       updated_at

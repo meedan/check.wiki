@@ -1858,7 +1858,7 @@ __Query__
 
 ```graphql
 query {
-    search(query: "{\"esoffset\":100,\"channels\":[\"1\"]}") {
+    search(query: "{\"esoffset\":0,\"eslimit\":100,\"channels\":[\"1\"]}") {
       number_of_results
       medias {
         edges {

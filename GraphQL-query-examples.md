@@ -239,7 +239,8 @@ __Query__
 ```graphql
 query {
   team(slug: "studio-ghibli") {
-    verification_statuses(items_count: true, published_reports_count: true)
+    verification_statuses(items_count_for_status: "true", 
+      published_reports_count_for_status: "true")
   }
 }
 ```

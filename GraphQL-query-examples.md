@@ -232,15 +232,15 @@ __Response__
 
 ## Get list of status of a team
 
-List all the possible status of a team. In the example below we also send `items_count` and `published_reports_count` with `true` to show the numbers of items and published reports with the status. By default they are `false` and the query will return only the status information.
+In the example below we get all the possible status of a team. We also pass `verified` to `items_count` and `published_reports_count`, it returns the numbers of items and published reports with the status `verified`. If you don't care about the numbers of a specific status, you can just pass `verification_statuses()`, without `items_count` and `published_reports_count`.
 
 __Query__
 
 ```graphql
 query {
   team(slug: "studio-ghibli") {
-    verification_statuses(items_count_for_status: "true", 
-      published_reports_count_for_status: "true")
+    verification_statuses(items_count_for_status: "verified", 
+      published_reports_count_for_status: "verified")
   }
 }
 ```
@@ -258,7 +258,6 @@ __Response__
         "statuses": [
           {
             "id": "in_progress",
-            "items_count": 62,
             "label": "Em Progresso",
             "locales": {
               "en": {
@@ -276,7 +275,6 @@ __Response__
                 "message": "Começamos a investigar isso!"
               }
             },
-            "published_reports_count": 1,
             "should_send_message": true,
             "style": {
               "color": "#ff864d"
@@ -284,7 +282,6 @@ __Response__
           },
           {
             "id": "verified",
-            "items_count": 219,
             "label": "Verdadeiro",
             "locales": {
               "en": {
@@ -301,7 +298,6 @@ __Response__
                 "message": ""
               }
             },
-            "published_reports_count": 75,
             "should_send_message": false,
             "style": {
               "color": "#41b070"
@@ -309,7 +305,6 @@ __Response__
           },
           {
             "id": "misleading",
-            "items_count": 50,
             "label": "Enganoso",
             "locales": {
               "en": {
@@ -326,12 +321,13 @@ __Response__
                 "message": ""
               }
             },
-            "published_reports_count": 27,
             "style": {
               "backgroundColor": "#fc52ff",
               "borderColor": "#fc52ff",
               "color": "#fc52ff"
-            }
+            },
+            "published_reports_count": 75,
+            "items_count": 219
           }
         ]
       }

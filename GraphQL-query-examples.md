@@ -463,7 +463,6 @@ query {
           description
           options
           type
-          project_ids
           required
         }
       }
@@ -487,7 +486,6 @@ __Response__
               "description": null,
               "options": [],
               "type": "free_text",
-              "project_ids": [],
               "required": true,
               "json_schema": null
             }
@@ -506,7 +504,6 @@ __Response__
                 }
               ],
               "type": "single_choice",
-              "project_ids": [],
               "required": false,
               "json_schema": null
             }

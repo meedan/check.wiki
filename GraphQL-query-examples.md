@@ -383,12 +383,13 @@ mutation {
  updateTeam(input: {
     clientMutationId: "1",
     id: "VGVhbS8z\n",
-    add_auto_task: "{
-      \"label\": \"Did you watch this movie?\",
-      \"type\": \"single_choice\",
-      \"description\": \"\",
-      \"options\": [{\"label\":\"Yes\"},{\"label\":\"No\"}]
-    }"
+    add_auto_task: {
+      label: "Did you watch this movie?",
+      type: "single_choice",
+      description: "",
+      options: [{label: "Yes"},{label: "No"}],
+      fieldset: "tasks"
+    }
   }) {
     team {
       team_tasks {

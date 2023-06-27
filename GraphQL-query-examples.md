@@ -34,6 +34,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
   - [Create a link and answer team tasks](#create-a-link-and-answer-team-tasks)
 - [Update an item](#update-an-item)
   - [Move the item to another project](#move-the-item-to-another-project)
+  - [Send or restore a single trashed item](#send-or-restore-a-single-trashed-item)
   - [Bulk send or restore trashed items](#bulk-send-or-restore-trashed-items)
   - [Customize title and description if an item](#customize-title-and-description-if-an-item)
 - [Delete items](#delete-items)
@@ -668,9 +669,9 @@ __Response__
 
 ```
 
-### Bulk send or restore trashed items
+### Send or restore a single trashed item
 
-It's possible to bulk send or restore trashed items using the mutation to update an item.
+It's possible to send or restore a single trashed item using the mutation to update an item.
 An item is in the trash when the attribute `archived` is `true`. If you want to send the items to trash, the mutation must include `archived: 1`. If the goal is to restore the items from trash, must include `archived: 0`.
 
 
@@ -693,6 +694,43 @@ __Response__
   "data": {
     "updateProjectMedia": {
       "affectedId": "UHJvamVjdE1lZGlhLzEwOA==\n"
+    }
+  }
+}
+```
+
+### Bulk send or restore trashed items
+
+It's also possible to bulk send or restore trashed items using the mutation to update an item.
+An item is in the trash when the attribute `"archived"` is `true`. If you want to send the items to trash, the mutation must include `"archived": 1`. If the goal is to restore the items from trash, must include `"archived": 0`.
+
+
+__Query__
+
+```graphql
+mutation { 
+	updateProjectMedias(input: { 
+		clientMutationId: "1", 
+		ids: [ "UHJvamVjdE1lZGlhLzI0MDI=\n", "UHJvamVjdE1lZGlhLzI0MDE=\n", "UHJvamVjdE1lZGlhLzI0MDQ=\n"],
+		action: "archived", params: "{\"archived\": 1}" 
+  }) { ids, team { dbid } } 
+}
+
+```
+__Response__
+
+```graphql
+{
+  "data": {
+    "updateProjectMedias": {
+      "ids": [
+        "UHJvamVjdE1lZGlhLzI0MDI=\n",
+        "UHJvamVjdE1lZGlhLzI0MDE=\n",
+        "UHJvamVjdE1lZGlhLzI0MDQ=\n
+      ],
+      "team": {
+        "dbid": 3
+      }
     }
   }
 }

@@ -43,9 +43,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
   - [List items of a project](#list-items-of-a-project)
 - [Create a task in a specific item](#create-a-task-in-a-specific-item)
 - [Get the tasks and responses from an item](#get-the-tasks-and-responses-from-an-item)
-- [Add a comment](#add-a-comment)
-  - [Comment on an item](#comment-on-an-item)
-  - [Comment on a task](#comment-on-a-task)
+- [Add a comment on an item](#add-a-comment-on-an-item)
 - [Get comments of an item](#get-comments-of-an-item)
 - [Get status details of an item](#get-status-details-of-an-item)
 - [Log details of items](#log-details-of-items)
@@ -1046,12 +1044,7 @@ __Response__
 }
 ```
 
-## Add a comment
-
-You can add notes related to an item.
-
-### Comment on an item
-
+## Add a comment on an item
 A comment can be added to an item sending the type `ProjectMedia` as `annotated_type` and the `dbid` as `annotated_id`
 
 __Query__
@@ -1078,41 +1071,6 @@ __Response__
     "createComment": {
       "comment": {
         "text": "A comment created on an item"
-      }
-    }
-  }
-}
-```
-
-### Comment on a task
-
-A comment can also be added to an item sending the type `ProjectMedia` as `annotated_type` and the `dbid` as `annotated_id`
-
-__Query__
-
-```graphql
-mutation {
-  createComment(input: {
-    clientMutationId: "1",
-    text: "A comment created on a task",
-    annotated_id: "698",
-    annotated_type: "Task"
-  }) {
-    comment {
-      text
-    }
-  }
-}
-```
-
-__Response__
-
-```graphql
-{
-  "data": {
-    "createComment": {
-      "comment": {
-        "text": "A comment created on a task"
       }
     }
   }

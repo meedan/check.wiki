@@ -971,7 +971,8 @@ mutation create {
     description: "Tell us",
     jsonoptions: "[{\"label\":\"Yes\"},{\"label\":\"No\"}]",
     annotated_type: "ProjectMedia",
-    annotated_id: "108"
+    annotated_id: "108",
+    fieldset: "tasks"
   }) {
     task {
       label

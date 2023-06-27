@@ -37,9 +37,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
   - [Send or restore a single trashed item](#send-or-restore-a-single-trashed-item)
   - [Bulk send or restore trashed items](#bulk-send-or-restore-trashed-items)
   - [Customize title and description if an item](#customize-title-and-description-if-an-item)
-- [Delete items](#delete-items)
-  - [Delete one item](#delete-one-item)
-  - [Bulk delete items](#bulk-delete-items)
+- [Delete item](#delete-item)
 - [Get data from items](#get-data-from-items)
   - [List items of a team](#list-items-of-a-team)
   - [List items of a project](#list-items-of-a-project)
@@ -774,13 +772,9 @@ __Response__
 }
 ```
 
-## Delete items
+## Delete item
 
-To not show items on your team you can [send items to trash](#bulk-send-or-restore-trashed-items) or delete them. After sending the queries to delete an item, it will not be listed in any list anymore. It will be completely removed from the team. 
-
-### Delete one item
-
-The example below delete the item on `id`.
+To not show items on your team you can [send items to trash](#bulk-send-or-restore-trashed-items) or delete them. After sending the queries to delete an item, it will not be listed in any list anymore. It will be completely removed from the team. In the example below we use the `id` to delete the item.
 
 __Query__
 
@@ -800,32 +794,6 @@ __Response__
   "data": {
     "destroyProjectMedia": {
       "deletedId": "UHJvamVjdE1lZGlhLzM4MDM2OQ==\n"
-    }
-  }
-}
-```
-
-### Bulk delete items
-
-The example below delete the item listed on `ids`.
-
-__Query__
-
-```graphql
-mutation {
-  destroyProjectMedia(input: {
-    clientMutationId: "1",
-    id: "UHJvamVjdE1lZGlhLzI5NTI2Ng==\n"
-  }) { deletedId }
-}
-```
-__Response__
-
-```graphql
-{
-  "data": {
-    "destroyProjectMedia": {
-      "deletedId": "UHJvamVjdE1lZGlhLzI5NTI2Ng==\n"
     }
   }
 }

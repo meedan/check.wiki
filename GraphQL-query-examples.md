@@ -726,7 +726,7 @@ __Response__
       "ids": [
         "UHJvamVjdE1lZGlhLzI0MDI=\n",
         "UHJvamVjdE1lZGlhLzI0MDE=\n",
-        "UHJvamVjdE1lZGlhLzI0MDQ=\n
+        "UHJvamVjdE1lZGlhLzI0MDQ=\n"
       ],
       "team": {
         "dbid": 3

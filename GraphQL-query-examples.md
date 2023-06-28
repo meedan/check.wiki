@@ -34,8 +34,8 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
   - [Create a link and answer team tasks](#create-a-link-and-answer-team-tasks)
 - [Update an item](#update-an-item)
   - [Move the item to another project](#move-the-item-to-another-project)
-  - [Send or restore a single trashed item](#send-or-restore-a-single-trashed-item)
-  - [Bulk send or restore trashed items](#bulk-send-or-restore-trashed-items)
+  - [Send an item to trash or restore it](#send-an-item-to-trash-or-restore-it)
+  - [Bulk send items to trash or restore them](#bulk-send-items-to-trash-or-restore-them)
   - [Customize title and description if an item](#customize-title-and-description-if-an-item)
 - [Delete item](#delete-item)
 - [Get data from items](#get-data-from-items)
@@ -665,7 +665,7 @@ __Response__
 
 ```
 
-### Send or restore a single trashed item
+### Send an item to trash or restore it
 
 It's possible to send or restore a single trashed item using the mutation to update an item.
 An item is in the trash when the attribute `archived` is `true`. If you want to send the items to trash, the mutation must include `archived: 1`. If the goal is to restore the items from trash, must include `archived: 0`.
@@ -695,7 +695,7 @@ __Response__
 }
 ```
 
-### Bulk send or restore trashed items
+### Bulk send items to trash or restore them
 
 It's also possible to bulk send or restore trashed items using the mutation to update an item.
 An item is in the trash when the attribute `"archived"` is `true`. If you want to send the items to trash, the mutation must include `"archived": 1`. If the goal is to restore the items from trash, must include `"archived": 0`.
@@ -2033,39 +2033,6 @@ __Response__
     "updateClaimDescription": {
       "claim_description": {
         "updated_at": "1679006014"
-      }
-    }
-  }
-}
-```
-
-## Send item to trash
-
-The example below sends an item to the trash based on its ID.
-
-__Query__
-
-```graphql
-mutation {
-  updateProjectMedia(input: {
-    id: "The item Base 64 ID",
-    archived: 1
-  }) {
-    project_media {
-      id
-    }
-  }
-}
-```
-
-__Response__
-
-```json
-{
-  "data": {
-    "updateProjectMedia": {
-      "project_media": {
-        "id": "The item Base 64 ID"
       }
     }
   }

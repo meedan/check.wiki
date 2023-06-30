@@ -55,7 +55,6 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
   - [Search by tags](#search-by-tags)
   - [Search by range](#search-by-range)
 - [List teams a user is related to](#list-teams-a-user-is-related-to)
-- [Update the relation between a team and a user](#update-the-relation-between-a-team-and-a-user)
 - [Get medias, their tipline requests and fact-checks](#get-medias-requests-fact-checks)
 - [Get imported fact-checks](#get-imported-fact-checks)
 - [Create a fact-check](#create-fact-check)
@@ -1720,48 +1719,6 @@ __Response__
             }
           }
         ]
-      }
-    }
-  }
-}
-```
-
-## Update the relation between a team and a user
-
-To update the relation between a team and a user you will need the `team_user id` (<a href="#list-teams-a-user-is-related-to>adding new tasks">see how to get the id</a>).
-Each `team_user` has a role (owner, editor, journalist, contributor or annotator) and a status (member, requested, invited or banned) that grants the user specific permissions on the team.
-On the example below, we change the user's role to journalist.
-
-__Query__
-
-```graphql
-mutation {
-  updateTeamUser(input: { clientMutationId: "1", id: "VGVhbVVzZXIvMTA4OA==\n", role: "journalist"}) {
-    team_user {
-      role
-      status
-      id
-      team {
-        name
-      }
-    }
-  }
-}
-```
-
-__Response__
-
-```graphql
-{
-  "data": {
-    "updateTeamUser": {
-      "team_user": {
-        "id": "VGVhbVVzZXIvMTA4OA==\n",
-        "role": "journalist",
-        "status": "member",
-        "team": {
-          "name": "Laika"
-        }
       }
     }
   }

@@ -1458,7 +1458,7 @@ __Response__
 
 ## Bulk add tags to items
 
-A tag can be added to an item sending the type `ProjectMedia` as `annotated_type` and the `dbid` as `annotated_id`
+Multiple tags can be added to multiple items by using `createTags()` and sending an array containing `ProjectMedia` as `annotated_type` and the `dbid` as `annotated_id` along with the tag text itself as `tag`. In the example below we add `apple` and `orange` to one item and `orange` to another item.
 
 __Query__
 

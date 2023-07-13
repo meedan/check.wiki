@@ -31,6 +31,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
 - [Create an item](#create-an-item)
   - [Create a link](#create-a-link)
   - [Create a claim](#create-a-claim)
+  - [Create a link and set tags and status](#create-a-link-and-set-tags-and-status)
   - [Create a link and answer team tasks](#create-a-link-and-answer-team-tasks)
   - [Create an image or video](#create-an-image-or-video)
 - [Update an item](#update-an-item)
@@ -580,6 +581,77 @@ __Response__
   }
 }
 ```
+
+### Create a link and set tags and status
+
+This is similar to [create a link](#create-a-link) above, but adding `set_tags` and `set_status` to the `input`. You can also add these fields when you [create a claim](#create-a-claim) to create a claim with tags and a status.
+
+ * `set_tags` expects an array of strings
+ * `set_status` expects a string that matches one of your statuses. By default these are one of `undetermined`, `in_progress`, `not_applicable`, `false`, and `verified`, but you may have custom statuses defined in your workspace. To learn their IDs you can [follow these instructions](#get-list-of-status-of-a-team)
+
+__Query__
+
+```graphql
+mutation create {
+  createProjectMedia(input: {
+    project_id: 4,
+    url: "https://en.wikipedia.org/wiki/Spirited_Away",
+    clientMutationId: "1",
+    set_status: "in_progress",
+    set_tags: ["movie", "animation"], # Array of strings (optional)
+    set_status: "in_progress", # One of the statuses supported by the workspace (the identifier, not the label) (optional)
+  }) {
+    project_media {
+      title
+      dbid
+      id
+      tags {
+        edges {
+          node {
+            id
+            tag_text
+          }
+        }
+      }
+      status
+    }
+  }
+}
+```
+
+__Response__
+
+```graphql
+{
+  "data": {
+    "createProjectMedia": {
+      "project_media": {
+        "title": "Spirited Away - Wikipedia",
+        "dbid": 108,
+        "id": "UHJvamVjdE1lZGlhLzEwOA==\n"
+        "tags": {
+          "edges": [
+            {
+              "node": {
+                "id": "VGFnLzI5NDA=\n",
+                "tag_text": "movie"
+              }
+            },
+            {
+              "node": {
+                "id": "VGFnLzI5Mzk=\n",
+                "tag_text": "animation"
+              }
+            }
+          ]
+        },
+        "status": "in_progress"
+      }
+    }
+  }
+}
+```
+
 ### Create a link and answer team tasks
 
 The example below creates an item and answers some team tasks.

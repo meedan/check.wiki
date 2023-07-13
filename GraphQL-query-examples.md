@@ -48,6 +48,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
 - [Add a comment on an item](#add-a-comment-on-an-item)
 - [Get comments of an item](#get-comments-of-an-item)
 - [Get status details of an item](#get-status-details-of-an-item)
+- [Bulk update status on items](#bulk-update-status-on-items)
 - [Log details of items](#log-details-of-items)
 - [Get report content of an item](#get-report-content-of-an-item)
 - [Update tags on items](#update-tags-on-items)
@@ -1284,6 +1285,58 @@ __Response__
       },
       "title": "Spirited Away - Wikipedia"
       "description": "A Japanese animated fantasy film"
+    }
+  }
+}
+```
+
+## Bulk update status on items
+
+Statuses are bulk updated on items using the `updateProjectMedias` interface. You must provide an `action` of a string `"update_status"` and an `ids` field that is an array of the `id` of each individual item you are updating (it's a long string, _not_ the `dbid` which is a number). Then under `params` you send a JSON string of an object containing a `status` property whose value is a string corresponding to a status id. You can find these ids by [following instructions here](#get-list-of-status-of-a-team) and looking for `id` under each object in the `statuses` array.
+
+In the example below we are setting the status `"verified"` on two items.
+
+__Query__
+
+```graphql
+mutation {
+  updateProjectMedias(input:{
+    "action": "update_status",
+    "clientMutationId": "1",
+    "ids": [
+      "UHJvamVjdE1lZGlhLzIxNA==\n", # the individual `id` for each item you wish to remove tags from (not the `dbid`)
+      "UHJvamVjdE1lZGlhLzIxNQ==\n"
+    ],
+    "params": "{\"status\":\"verified\"}" # a JSON string of an object containing a `status` property whose value is one of the statuses supported by the workspace (the identifier, not the label)
+  }) {
+    updated_objects {
+      dbid
+      id
+      status
+    }
+  }
+}
+```
+
+__Response__
+
+```graphql
+{
+  "data": {
+    "updateProjectMedias": {
+      "updated_objects": [
+        {
+          "dbid": 218,
+          "id": "UHJvamVjdE1lZGlhLzIxOA==\n",
+          "status": "verified",
+        },
+        {
+          "dbid": 219,
+          "id": "UHJvamVjdE1lZGlhLzIxOQ==\n",
+          "status": "verified",
+        }
+      ],
+      "clientMutationId": "1"
     }
   }
 }

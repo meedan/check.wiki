@@ -3,7 +3,7 @@
 _To learn how to use the queries below, read about [[querying the database through Check API]]_
 ***
 
-This is a list of common queries performed on Check API and its responses. Read the [Check API GraphQL reference](https://github.com/meedan/check-api/blob/master/doc/graphql.md) for additional information about the fields and operations available.
+This is a list of common queries performed on Check API and its responses.
 
 For the collections (so, everytime you ask for a field that contains `edges`), you *must* specify how many items should be returned, by passing `first` or `last`. For pagination, you can also pass `after`, which takes the GraphQL ID of a node. For example:
 

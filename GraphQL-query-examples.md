@@ -587,7 +587,7 @@ __Response__
 This is similar to [create a link](#create-a-link) above, but adding `set_tags` and `set_status` to the `input`. You can also add these fields when you [create a claim](#create-a-claim) to create a claim with tags and a status.
 
  * `set_tags` expects an array of strings
- * `set_status` expects a string that matches one of your statuses. By default these are one of `undetermined`, `in_progress`, `not_applicable`, `false`, and `verified`, but you may have custom statuses defined in your workspace. To learn their IDs you can [follow these instructions](#get-list-of-status-of-a-team)
+ * `set_status` expects a string that matches the `id` of one of your statuses. By default these are one of `undetermined`, `in_progress`, `not_applicable`, `false`, and `verified`, but you may have custom statuses defined in your workspace. To learn their IDs you can [follow these instructions](#get-list-of-status-of-a-team)
 
 __Query__
 

@@ -32,6 +32,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
   - [Create a link](#create-a-link)
   - [Create a claim](#create-a-claim)
   - [Create a link and answer team tasks](#create-a-link-and-answer-team-tasks)
+  - [Create an image or video](#create-an-image-or-video)
 - [Update an item](#update-an-item)
   - [Move the item to another project](#move-the-item-to-another-project)
   - [Send an item to trash or restore it](#send-an-item-to-trash-or-restore-it)
@@ -619,6 +620,28 @@ __Response__
     }
   }
 }
+```
+
+### Create an image or video
+We can’t upload files through our graphiQL client, but you can do that by using a tool like postman, curl, among other options. 
+
+Here we have an example of how to create an item with an uploaded image and one with video using curl.
+
+```
+curl \
+-H 'X-Check-Token: <your_token>' \
+-H 'X-Check-Team: <your_check_workspace_slug>' \
+-F query='mutation create { createProjectMedia(input: { media_type: "UploadedImage" }) { project_media { id dbid } } }' \
+-F file=@/path/your_file.png \
+"https://check-api.checkmedia.org/api/graphql"
+```
+```
+curl \
+-H 'X-Check-Token: <your_token>' \
+-H 'X-Check-Team: <your_check_workspace_slug>' \
+-F query='mutation create { createProjectMedia(input: { media_type: "UploadedVideo" }) { project_media { id dbid } } }' \
+-F file=@/path/your_file.mp4 \
+"https://check-api.checkmedia.org/api/graphql"
 ```
 
 ## Update an item

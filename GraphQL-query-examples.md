@@ -1512,6 +1512,8 @@ __Response__
 
 Tags are bulk removed from items using the `updateProjectMedias` interface. You must provide an `action` of a string `"remove_tags"` and an `ids` field that is an array of the `id` of each individual item you are updating (it's a long string, _not_ the `dbid` which is a number). Then under `params` you send a JSON string of an object containing a `tags_text` property whose value is a comma-separated string of numbers. these numbers correspond to the `tag` field of an individual tag (rather than `tag_text` as you might expect). You can find the `tag` value for each tag by doing a [query for all team tags](https://github.com/meedan/check/wiki/GraphQL-query-examples#get-team-tags) but adding `tag` to the list of properties you want sent back to you (alongside `text` in that linked example).
 
+In the example below we are removing tags 5 and 6 from two items.
+
 __Query__
 
 ```graphql

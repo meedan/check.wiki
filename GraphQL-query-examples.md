@@ -51,6 +51,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
 - [Log details of items](#log-details-of-items)
 - [Get report content of an item](#get-report-content-of-an-item)
 - [Add a tag to an item](#add-a-tag-to-an-item)
+- [Bulk add tags to items](#bulk-add-tags-to-items)
 - [Add related item](#add-related-item)
 - [List teams a user is related to](#list-teams-a-user-is-related-to)
 - [Get medias, their tipline requests and fact-checks](#get-medias-requests-fact-checks)
@@ -1449,6 +1450,57 @@ __Response__
           "dbid": "740",
           "tag": "1"
         }
+      }
+    }
+  }
+}
+```
+
+## Bulk add tags to items
+
+A tag can be added to an item sending the type `ProjectMedia` as `annotated_type` and the `dbid` as `annotated_id`
+
+__Query__
+
+```graphql
+mutation {
+  createTags(input:{
+    clientMutationId: "1",
+    inputs: [
+      {
+        tag: "apple",
+        annotated_id: "27",
+        annotated_type: "ProjectMedia"
+      },
+      {
+        tag: "orange",
+        annotated_id: "27",
+        annotated_type: "ProjectMedia"
+      },
+      {
+        tag: "orange",
+        annotated_id: "28",
+        annotated_type: "ProjectMedia"
+      },
+    ]
+  }) {
+    team {
+      id
+    }
+  }
+}
+```
+
+__Response__
+
+> _Note: bulk updates don't give specific responses so here we are just asking for the team `id` as confirmation in response. You could query for the full list of team tags or whatever else you like here.
+
+```graphql
+{
+  "data": {
+    "createTags": {
+      "team": {
+        "id": "id": "VGVhbS81\n"
       }
     }
   }

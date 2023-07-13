@@ -50,9 +50,10 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
 - [Get status details of an item](#get-status-details-of-an-item)
 - [Log details of items](#log-details-of-items)
 - [Get report content of an item](#get-report-content-of-an-item)
-- [Add a tag to an item](#add-a-tag-to-an-item)
-- [Bulk add tags to items](#bulk-add-tags-to-items)
-- [Bulk remove tags from items](#bulk-remove-tags-from-items)
+- [Update tags on items](#update-tags-on-items)
+  - [Add a tag to an item](#add-a-tag-to-an-item)
+  - [Bulk add tags to items](#bulk-add-tags-to-items)
+  - [Bulk remove tags from items](#bulk-remove-tags-from-items)
 - [Add related item](#add-related-item)
 - [List teams a user is related to](#list-teams-a-user-is-related-to)
 - [Get medias, their tipline requests and fact-checks](#get-medias-requests-fact-checks)
@@ -1415,8 +1416,9 @@ __Response__
   }
 }
 ```
+## Update tags on items
 
-## Add a tag to an item
+### Add a tag to an item
 
 A tag can be added to an item sending the type `ProjectMedia` as `annotated_type` and the `dbid` as `annotated_id`
 
@@ -1457,7 +1459,7 @@ __Response__
 }
 ```
 
-## Bulk add tags to items
+### Bulk add tags to items
 
 Multiple tags can be added to multiple items by using `createTags()` and sending an array containing `ProjectMedia` as `annotated_type` and the `dbid` as `annotated_id` along with the tag text itself as `tag`. In the example below we add `apple` and `orange` to one item and `orange` to another item.
 
@@ -1508,7 +1510,7 @@ __Response__
 }
 ```
 
-## Bulk remove tags from items
+### Bulk remove tags from items
 
 Tags are bulk removed from items using the `updateProjectMedias` interface. You must provide an `action` of a string `"remove_tags"` and an `ids` field that is an array of the `id` of each individual item you are updating (it's a long string, _not_ the `dbid` which is a number). Then under `params` you send a JSON string of an object containing a `tags_text` property whose value is a comma-separated string of numbers. these numbers correspond to the `tag` field of an individual tag (rather than `tag_text` as you might expect). You can find the `tag` value for each tag by doing a [query for all team tags](https://github.com/meedan/check/wiki/GraphQL-query-examples#get-team-tags) but adding `tag` to the list of properties you want sent back to you (alongside `text` in that linked example).
 

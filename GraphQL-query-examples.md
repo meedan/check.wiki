@@ -52,6 +52,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
 - [Get report content of an item](#get-report-content-of-an-item)
 - [Add a tag to an item](#add-a-tag-to-an-item)
 - [Bulk add tags to items](#bulk-add-tags-to-items)
+- [Bulk remove tags from items](#bulk-remove-tags-from-items)
 - [Add related item](#add-related-item)
 - [List teams a user is related to](#list-teams-a-user-is-related-to)
 - [Get medias, their tipline requests and fact-checks](#get-medias-requests-fact-checks)
@@ -1493,7 +1494,7 @@ mutation {
 
 __Response__
 
-> _Note: bulk updates don't give specific responses so here we are just asking for the team `id` as confirmation in response. You could query for the full list of team tags or whatever else you like here.
+> _Note: bulk updates don't give specific responses so here we are just asking for the team `id` as confirmation in response. You could query for the full list of team tags or whatever else you like here._
 
 ```graphql
 {
@@ -1502,6 +1503,87 @@ __Response__
       "team": {
         "id": "id": "VGVhbS81\n"
       }
+    }
+  }
+}
+```
+
+## Bulk remove tags from items
+
+Tags are bulk removed from items using the `updateProjectMedias` interface. You must provide an `action` of a string `"remove_tags"` and an `ids` field that is an array of the `id` of each individual item you are updating (it's a long string, _not_ the `dbid` which is a number). Then under `params` you send a JSON string of an object containing a `tags_text` property whose value is a comma-separated string of numbers. these numbers correspond to the `tag` field of an individual tag (rather than `tag_text` as you might expect). You can find the `tag` value for each tag by doing a [query for all team tags](https://github.com/meedan/check/wiki/GraphQL-query-examples#get-team-tags) but adding `tag` to the list of properties you want sent back to you (alongside `text` in that linked example).
+
+__Query__
+
+```graphql
+mutation {
+  updateProjectMedias(input:{
+    "action": "remove_tags",
+    "clientMutationId": "1",
+    "ids": [
+      "UHJvamVjdE1lZGlhLzIxNA==\n", # the individual `id` for each item you wish to remove tags from (not the `dbid`)
+      "UHJvamVjdE1lZGlhLzIxNQ==\n"
+    ],
+    "params": "{\"tags_text\":\"5,6\"}" # a JSON string of an object containing a `tags_text` property whose value is a comma-separated string of numbers. these numbers correspond to the `tag` field of an individual tag (rather than `tag_text`)
+  }) {
+    updated_objects {
+      dbid
+      id
+      tags {
+        edges {
+          node {
+            tag
+            tag_text
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+__Response__
+
+```graphql
+{
+  "data": {
+    "updateProjectMedias": {
+      "updated_objects": [
+        {
+          "dbid": 214,
+          "id": "UHJvamVjdE1lZGlhLzIxNA==\n",
+          "tags": {
+            "edges": [
+              {
+                "node": {
+                  "tag": "1",
+                  "tag_text": "apple"
+                }
+              },
+              {
+                "node": {
+                  "tag": "2",
+                  "tag_text": "orange"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "dbid": 215,
+          "id": "UHJvamVjdE1lZGlhLzIxNQ==\n",
+          "tags": {
+            "edges": [
+              {
+                "node": {
+                  "tag": "1",
+                  "tag_text": "apple"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "clientMutationId": "1"
     }
   }
 }

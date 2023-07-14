@@ -586,6 +586,34 @@ __Response__
 }
 ```
 
+#### Python implementation
+```python
+import requests
+import json
+
+text = "Text for the item 🎉"
+
+mutation="""mutation create {
+                  createProjectMedia(input: {
+                    quote: """ + json.dumps(text, ensure_ascii=False) + """
+                 }) {
+                    project_media {
+                      id
+                      dbid
+                    }
+                  }
+                }"""
+req = requests.request("POST",
+        "https://check-api.checkmedia.org/api/graphql",
+        headers={
+            "X-Check-Token": "<TOKEN>",
+            "X-Check-Team": "<WORKSPACE_SLUG>",
+        },
+        data = {"query": mutation}
+    )
+print(req.text)
+```
+
 ### Create a link and set tags and status
 
 This is similar to [create a link](#create-a-link) above, but adding `set_tags` and `set_status` to the `input`. You can also add these fields when you [create a claim](#create-a-claim) to create a claim with tags and a status.
@@ -720,6 +748,32 @@ curl \
 "https://check-api.checkmedia.org/api/graphql"
 ```
 
+#### Python implementation
+```python
+import requests
+media=open("chair-20-sd-bar.mp4","rb").read()
+
+mutation="""mutation create {
+                  createProjectMedia(input: {
+                    media_type: "UploadedVideo"
+                 }) {
+                    project_media {
+                      id
+                      dbid
+                    }
+                  }
+                }"""
+req = requests.request("POST",
+        "https://check-api.checkmedia.org/api/graphql",
+        headers={
+            "X-Check-Token": "<TOKEN>",
+            "X-Check-Team": "<WORKSPACE_SLUG>",
+        },
+        data = {"query": mutation},
+        files = {"file": ("chair-20-sd-bar.mp4", media, "video/mp4")}
+    )
+print(req.text)
+```
 ## Update an item
 
 ### Move the item to another project

@@ -31,6 +31,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
 - [Create an item](#create-an-item)
   - [Create a link](#create-a-link)
   - [Create a claim](#create-a-claim)
+  - [Create a link and set tags and status](#create-a-link-and-set-tags-and-status)
   - [Create a link and answer team tasks](#create-a-link-and-answer-team-tasks)
   - [Create an image or video](#create-an-image-or-video)
 - [Update an item](#update-an-item)
@@ -48,9 +49,13 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
 - [Add a comment on an item](#add-a-comment-on-an-item)
 - [Get comments of an item](#get-comments-of-an-item)
 - [Get status details of an item](#get-status-details-of-an-item)
+- [Bulk update status on items](#bulk-update-status-on-items)
 - [Log details of items](#log-details-of-items)
 - [Get report content of an item](#get-report-content-of-an-item)
-- [Add a tag to an item](#add-a-tag-to-an-item)
+- [Update tags on items](#update-tags-on-items)
+  - [Add a tag to an item](#add-a-tag-to-an-item)
+  - [Bulk add tags to items](#bulk-add-tags-to-items)
+  - [Bulk remove tags from items](#bulk-remove-tags-from-items)
 - [Add related item](#add-related-item)
 - [List teams a user is related to](#list-teams-a-user-is-related-to)
 - [Get medias, their tipline requests and fact-checks](#get-medias-requests-fact-checks)
@@ -581,6 +586,105 @@ __Response__
   }
 }
 ```
+
+#### Python implementation
+```python
+import requests
+import json
+
+text = "Text for the item 🎉"
+
+mutation="""mutation create {
+                  createProjectMedia(input: {
+                    quote: """ + json.dumps(text, ensure_ascii=False) + """
+                 }) {
+                    project_media {
+                      id
+                      dbid
+                    }
+                  }
+                }"""
+req = requests.request("POST",
+        "https://check-api.checkmedia.org/api/graphql",
+        headers={
+            "X-Check-Token": "<TOKEN>",
+            "X-Check-Team": "<WORKSPACE_SLUG>",
+        },
+        data = {"query": mutation}
+    )
+print(req.text)
+```
+
+### Create a link and set tags and status
+
+This is similar to [create a link](#create-a-link) above, but adding `set_tags` and `set_status` to the `input`. You can also add these fields when you [create a claim](#create-a-claim) to create a claim with tags and a status.
+
+ * `set_tags` expects an array of strings
+ * `set_status` expects a string that matches the `id` of one of your statuses. By default these are one of `undetermined`, `in_progress`, `not_applicable`, `false`, and `verified`, but you may have custom statuses defined in your workspace. To learn their IDs you can [follow these instructions](#get-list-of-status-of-a-team)
+
+__Query__
+
+```graphql
+mutation create {
+  createProjectMedia(input: {
+    project_id: 4,
+    url: "https://en.wikipedia.org/wiki/Spirited_Away",
+    clientMutationId: "1",
+    set_status: "in_progress",
+    set_tags: ["movie", "animation"], # Array of strings (optional)
+    set_status: "in_progress", # One of the statuses supported by the workspace (the identifier, not the label) (optional)
+  }) {
+    project_media {
+      title
+      dbid
+      id
+      tags {
+        edges {
+          node {
+            id
+            tag_text
+          }
+        }
+      }
+      status
+    }
+  }
+}
+```
+
+__Response__
+
+```graphql
+{
+  "data": {
+    "createProjectMedia": {
+      "project_media": {
+        "title": "Spirited Away - Wikipedia",
+        "dbid": 108,
+        "id": "UHJvamVjdE1lZGlhLzEwOA==\n"
+        "tags": {
+          "edges": [
+            {
+              "node": {
+                "id": "VGFnLzI5NDA=\n",
+                "tag_text": "movie"
+              }
+            },
+            {
+              "node": {
+                "id": "VGFnLzI5Mzk=\n",
+                "tag_text": "animation"
+              }
+            }
+          ]
+        },
+        "status": "in_progress"
+      }
+    }
+  }
+}
+```
+
 ### Create a link and answer team tasks
 
 The example below creates an item and answers some team tasks.
@@ -645,6 +749,32 @@ curl \
 "https://check-api.checkmedia.org/api/graphql"
 ```
 
+#### Python implementation
+```python
+import requests
+media=open("chair-20-sd-bar.mp4","rb").read()
+
+mutation="""mutation create {
+                  createProjectMedia(input: {
+                    media_type: "UploadedVideo"
+                 }) {
+                    project_media {
+                      id
+                      dbid
+                    }
+                  }
+                }"""
+req = requests.request("POST",
+        "https://check-api.checkmedia.org/api/graphql",
+        headers={
+            "X-Check-Token": "<TOKEN>",
+            "X-Check-Team": "<WORKSPACE_SLUG>",
+        },
+        data = {"query": mutation},
+        files = {"file": ("chair-20-sd-bar.mp4", media, "video/mp4")}
+    )
+print(req.text)
+```
 ## Update an item
 
 ### Move the item to another project
@@ -797,7 +927,7 @@ __Query__
 
 ```graphql
 query {
-	project_media(ids: "147"){
+  project_media(ids: "147"){
     dynamic_annotation_verification_status {
       id
     }
@@ -1275,6 +1405,58 @@ __Response__
 }
 ```
 
+## Bulk update status on items
+
+Statuses are bulk updated on items using the `updateProjectMedias` interface. You must provide an `action` of a string `"update_status"` and an `ids` field that is an array of the `id` of each individual item you are updating (it's a long string, _not_ the `dbid` which is a number). Then under `params` you send a JSON string of an object containing a `status` property whose value is a string corresponding to a status id. You can find these ids by [following instructions here](#get-list-of-status-of-a-team) and looking for `id` under each object in the `statuses` array.
+
+In the example below we are setting the status `"verified"` on two items.
+
+__Query__
+
+```graphql
+mutation {
+  updateProjectMedias(input:{
+    "action": "update_status",
+    "clientMutationId": "1",
+    "ids": [
+      "UHJvamVjdE1lZGlhLzIxNA==\n", # the individual `id` for each item you wish to remove tags from (not the `dbid`)
+      "UHJvamVjdE1lZGlhLzIxNQ==\n"
+    ],
+    "params": "{\"status\":\"verified\"}" # a JSON string of an object containing a `status` property whose value is one of the statuses supported by the workspace (the identifier, not the label)
+  }) {
+    updated_objects {
+      dbid
+      id
+      status
+    }
+  }
+}
+```
+
+__Response__
+
+```graphql
+{
+  "data": {
+    "updateProjectMedias": {
+      "updated_objects": [
+        {
+          "dbid": 218,
+          "id": "UHJvamVjdE1lZGlhLzIxOA==\n",
+          "status": "verified",
+        },
+        {
+          "dbid": 219,
+          "id": "UHJvamVjdE1lZGlhLzIxOQ==\n",
+          "status": "verified",
+        }
+      ],
+      "clientMutationId": "1"
+    }
+  }
+}
+```
+
 ## Log details of items
 
 On Check the log details are displayed on `Timeline`. When getting the data you can see the changes on field `object_changes_json` in JSON format.
@@ -1402,8 +1584,9 @@ __Response__
   }
 }
 ```
+## Update tags on items
 
-## Add a tag to an item
+### Add a tag to an item
 
 A tag can be added to an item sending the type `ProjectMedia` as `annotated_type` and the `dbid` as `annotated_id`
 
@@ -1439,6 +1622,140 @@ __Response__
           "tag": "1"
         }
       }
+    }
+  }
+}
+```
+
+### Bulk add tags to items
+
+Multiple tags can be added to multiple items by using `createTags()` and sending an array containing `ProjectMedia` as `annotated_type` and the `dbid` as `annotated_id` along with the tag text itself as `tag`. In the example below we add `apple` and `orange` to one item and `orange` to another item.
+
+__Query__
+
+```graphql
+mutation {
+  createTags(input:{
+    clientMutationId: "1",
+    inputs: [
+      {
+        tag: "apple",
+        annotated_id: "27",
+        annotated_type: "ProjectMedia"
+      },
+      {
+        tag: "orange",
+        annotated_id: "27",
+        annotated_type: "ProjectMedia"
+      },
+      {
+        tag: "orange",
+        annotated_id: "28",
+        annotated_type: "ProjectMedia"
+      },
+    ]
+  }) {
+    team {
+      id
+    }
+  }
+}
+```
+
+__Response__
+
+> _Note: bulk updates don't give specific responses so here we are just asking for the team `id` as confirmation in response. You could query for the full list of team tags or whatever else you like here._
+
+```graphql
+{
+  "data": {
+    "createTags": {
+      "team": {
+        "id": "id": "VGVhbS81\n"
+      }
+    }
+  }
+}
+```
+
+### Bulk remove tags from items
+
+Tags are bulk removed from items using the `updateProjectMedias` interface. You must provide an `action` of a string `"remove_tags"` and an `ids` field that is an array of the `id` of each individual item you are updating (it's a long string, _not_ the `dbid` which is a number). Then under `params` you send a JSON string of an object containing a `tags_text` property whose value is a comma-separated string of numbers. these numbers correspond to the `tag` field of an individual tag (rather than `tag_text` as you might expect). You can find the `tag` value for each tag by doing a [query for all team tags](https://github.com/meedan/check/wiki/GraphQL-query-examples#get-team-tags) but adding `tag` to the list of properties you want sent back to you (alongside `text` in that linked example).
+
+In the example below we are removing tags 5 and 6 from two items.
+
+__Query__
+
+```graphql
+mutation {
+  updateProjectMedias(input:{
+    "action": "remove_tags",
+    "clientMutationId": "1",
+    "ids": [
+      "UHJvamVjdE1lZGlhLzIxNA==\n", # the individual `id` for each item you wish to remove tags from (not the `dbid`)
+      "UHJvamVjdE1lZGlhLzIxNQ==\n"
+    ],
+    "params": "{\"tags_text\":\"5,6\"}" # a JSON string of an object containing a `tags_text` property whose value is a comma-separated string of numbers. these numbers correspond to the `tag` field of an individual tag (rather than `tag_text`)
+  }) {
+    updated_objects {
+      dbid
+      id
+      tags {
+        edges {
+          node {
+            tag
+            tag_text
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+__Response__
+
+```graphql
+{
+  "data": {
+    "updateProjectMedias": {
+      "updated_objects": [
+        {
+          "dbid": 214,
+          "id": "UHJvamVjdE1lZGlhLzIxNA==\n",
+          "tags": {
+            "edges": [
+              {
+                "node": {
+                  "tag": "1",
+                  "tag_text": "apple"
+                }
+              },
+              {
+                "node": {
+                  "tag": "2",
+                  "tag_text": "orange"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "dbid": 215,
+          "id": "UHJvamVjdE1lZGlhLzIxNQ==\n",
+          "tags": {
+            "edges": [
+              {
+                "node": {
+                  "tag": "1",
+                  "tag_text": "apple"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "clientMutationId": "1"
     }
   }
 }

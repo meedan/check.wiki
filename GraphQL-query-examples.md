@@ -38,6 +38,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
   - [Send an item to trash or restore it](#send-an-item-to-trash-or-restore-it)
   - [Bulk send items to trash or restore them](#bulk-send-items-to-trash-or-restore-them)
   - [Customize title and description if an item](#customize-title-and-description-if-an-item)
+  - [Update verification status of an item](#update-verification-status-of-an-item)
 - [Delete item](#delete-item)
 - [Get data from items](#get-data-from-items)
   - [List items of a team](#list-items-of-a-team)
@@ -782,6 +783,66 @@ __Response__
       "project_media": {
         "description": "A 2001 Japanese animated fantasy film",
         "title": "Spirited Away"
+      }
+    }
+  }
+}
+```
+
+### Update verification status of an item
+
+To update the `verification status` of an item, e.g: from `in progress` to `verified`. You will need to update the `Dynamic Annotation`. To do that, you will need it's `id`. Then you will be able to use that `id` to update the `verification status`.
+
+__Query__
+
+```graphql
+query {
+	project_media(ids: "147"){
+    dynamic_annotation_verification_status {
+      id
+    }
+  }
+}
+```
+__Response__
+
+```graphql
+{
+  "data": {
+    "project_media": {
+      "dynamic_annotation_verification_status": {
+        "id": "RHluYW1pYy80ODY=\n"
+      }
+    }
+  }
+}
+```
+__Query__
+
+```graphql
+mutation {
+  updateDynamic(input: {
+    id: "RHluYW1pYy80ODY=\n"
+    set_fields: "{\"verification_status_status\":\"verified\"}"
+  }) {
+    project_media {
+      dbid,
+      id,
+      last_status
+    }
+  }
+}
+```
+__Response__
+
+```graphql
+{
+  "data": {
+    "updateDynamic": {
+      "project_media": {
+        "id": "UHJvamVjdE1lZGlhLzE0Nw==\n",
+        "dbid": 147,
+        "last_status": "verified"
       }
     }
   }

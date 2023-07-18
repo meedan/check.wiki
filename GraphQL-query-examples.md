@@ -627,10 +627,8 @@ __Query__
 ```graphql
 mutation create {
   createProjectMedia(input: {
-    project_id: 4,
     url: "https://en.wikipedia.org/wiki/Spirited_Away",
     clientMutationId: "1",
-    set_status: "in_progress",
     set_tags: ["movie", "animation"], # Array of strings (optional)
     set_status: "in_progress", # One of the statuses supported by the workspace (the identifier, not the label) (optional)
   }) {

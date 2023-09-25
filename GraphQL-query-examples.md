@@ -919,13 +919,13 @@ __Response__
 
 ### Update verification status of an item
 
-To update the `verification status` of an item, e.g: from `in progress` to `verified`. You will need to update the `Dynamic Annotation`. To do that, you will need it's `id`. Then you will be able to use that `id` to update the `verification status`.
+To update the `verification status` of an item, e.g: from `in progress` to `verified`. You will need to update the `Dynamic Annotation`. To do that, you will need it's `id`. Then you will be able to use that `id` to update the `verification status`. In the example below, "147" is the item ID, while "52" is the team ID. "0" is hard-coded for legacy reasons - it used to be the folder ID.
 
 __Query__
 
 ```graphql
 query {
-  project_media(ids: "147"){
+  project_media(ids: "147,0,52"){
     dynamic_annotation_verification_status {
       id
     }

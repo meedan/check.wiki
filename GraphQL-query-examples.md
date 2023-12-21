@@ -40,11 +40,9 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
   - [Bulk send items to trash or restore them](#bulk-send-items-to-trash-or-restore-them)
   - [Customize title and description if an item](#customize-title-and-description-if-an-item)
   - [Update verification status of an item](#update-verification-status-of-an-item)
-- [Delete item](#delete-item)
 - [Get data from items](#get-data-from-items)
   - [List items of a team](#list-items-of-a-team)
   - [List items of a project](#list-items-of-a-project)
-- [Create a task in a specific item](#create-a-task-in-a-specific-item)
 - [Get the tasks and responses from an item](#get-the-tasks-and-responses-from-an-item)
 - [Add a comment on an item](#add-a-comment-on-an-item)
 - [Get comments of an item](#get-comments-of-an-item)
@@ -977,33 +975,6 @@ __Response__
 }
 ```
 
-## Delete item
-
-To not show items on your team you can [send items to trash](#bulk-send-or-restore-trashed-items) or delete them. After sending the queries to delete an item, it will not be listed in any list anymore. It will be completely removed from the team. In the example below we use the `id` to delete the item.
-
-__Query__
-
-```graphql
-mutation {
-  destroyProjectMedia(input: {
-    clientMutationId: "1", 
-    id: "UHJvamVjdE1lZGlhLzM4MDM2OQ==\n"
-  }) { deletedId }
-}
-```
-
-__Response__
-
-```graphql
-{
-  "data": {
-    "destroyProjectMedia": {
-      "deletedId": "UHJvamVjdE1lZGlhLzM4MDM2OQ==\n"
-    }
-  }
-}
-```
-
 ## Get data from items
 
 ### List items of a team
@@ -1162,42 +1133,6 @@ __Response__
 }
 ```
 
-## Create a task in a specific item
-
-In addition to being able to create tasks for teams and projects, you can create a task for a specific item. The available options are similar to <a href="#add-new-auto-task-to-a-team">adding new tasks</a>
-
-__Query__
-
-```graphql
-mutation create {
-  createTask(input: {
-    label: "Do you recommend this movie?",
-    type: "single_choice",
-    description: "Tell us",
-    jsonoptions: "[{\"label\":\"Yes\"},{\"label\":\"No\"}]",
-    annotated_type: "ProjectMedia",
-    annotated_id: "108",
-    fieldset: "tasks"
-  }) {
-    task {
-      label
-    }
-  }
-}
-```
-__Response__
-
-```graphql
-{
-  "data": {
-    "createTask": {
-      "task": {
-        "label": "Do you recommend this movie?"
-      }
-    }
-  }
-}
-```
 ## Get the tasks and responses from an item
 
 Sending the `dbid` of an item as `ids` you can request the tasks and the responses.

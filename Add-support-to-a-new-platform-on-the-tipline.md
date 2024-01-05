@@ -24,6 +24,7 @@ A few places in different components need to be changed in order to support a ne
 * Add a new `<SmoochBotIntegrationButton />` component for that integration in `src/app/components/team/SmoochBot/SmoochBotIntegrations.js`
 * Display the icon for requests that come through that integration, in `src/app/components/annotations/TiplineRequest.js`
 * Make sure that the user is able to advertise the tipline in the report visual card, in files `src/app/components/team/TeamReport/TeamReportComponent.js`, `src/app/components/media/ReportDesigner/ReportDesignerPreview.js` and `src/app/components/media/ReportDesigner/ReportDesignerImagePreview.js`
+* Add the new channel to `src/app/CheckChannels.js`
 
 ## Check Slack Bot
 

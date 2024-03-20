@@ -1879,6 +1879,8 @@ query {
 
 ## Create fact-check
 
+### Create fact-check not related to any media 
+
 Create a fact-check not related to any media, but with a claim, tags, status and the fact-check itself.
 
 __Query__
@@ -1986,6 +1988,88 @@ echo
 Here is how each field maps to what is displayed in the Check UI:
 
 ![Fact-check API Diagram](https://user-images.githubusercontent.com/117518/224375539-c0c8f3d8-69e8-4e59-95e5-2410eaa333e8.png)
+
+### Create fact check with attached text
+
+When creating a fact-check that includes a text or claim, use the `quote` field to specify the text content. This is useful for highlighting specific claims or statements being fact-checked.
+
+__Query__
+
+```graphql
+mutation create {
+  createProjectMedia(input: {
+    media_type: "Claim", # Specifies that the attached media is a text (claim)
+    quote: "The specific claim or statement you are fact-checking.",
+    channel: { main: 1 },
+    set_tags: ["tag1", "tag2"],
+    set_status: "verified",
+    set_claim_description: "Description of the claim.",
+    set_fact_check: {
+      title: "Fact-check title",
+      summary: "Summary of the fact-check findings.",
+      url: "URL to the full fact-check report.",
+      language: "en",
+      publish_report: true
+    }
+  }) {
+    project_media {
+      id
+      full_url
+    }    
+  }
+}
+
+```
+
+### Create a fact-check with a link
+
+To add a fact-check that includes a link, perhaps to an external source or article, use the url field.
+
+__Query__
+
+```graphql
+Copy code
+mutation create {
+  createProjectMedia(input: {
+    media_type: "Link", # Specifies that the attached media is a link
+    url: "https://example.com/the-specific-article-or-source-being-fact-checked",
+    channel: { main: 1 },
+    set_tags: ["tag1", "tag2"],
+    set_status: "verified",
+    set_claim_description: "Description of the claim related to the link.",
+    set_fact_check: {
+      title: "Fact-check title for the linked article",
+      summary: "Summary of the fact-check findings for the linked article.",
+      url: "URL to the full fact-check report.",
+      language: "en",
+      publish_report: true
+    }
+  }) {
+    project_media {
+      id
+      full_url
+    }    
+  }
+}
+```
+
+### Create a fact-check with an image
+
+When adding a fact-check that includes an image, you'll need to upload the image file. Since file uploads might not be directly supported through GraphQL mutations, you may need to use a multipart/form-data request in a tool that supports file uploads, like Postman or a custom client.
+
+__Example with cURL__
+
+```bash
+curl -X POST \
+     -H "X-Check-Token: your-api-token" \
+     -H "X-Check-Team: your-check-workspace-slug" \
+     -F 'query=mutation create { createProjectMedia(input: { media_type: "Image", file: "attach-file-key", channel: { main: 1 }, set_tags: ["tag1", "tag2"], set_status: "verified", set_claim_description: "Description of the claim related to the image.", set_fact_check: { title: "Fact-check title for the image", summary: "Summary of the fact-check findings for the image.", url: "URL to the full fact-check report.", language: "en", publish_report: true } }) { project_media { id full_url } } }' \
+     -F 'file=@/path/to/image.jpg' \
+     "https://check-api.checkmedia.org/api/graphql"
+```
+
+Make sure to replace /path/to/image.jpg with the actual path to the image file you wish to upload, and fill in your API token and workspace slug. This example demonstrates how to send a file along with your GraphQL query in a multipart/form-data request, which is commonly supported by various HTTP clients and tools.
+
 
 ## Update a fact-check
 

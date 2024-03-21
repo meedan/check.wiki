@@ -1881,7 +1881,10 @@ query {
 
 ### Create fact-check not related to any media 
 
+<details>
+<summary>
 Create a fact-check not related to any media, but with a claim, tags, status and the fact-check itself.
+</summary>
 
 __Query__
 
@@ -1988,10 +1991,14 @@ echo
 Here is how each field maps to what is displayed in the Check UI:
 
 ![Fact-check API Diagram](https://user-images.githubusercontent.com/117518/224375539-c0c8f3d8-69e8-4e59-95e5-2410eaa333e8.png)
+</details>
 
 ### Create fact check with attached text
 
+<details>
+<summary>
 When creating a fact-check that includes a text or claim, use the `quote` field to specify the text content. This is useful for highlighting specific claims or statements being fact-checked.
+</summary>
 
 __Query__
 
@@ -2018,12 +2025,15 @@ mutation create {
     }    
   }
 }
-
 ```
+</details>
 
 ### Create a fact-check with a link
 
+<details>
+<summary>
 To add a fact-check that includes a link, perhaps to an external source or article, use the url field.
+</summary>
 
 __Query__
 
@@ -2052,10 +2062,13 @@ mutation create {
   }
 }
 ```
+</details>
 
 ### Create a fact-check with an image
-
+<details>
+<summary>
 When adding a fact-check that includes an image, you'll need to upload the image file. Since file uploads might not be directly supported through GraphQL mutations, you may need to use a multipart/form-data request in a tool that supports file uploads, like Postman or a custom client.
+</summary>
 
 __Example with cURL__
 
@@ -2069,7 +2082,7 @@ curl -X POST \
 ```
 
 Make sure to replace /path/to/image.jpg with the actual path to the image file you wish to upload, and fill in your API token and workspace slug. This example demonstrates how to send a file along with your GraphQL query in a multipart/form-data request, which is commonly supported by various HTTP clients and tools.
-
+</details>
 
 ## Update a fact-check
 

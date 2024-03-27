@@ -2076,9 +2076,9 @@ __Example with cURL__
 curl -X POST \
      -H "X-Check-Token: your-api-token" \
      -H "X-Check-Team: your-check-workspace-slug" \
-     -F 'query=mutation create { createProjectMedia(input: { media_type: "Image", file: "attach-file-key", channel: { main: 1 }, set_tags: ["tag1", "tag2"], set_status: "verified", set_claim_description: "Description of the claim related to the image.", set_fact_check: { title: "Fact-check title for the image", summary: "Summary of the fact-check findings for the image.", url: "URL to the full fact-check report.", language: "en", publish_report: true } }) { project_media { id full_url } } }' \
-     -F 'file=@/path/to/image.jpg' \
-     "https://check-api.checkmedia.org/api/graphql"
+     -F query='mutation create { createProjectMedia(input: { media_type: "UploadedImage", set_status: "verified", set_claim_description: "Description of the claim related to the image.", set_fact_check: { title: "Fact-check title for the image", summary: "Summary of the fact-check findings for the image.", language: "en", publish_report: true } }) { project_media { id dbid } } }' \
+-F file=@/path/to/image/file.jpg  \
+"https://check-api.checkmedia.org/api/graphql"
 ```
 
 Make sure to replace /path/to/image.jpg with the actual path to the image file you wish to upload, and fill in your API token and workspace slug. This example demonstrates how to send a file along with your GraphQL query in a multipart/form-data request, which is commonly supported by various HTTP clients and tools.

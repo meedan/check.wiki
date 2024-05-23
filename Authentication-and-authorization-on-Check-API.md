@@ -7,7 +7,7 @@ Check API is the API service supporting [Check](https://meedan.com/check) and th
 
 ## Authentication
 
-You'll need a token to communicate with the Check API. If you are a Check workspace owner, navigate to the Integrations settings, enable API Access, and click the ‘+ New API Key’ button to generate and receive an API key token for your workspace.
+You'll need a token to communicate with the Check API. If you are a Check workspace owner, navigate to the Integrations settings, enable API Access, and click the `+ New API Key` button to generate and receive an API key token for your workspace.
 
 The authentication token must be sent on header key `X-Check-Token` for all requests to the GraphQL endpoint: `https://check-api.checkmedia.org/api/graphql`.
 

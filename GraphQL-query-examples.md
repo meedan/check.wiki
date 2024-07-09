@@ -2084,6 +2084,40 @@ curl -X POST \
 Make sure to replace /path/to/image.jpg with the actual path to the image file you wish to upload, and fill in your API token and workspace slug. This example demonstrates how to send a file along with your GraphQL query in a multipart/form-data request, which is commonly supported by various HTTP clients and tools.
 </details>
 
+### Create original claim when creating fact check
+
+When adding a fact-check, you can use the `set_original_claim` field to import a URL as the original claim. This URL can be in the following formats:
+
+1. Video URL: This will create a video as the original claim.
+2. Audio URL: This will create an audio as the original claim.
+3. Image URL: This will create a picture/image as the original claim.
+4. Normal URL: A Link will be created as the original claim when the URL does not  point to any type of media.
+5. If the value in `set_original_claim` is not a URL, then the original claim will be created in plain-text.
+
+<details>
+<summary>
+Here is an example of how to use this field:
+</summary>
+
+_Query_
+```graphql
+mutation {
+  createProjectMedia(input: {
+    project_id: 4,
+    set_original_claim: "https://someurl.com/somefile.mp3"
+  }) {
+    project_media {
+      title
+      type
+      url
+    }
+  }
+}
+```
+
+This example will create an audio as the original claim.
+</details>
+
 ## Update a fact-check
 
 __Query__
@@ -2118,39 +2152,7 @@ __Response__
 }
 ```
 
-### Create original claim when creating fact check
 
-When adding a fact-check, you can use the `set_original_claim` field to import a URL as the original claim. This URL can be in the following formats:
-
-1. Video URL: This will create a video as the original claim.
-2. Audio URL: This will create an audio as the original claim.
-3. Image URL: This will create a picture/image as the original claim.
-4. Normal URL: A Link will be created as the original claim when the URL does not  point to any type of media.
-5. If the value in `set_original_claim` is not a URL, then the original claim will be created in plain-text.
-
-<details>
-<summary>
-Here is an example of how to use this field:
-</summary>
-
-_Query_
-```graphql
-mutation {
-  createProjectMedia(input: {
-    project_id: 4,
-    set_original_claim: "https://someurl.com/somefile.mp3"
-  }) {
-    project_media {
-      title
-      type
-      url
-    }
-  }
-}
-```
-
-This example will create an audio as the original claim.
-</details>
 
 ## Delete a fact-check
 

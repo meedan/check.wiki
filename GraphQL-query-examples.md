@@ -23,7 +23,6 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
 
 - [Get team information](#get-team-information)
 - [Get team tags](#get-team-tags)
-- [Get list of projects from a team](#get-list-of-projects-from-a-team)
 - [Get list of status of a team](#get-list-of-status-of-a-team)
 - [Create a project in a team](#create-a-project-in-a-team)
 - [Add new auto task to a team](#add-new-auto-task-to-a-team)
@@ -153,71 +152,6 @@ __Response__
           {
             "node": {
               "text": "music"
-            }
-          }
-        ]
-      }
-    }
-  }
-}
-```
-
-## Get list of projects from a team
-
-List all projects under a team and returns the `title`, `id` and `dbid` for each of them.
-
-__Query__
-
-```graphql
-query {
-  team(slug: "studio-ghibli") {
-    projects {
-      edges {
-        node {
-          title
-          id
-          dbid
-        }
-      }
-    }
-  }
-}
-```
-
-__Response__
-
-```graphql
-{
-  "data": {
-    "team": {
-      "projects": {
-        "edges": [
-          {
-            "node": {
-              "title": "My Neighbor Totoro",
-              "id": "UHJvamVjdC82\n",
-              "dbid": 6
-            }
-          },
-          {
-            "node": {
-              "title": "Ponyo",
-              "id": "UHJvamVjdC8y\n",
-              "dbid": 2
-            }
-          },
-          {
-            "node": {
-              "title": "Princess Mononoke",
-              "id": "UHJvamVjdC81\n",
-              "dbid": 5
-            }
-          },
-          {
-            "node": {
-              "title": "Spirited Away",
-              "id": "UHJvamVjdC80\n",
-              "dbid": 4
             }
           }
         ]

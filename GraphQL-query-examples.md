@@ -508,7 +508,7 @@ __Response__
 ```
 ## Create an item
 
-You can add a link, a claim, a picture or a video to an existent project, optionally with responses to tasks and metadata fields. When answering them, you should send the `slug` of the task or metadata field in order to identify it. Optionally you can also send a `project_id` to identify the list in which the item should be created.
+You can add a link, a claim, a picture or a video to an existent project, optionally with responses to tasks and metadata fields. When answering them, you should send the `slug` of the task or metadata field in order to identify it.
 
 
 ### Create a link
@@ -518,7 +518,6 @@ __Query__
 ```graphql
 mutation create {
   createProjectMedia(input: {
-    project_id: 4,
     url: "https://en.wikipedia.org/wiki/Spirited_Away",
     clientMutationId: "1"
   }) {
@@ -556,7 +555,6 @@ __Query__
 ```graphql
 mutation create {
   createProjectMedia(input: {
-    project_id: 4,
     quote: "Once you've met someone you never really forget them. It just takes a while for your memories to return.",
     clientMutationId: "1"
   }) {
@@ -772,43 +770,6 @@ req = requests.request("POST",
 print(req.text)
 ```
 ## Update an item
-
-### Move the item to another project
-
-To change the project of an item you'll need the project media `id`.
-
-__Query__
-
-```graphql
-mutation {
-  updateProjectMedia(input: {
-    project_id: 4,
-    clientMutationId: "1",
-    id: "UHJvamVjdE1lZGlhLzEwOA==\n"
-  }) {
-    project_media {
-      title
-      description
-      project_id
-    }
-  }
-}
-
-```
-__Response__
-
-```graphql
-{
-  "data": {
-    "updateProjectMedia": {
-      "project_media": {
-        "project_id": 4
-      }
-    }
-  }
-}
-
-```
 
 ### Send an item to trash or restore it
 
@@ -2103,7 +2064,6 @@ _Query_
 ```graphql
 mutation {
   createProjectMedia(input: {
-    project_id: 4,
     set_original_claim: "https://someurl.com/somefile.mp3"
   }) {
     project_media {

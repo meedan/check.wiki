@@ -62,6 +62,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
 - [Delete a fact-check](#delete-a-fact-check)
 - [Update a claim](#update-a-claim)
 - [Send item to trash](#send-item-to-trash)
+- [Create an explainer](#create-explainer)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -2046,8 +2047,6 @@ __Response__
 }
 ```
 
-
-
 ## Delete a fact-check
 
 The example below deletes a fact-check based on its ID.
@@ -2100,6 +2099,40 @@ __Response__
     "updateClaimDescription": {
       "claim_description": {
         "updated_at": "1679006014"
+      }
+    }
+  }
+}
+```
+
+## Create
+
+__Query__
+
+```graphql
+mutation createExplainer {
+  createExplainer(input: {
+    title: "New explainer title",
+    description: "New explainer summary",
+    url: "https://explainer.url/", # Optional
+    language: "en", # Must be the ISO-361 code of a language supported by the workspace (optional)
+    tags: ["tag1", "tag2"] # Optional
+  }) {
+    explainer {
+      id
+    }
+  }
+}
+```
+
+__Response__
+
+```json
+{
+  "data": {
+    "createExplainer": {
+      "explainer": {
+        "id": "RXhwbGFpbmVyLzEK"
       }
     }
   }

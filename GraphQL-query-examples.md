@@ -56,7 +56,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
 - [Add related item](#add-related-item)
 - [List teams a user is related to](#list-teams-a-user-is-related-to)
 - [Get medias, their tipline requests and fact-checks](#get-medias-requests-fact-checks)
-- [Get medias, their tipline requests and when they were requested x responded](#get-medias-requests-timestamps)
+- [Get medias, their tipline requests and when they were requested x responded](#get-medias-created-in-a-month-their-tipline-requests-and-when-they-were-requested-x-responded)
 - [Get imported fact-checks](#get-imported-fact-checks)
 - [Create a fact-check](#create-fact-check)
 - [Update a fact-check](#update-a-fact-check)

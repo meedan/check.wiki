@@ -56,6 +56,7 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
 - [Add related item](#add-related-item)
 - [List teams a user is related to](#list-teams-a-user-is-related-to)
 - [Get medias, their tipline requests and fact-checks](#get-medias-requests-fact-checks)
+- [Get medias, their tipline requests and when they were requested x responded](#get-medias-requests-timestamps)
 - [Get imported fact-checks](#get-imported-fact-checks)
 - [Create a fact-check](#create-fact-check)
 - [Update a fact-check](#update-a-fact-check)
@@ -1739,6 +1740,33 @@ query {
               title
               summary
               url
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+## Get medias created in a month, their tipline requests and when they were requested x responded
+
+__Query__
+
+```graphql
+query {
+  search(query: "{\"eslimit\":10000,\"range\":{\"created_at\":{\"start_time\":\"2024-09-01T00:00:00.000Z\",\"end_time\":\"2024-10-01T00:00:00.000Z\"}}}") {
+    medias(first: 10000) {
+      edges {
+        node {
+          full_url
+          requests(first: 10000, includeChildren: true) {
+            edges {
+              node {
+                dbid
+                created_at
+                responded_at
+              }
             }
           }
         }

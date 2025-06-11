@@ -24,7 +24,6 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
 - [Get team information](#get-team-information)
 - [Get team tags](#get-team-tags)
 - [Get list of status of a team](#get-list-of-status-of-a-team)
-- [Create a project in a team](#create-a-project-in-a-team)
 - [Add new auto task to a team](#add-new-auto-task-to-a-team)
 - [Get tasks created automatically for project items](#get-tasks-created-automatically-for-project-items)
 - [Create an item](#create-an-item)
@@ -34,14 +33,12 @@ project_medias(first: 10, after: "haghx6xsagh\n") {
   - [Create a link and answer team tasks](#create-a-link-and-answer-team-tasks)
   - [Create an image or video](#create-an-image-or-video)
 - [Update an item](#update-an-item)
-  - [Move the item to another project](#move-the-item-to-another-project)
   - [Send an item to trash or restore it](#send-an-item-to-trash-or-restore-it)
   - [Bulk send items to trash or restore them](#bulk-send-items-to-trash-or-restore-them)
   - [Customize title and description if an item](#customize-title-and-description-if-an-item)
   - [Update verification status of an item](#update-verification-status-of-an-item)
 - [Get data from items](#get-data-from-items)
   - [List items of a team](#list-items-of-a-team)
-  - [List items of a project](#list-items-of-a-project)
 - [Get the tasks and responses from an item](#get-the-tasks-and-responses-from-an-item)
 - [Add a comment on an item](#add-a-comment-on-an-item)
 - [Get comments of an item](#get-comments-of-an-item)
@@ -263,39 +260,6 @@ __Response__
             "items_count": 219
           }
         ]
-      }
-    }
-  }
-}
-```
-
-## Create a project in a team
-
-Using the team `dbid` from the first query as `id`, you can create a project under a team.
-
-__Query__
-
-```graphql
-mutation {
-  createProject(input: {
-    clientMutationId: "1",
-    title: "The Cat Returns",
-    team_id: 3
-  }) {
-    project {
-      dbid
-    }
-  }
-}
-```
-__Response__
-
-```graphql
-{
-  "data": {
-    "createProject": {
-      "project": {
-        "dbid": 12
       }
     }
   }
@@ -959,67 +923,6 @@ __Response__
                     }
                   }
                 ]
-              }
-            }
-          }
-        ]
-      }
-    }
-  }
-}
-```
-
-### List items of a project
-
-Sending the `dbid` of a project as `id` you can get the data from project medias. The query below is also returning the field `archived`, that has a boolean value and is `true` when the item is on trash and `false` otherwise
-
-__Query__
-
-```graphql
-query {
-  project(id: "4") {
-    title
-    project_medias(first: 2) {
-      edges {
-        node {
-          archived
-          title
-          media {
-            picture
-            url
-          }
-        }
-      }
-    }
-  }
-}
-```
-__Response__
-
-```graphql
-{
-  "data": {
-    "project": {
-      "title": "Spirited Away",
-      "project_medias": {
-        "edges": [
-          {
-            "node": {
-              "archived": true,
-              "title": "Spirited Away",
-              "media": {
-                "picture": "https://upload.wikimedia.org/wikipedia/en/d/db/Spirited_Away_Japanese_poster.png",
-                "url": "https://en.wikipedia.org/wiki/Spirited_Away"
-              }
-            }
-          },
-          {
-            "node": {
-              "archived": false,
-              "title": "Once you've met someone you never really forget them. It just takes a while for your memories to return.",
-              "media": {
-                "picture": "",
-                "url": null
               }
             }
           }

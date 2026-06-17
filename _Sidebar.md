@@ -14,3 +14,5 @@
 
 ### Contributing
 - [[Coding Guidelines]]
+
+### End-User Guide

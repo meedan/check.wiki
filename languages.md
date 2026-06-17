@@ -1,8 +1,8 @@
 # Languages
 
-1. [Tipline language](https://help.checkmedia.org/en/articles/8772818-languages#h_a1422b6427)
-2. [Interface language](https://help.checkmedia.org/en/articles/8772818-tipline-languages#h_70541b51ee)
-3. [Languages available](https://help.checkmedia.org/en/articles/8772818-tipline-languages#h_f6423db139)
+1. [Tipline language](languages#h_a1422b6427)
+2. [Interface language](tipline-languages#h_70541b51ee)
+3. [Languages available](tipline-languages#h_f6423db139)
 
 ## Tipline language
 

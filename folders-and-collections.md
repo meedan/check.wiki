@@ -2,7 +2,7 @@
 
 Folders and collections are a great way to structure your workspace, as well as saving time searching for items. Your Check workspace allows you to easily create folders and also group them in collections.
 
-**Note:** Folders are positioned below ‘All items’ as well as ‘[Tipline inbox](https://help.checkmedia.org/en/articles/5597789-tipline-inbox)’ and ‘Imported reports’ special lists (when enabled).
+**Note:** Folders are positioned below ‘All items’ as well as ‘[Tipline inbox](tipline-inbox)’ and ‘Imported reports’ special lists (when enabled).
 
 This article explains:
 
@@ -97,7 +97,7 @@ Select one or more filters to apply from the dropdown menu.
   + *Last submitted* - the date an item was last added to Check - this option is valuable when you expect duplicate items to be added to Check.
   + *Updated* - the last time the item was edited by a workspace member.
   + *Published* - The date at which the item’s report was published.
-* **Tag**: Select one or many tags. All [tags available on your workspace](https://help.checkmedia.org/en/articles/3648432-workflow-settings#default-tag-settings) are listed here.
+* **Tag**: Select one or many tags. All [tags available on your workspace](workflow-settings#default-tag-settings) are listed here.
 * **Media type**: Select a media type. You can choose multiple media types from this filter. After selecting your preferred media, you can add more by clicking “+” to the right of the displayed filter.
 
 ![](images/folders-and-collections-12.png)
@@ -107,7 +107,7 @@ Select one or more filters to apply from the dropdown menu.
 * **Report Status:** Select one or multiple statuses that have been added to your workspace. When done, you can click “+” to add more filters.
 * **Language**: Select one or multiple languages. All detected languages across your workspace are listed.
 * **Assignment:** Select one or many user(s) assigned to items.
-* **Metadata:** Filter by any [metadata](https://help.checkmedia.org/en/articles/4346772-metadata) available in your workspace. Depending on the type of metadata, a small form will display ad hoc options to specify the filter.
+* **Metadata:** Filter by any [metadata](metadata) available in your workspace. Depending on the type of metadata, a small form will display ad hoc options to specify the filter.
 
 After choosing the filters, click the play button to apply the filter (**1**), then “Save list” (**2**).
 

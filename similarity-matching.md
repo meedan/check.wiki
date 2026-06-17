@@ -42,7 +42,7 @@ To move another item’s media into an item:
 
 # **Automatic media matching process**
 
-When media is added to your workspace—through a tipline, the [browser extension](http://help.checkmedia.org/en/articles/8772897-check-s-browser-extension#h_d374c7e134), an import, or by manually adding an item—Check automatically evaluates whether it is similar to any existing media. Check then takes one of three steps:
+When media is added to your workspace—through a tipline, the [browser extension](check-s-browser-extension#h_d374c7e134), an import, or by manually adding an item—Check automatically evaluates whether it is similar to any existing media. Check then takes one of three steps:
 
 * **Automatic match** — If the new media is highly similar to some existing media, Check automatically adds the new media to the media pane of the corresponding item. If the existing item has a published fact-check report, Check will also send the fact-check to the user who submitted the new media.
 * **Suggestion** — If the new media is similar to some existing media but we’re not confident that it’s a perfect match, Check adds the new media to the Suggestions tab of the corresponding item.

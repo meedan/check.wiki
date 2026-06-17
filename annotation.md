@@ -24,14 +24,14 @@ Navigate to the Annotation tab and click ‘New annotation field’ and select a
 * Date: allows users to add and restrict timezones.
 * Single select field: allows you to input a prompt and list options, where workspace members can only select one value.
 * Multiple fields: allows selection of multiple values.
-* File upload: prompts workspace members to upload files. Learn more about supported file formats [here](https://help.checkmedia.org/en/articles/3546268-supported-item-types#supported-media-types).
+* File upload: prompts workspace members to upload files. Learn more about supported file formats [here](supported-item-types#supported-media-types).
 * URL: allows users to input single or multiple urls.
 
 **Note**: annotation field types cannot be changed when fields have already been filled in items.
 
 Once you add your annotations, you can:
 
-* Specify if the field will be displayed in the [browser extension](https://help.checkmedia.org/en/articles/4423863-using-the-check-browser-extension).
+* Specify if the field will be displayed in the [browser extension](using-the-check-browser-extension).
 * Set the requirement that it is a mandatory field in the browser extension, and requires an answer.
 * Edit or delete the field.
 

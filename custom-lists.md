@@ -8,7 +8,7 @@ To create a custom list from scratch:
 
 1. On the left sidebar menu, next to the **Custom lists** label, click the **+** icon.
 2. Name your list and press **Create list**.
-3. At the top of the page, click **Filter** and add at least one filter. Learn more about [applying filters](http://help.checkmedia.org/en/articles/8720696-filters#h_f664a2ced8).
+3. At the top of the page, click **Filter** and add at least one filter. Learn more about [applying filters](filters#h_f664a2ced8).
 4. After applying filters, click **Save** to save your changes to the new list.
 
 # **Create a custom list from a search or an existing list**

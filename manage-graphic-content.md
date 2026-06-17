@@ -13,7 +13,7 @@ To add a content warning to media:
 
 # **Automatically detect sensitive media and add a content warning**
 
-To automatically detect and flag sensitive media, use [Rules](http://help.checkmedia.org/en/articles/8772836-rules#h_7e55c88b6e):
+To automatically detect and flag sensitive media, use [Rules](rules#h_7e55c88b6e):
 
 1. Navigate to the **Rules** settings page.
 2. Click **New Rule**.

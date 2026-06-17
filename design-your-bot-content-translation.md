@@ -1,6 +1,6 @@
 # Design your bot - Content & Translation
 
-To get started, learn [here](https://help.checkmedia.org/en/articles/8772787-design-your-tipline) how to access the tipline settings and apply the suggestions outlined in this article.
+To get started, learn [here](design-your-tipline) how to access the tipline settings and apply the suggestions outlined in this article.
 
 ## 1 - Greetings
 

@@ -1,6 +1,6 @@
 # Design your tipline
 
-To get started, first, learn [how to setup your tipline bot](https://help.checkmedia.org/en/articles/8772777-setup-your-tipline-bot).
+To get started, first, learn [how to setup your tipline bot](setup-your-tipline-bot).
 
 Use the Design your bot page to customize bot messages, configure tipline menu options, integrate multimedia content into your tipline using resources, and add language translations for multilingual tiplines.
 
@@ -27,7 +27,7 @@ Use the content and translation page to customize your tipline bot’s messages.
 | **Newsletter opt-in and opt-out:** | Encourage users to subscribe to your newsletter.  A good ‘Newsletter opt-in message’:   * Describes what content subscribers will receive and how frequently: *“📬Subscribe now to receive our daily updates on the latest election news”* * Guides users on how to subscribe: *“➡️Tap the 'Subscribe' button.”* |
 | **Option not available:** | Let users know they have submitted content that the bot did not understand: *"I'm sorry, I didn't understand your message. Use the menu to select an option ⬇️”* |
 | **Conversation time out:** | After 15 minutes of inactivity, notify the user that the conversation has ended and show them how to start a new one: *“Thank you for contacting us! Type any key to start a new chat.”* |
-| **Inactive bot:** | Informs users that the tipline is inactive. You can even add a message to let the users know about other ways to reach out.  Read more on how to pause the bot here [Setup your tipline bot](http://help.checkmedia.org/en/articles/8772777-setup-your-tipline-bot#h_ec472becaf).  **Example:**  **Opportunity to let users know about other ways to reach out**  *“I am currently on a break. You can get in touch with us from the contact section on our website.”* |
+| **Inactive bot:** | Informs users that the tipline is inactive. You can even add a message to let the users know about other ways to reach out.  Read more on how to pause the bot here [Setup your tipline bot](setup-your-tipline-bot#h_ec472becaf).  **Example:**  **Opportunity to let users know about other ways to reach out**  *“I am currently on a break. You can get in touch with us from the contact section on our website.”* |
 
 ## Main Menu and Resources
 

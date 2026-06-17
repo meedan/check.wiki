@@ -14,7 +14,7 @@ Links for the Tipline, resources, and reports are automatically added to your UR
 
 UTM parameters enable you to track traffic from:
 
-1. **[Fact-check reports](https://help.checkmedia.org/en/articles/3627266-fact-check-report)** - report links shared from the Tipline can be tracked to their destination. URLs added in the item’s report panel are automatically added to the report editor’s text box.
+1. **[Fact-check reports](fact-check-report)** - report links shared from the Tipline can be tracked to their destination. URLs added in the item’s report panel are automatically added to the report editor’s text box.
 
    Once the report is generated, the item’s details card will have UTM code at the end of the link: **utm\_source=check\_report**
 
@@ -22,13 +22,13 @@ UTM parameters enable you to track traffic from:
 
 **Note:** the UTM will not be displayed on the report's visual card.
 
-**2. [Resources](https://help.checkmedia.org/en/articles/5982401-tipline-bot-settings#h_ebfb273af6)** - URLs from RSS feeds or articles added as resources enable you to see where they are shared. Either add resources manually or create RSS feeds.
+**2. [Resources](tipline-bot-settings#h_ebfb273af6)** - URLs from RSS feeds or articles added as resources enable you to see where they are shared. Either add resources manually or create RSS feeds.
 
 Once the resource is created, the item’s details card will have UTM code at the end of the link: **utm\_source=check\_resource**
 
 ![](images/utm-parameters-1.png)
 
-3. **[Content & Translation](https://help.checkmedia.org/en/articles/5982401-tipline-bot-settings#h_231d1cf593)** - add URLs to your tipline messages and instructions to help identity which specific links get clicked on.
+3. **[Content & Translation](tipline-bot-settings#h_231d1cf593)** - add URLs to your tipline messages and instructions to help identity which specific links get clicked on.
 
 Once an URL is added to the menu messages, it will have UTM code at the end of the link: ***utm\_source=check\_resource***
 

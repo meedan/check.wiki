@@ -13,7 +13,7 @@ Allow your audience to easily access your tipline by copying WABA links availabl
 
 ![](images/whatsapp-tipline-promotion-0.gif)
 
-The WABA link can also be pasted into the [report settings](https://help.checkmedia.org/en/articles/3627266-fact-check-report#set-default-text-for-your-reports) section to follow all fact-check reports sent to tipline users:
+The WABA link can also be pasted into the [report settings](fact-check-report#set-default-text-for-your-reports) section to follow all fact-check reports sent to tipline users:
 
 ![](images/whatsapp-tipline-promotion-1.png)
 
@@ -71,5 +71,5 @@ Use tailored paid ads with tipline short links on social media platforms with a 
 
 **What’s next?**
 
-* Check out our [best practices](https://help.checkmedia.org/en/articles/6460612-best-practices-to-drive-engagement-on-your-tipline) article showing you how to create meaningful tipline user experiences.  
+* Check out our [best practices](best-practices-to-drive-engagement-on-your-tipline) article showing you how to create meaningful tipline user experiences.  
   ​

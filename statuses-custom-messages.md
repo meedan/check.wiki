@@ -1,6 +1,6 @@
 # Statuses - Custom Messages
 
-To get started, learn [here](https://help.checkmedia.org/en/articles/3623387-item-status) how to access the status settings and apply the suggestions outlined in this article.
+To get started, learn [here](item-status) how to access the status settings and apply the suggestions outlined in this article.
 
 ## 1 - In Progress
 

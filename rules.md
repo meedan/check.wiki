@@ -17,7 +17,7 @@ Check offers many conditions. We’ve listed some here that may require addition
 
 * “Content contains one or more of the following keywords” refers to keywords in the claim.
 * “Extracted text contains keyword” identifies text extracted from media.
-* “Item has been detected as” identifies media flagged as containing a specific category of [sensitive content](http://help.checkmedia.org/en/articles/8721675-manage-graphic-content#h_69b5f62833).
+* “Item has been detected as” identifies media flagged as containing a specific category of [sensitive content](manage-graphic-content#h_69b5f62833).
 * “Item language is” refers to the language of an item’s fact-check.
 * “Item type is” refers to the type of media (photo, video, etc.) contained in an item.
 

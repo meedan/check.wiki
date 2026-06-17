@@ -4,11 +4,11 @@
 
 Learn how to:
 
-* [Connect a tipline](https://help.checkmedia.org/en/articles/11046861-tiplines#h_b3fb0cd49c)
-* [Configure the tipline menu, prompts, and responses](https://help.checkmedia.org/en/articles/11046861-tiplines#h_81dc85bd29)
-* [Send newsletters](https://help.checkmedia.org/en/articles/11046861-tiplines#h_57131f83e5)
-* [Pause the tipline](https://help.checkmedia.org/en/articles/11046861-tiplines#h_2d644f9561)
-* [Disconnect the tipline](https://help.checkmedia.org/en/articles/11046861-tiplines#h_60f7ba2bfb)
+* [Connect a tipline](tiplines#h_b3fb0cd49c)
+* [Configure the tipline menu, prompts, and responses](tiplines#h_81dc85bd29)
+* [Send newsletters](tiplines#h_57131f83e5)
+* [Pause the tipline](tiplines#h_2d644f9561)
+* [Disconnect the tipline](tiplines#h_60f7ba2bfb)
 
 ## How to connect a tipline
 
@@ -19,10 +19,10 @@ Check lets you communicate directly with your audience across various messaging 
 Click on any of the options below to dive into the connection steps!
 
 * [WhatsApp](https://docs.google.com/forms/d/e/1FAIpQLScVjcf9pxdB0laYcvaOqv1hqY0tDiLl6PTj49exZKlkkrhNXQ/viewform)
-* [Facebook Messenger](https://help.checkmedia.org/en/articles/11046861-tiplines#h_3c312cd60e)
-* [Telegram](https://help.checkmedia.org/en/articles/11046861-tiplines#h_337164f164)
-* [Viber](https://help.checkmedia.org/en/articles/11046861-tiplines#h_ce2a0777ae)
-* [Line](https://help.checkmedia.org/en/articles/11046861-tiplines#h_a4af16c0cb)
+* [Facebook Messenger](tiplines#h_3c312cd60e)
+* [Telegram](tiplines#h_337164f164)
+* [Viber](tiplines#h_ce2a0777ae)
+* [Line](tiplines#h_a4af16c0cb)
 
 ## Facebook Messenger
 

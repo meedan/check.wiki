@@ -13,7 +13,7 @@ Allow your audience to easily access your tipline by copying short links availab
 
 ![](images/tipline-promotion-tips-elections-special-0.gif)
 
-The short link can also be pasted into the [report settings](https://help.checkmedia.org/en/articles/3627266-fact-check-report#set-default-text-for-your-reports) section to follow all fact-check reports sent to tipline users:
+The short link can also be pasted into the [report settings](fact-check-report#set-default-text-for-your-reports) section to follow all fact-check reports sent to tipline users:
 
 ![](images/tipline-promotion-tips-elections-special-1.png)
 
@@ -57,4 +57,4 @@ Telemundo ran Facebook ad campaigns from November 1 to November 8 to reach Hispa
 
 **What’s next?**
 
-* Check out our [best practices](https://help.checkmedia.org/en/articles/6460612-best-practices-to-drive-engagement-on-your-tipline) article showing you how to create meaningful tipline user experiences.
+* Check out our [best practices](best-practices-to-drive-engagement-on-your-tipline) article showing you how to create meaningful tipline user experiences.

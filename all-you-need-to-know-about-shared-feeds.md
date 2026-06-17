@@ -2,18 +2,18 @@
 
 This article explains:
 
-1. [What is a Shared Feed](http://help.checkmedia.org/en/articles/6473124-shared-feed#h_1b83447f80)
-2. [What are the benefits of using a Shared Feed?](http://help.checkmedia.org/en/articles/6473124-shared-feed#h_0d264205c3)
-3. [How does the Shared Feed work?](http://help.checkmedia.org/en/articles/6473124-shared-feed#h_202fe1b292)
+1. [What is a Shared Feed](shared-feed#h_1b83447f80)
+2. [What are the benefits of using a Shared Feed?](shared-feed#h_0d264205c3)
+3. [How does the Shared Feed work?](shared-feed#h_202fe1b292)
 
-   1. [What are custom lists?](http://help.checkmedia.org/en/articles/6473124-shared-feed#h_9f75cc8227)
-   2. [Why use custom lists?](http://help.checkmedia.org/en/articles/6473124-shared-feed#h_bce5768886)
-   3. [What’s the process for setting up custom lists?](http://help.checkmedia.org/en/articles/6473124-shared-feed#h_de7ccb2fc5)
-4. [What can be shared on the Shared Feed?](http://help.checkmedia.org/en/articles/6473124-shared-feed#h_8a42c6b5de)
-5. [Use case: Distribution](http://help.checkmedia.org/en/articles/6473124-shared-feed#h_1f242d4d12)
-6. [Querying the shared feed](http://help.checkmedia.org/en/articles/6473124-shared-feed#h_354168f91e)
-7. [Common questions about the Shared Feed](http://help.checkmedia.org/en/articles/6473124-shared-feed#h_46e8c085b5)
-8. [Steps to share content on a Shared Feed](http://help.checkmedia.org/en/articles/6473124-shared-feed#h_e241c32f5e)
+   1. [What are custom lists?](shared-feed#h_9f75cc8227)
+   2. [Why use custom lists?](shared-feed#h_bce5768886)
+   3. [What’s the process for setting up custom lists?](shared-feed#h_de7ccb2fc5)
+4. [What can be shared on the Shared Feed?](shared-feed#h_8a42c6b5de)
+5. [Use case: Distribution](shared-feed#h_1f242d4d12)
+6. [Querying the shared feed](shared-feed#h_354168f91e)
+7. [Common questions about the Shared Feed](shared-feed#h_46e8c085b5)
+8. [Steps to share content on a Shared Feed](shared-feed#h_e241c32f5e)
 
 ## **What is a Shared Feed?**
 
@@ -50,7 +50,7 @@ These lists not only determine what data is shared but also control which conten
 
 ## **Why use custom lists?**
 
-Custom lists provide flexibility and granularity [using filters](https://help.checkmedia.org/en/articles/8720696-filters#h_f664a2ced8), enabling partners to:
+Custom lists provide flexibility and granularity [using filters](filters#h_f664a2ced8), enabling partners to:
 
 * Focus on specific narratives or topics that are most relevant to their needs.
 * Share targeted data without revealing unnecessary details.
@@ -60,7 +60,7 @@ Custom lists provide flexibility and granularity [using filters](https://help.ch
 
 To create a custom list:
 
-* Define the criteria for content selection (e.g., specific [keywords or tags](https://help.checkmedia.org/en/articles/8720966-tags#h_8428fa9fc9), start date, type of content shared, etc…).
+* Define the criteria for content selection (e.g., specific [keywords or tags](tags#h_8428fa9fc9), start date, type of content shared, etc…).
 * Determine whether the list will be filled manually or automatically.
 * Configure the list settings to control what data is shared through that list.
 

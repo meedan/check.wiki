@@ -14,7 +14,7 @@ Note: You can include a link to a website anytime the report is sent to referenc
 
 ## Creating a fact-check report
 
-1. Set the appropriate fact-check [rating](http://help.checkmedia.org/en/articles/3623387-item-status#h_a96b5354ad);
+1. Set the appropriate fact-check [rating](item-status#h_a96b5354ad);
 2. Add a claim to access the **Fact-check** section
 3. Add a fact-check title, how you'd like the audience to read it.
 4. Fill the summary with the context and the rating of your fact-check.

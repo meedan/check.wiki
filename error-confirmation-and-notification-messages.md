@@ -9,7 +9,7 @@ Error messages are displayed when an action does not result as expected.
 Examples of possible error messages happen where:
 
 * An item from an already published item fails to be imported (error by user), OR
-* An item could not be loaded after manual input (error in Check) which can be [reported as a bug](https://help.checkmedia.org/en/articles/3948098-report-a-bug-on-check)
+* An item could not be loaded after manual input (error in Check) which can be [reported as a bug](report-a-bug-on-check)
 
 Error messages appear centered at the top of the page and do not fade away until the ‘x’ to their right is clicked.
 

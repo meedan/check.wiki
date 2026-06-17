@@ -10,7 +10,7 @@ Here’s how to do it:
 
 1. Navigate to your workspace settings and then click **Tipline.**
 2. Once in the tipline settings page, click the **Platforms** tab.
-3. Click any messaging platform you want to connect except [WhatsApp](http://help.checkmedia.org/en/articles/8772777-setup-your-tipline-bot#h_42d65a3d51).
+3. Click any messaging platform you want to connect except [WhatsApp](setup-your-tipline-bot#h_42d65a3d51).
 
 # Available messaging platforms
 

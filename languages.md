@@ -1,8 +1,8 @@
 # Languages
 
-1. [Tipline language](languages#h_a1422b6427)
-2. [Interface language](tipline-languages#h_70541b51ee)
-3. [Languages available](tipline-languages#h_f6423db139)
+1. [Tipline language](https://github.com/meedan/check/wiki/languages#tipline-language)
+2. [Interface language](https://github.com/meedan/check/wiki/languages#interface-language)
+3. [Languages available](https://github.com/meedan/check/wiki/languages#languages-available)
 
 ## Tipline language
 

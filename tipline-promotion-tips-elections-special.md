@@ -2,10 +2,10 @@
 
 Text messages with misleading election information can hit voters from all states. Fact-checkers can be part of election awareness in many ways. Here are a few of the most common strategies:
 
-1. [Short links](#h_fd2dad1cf8)
-2. [QR codes](#h_b1e1248ace)
-3. [Promotion on social media channels](#h_7861504288)
-4. [Paid social media ads](#h_165e114b17)
+1. [Short links](#short-links)
+2. [QR codes](#qr-codes)
+3. [Promotion on social media channels](#promote-on-social-media-channels)
+4. [Paid social media ads](#advertise-through-paid-social-media-ads)
 
 ## Short links
 
@@ -13,7 +13,7 @@ Allow your audience to easily access your tipline by copying short links availab
 
 ![](images/tipline-promotion-tips-elections-special-0.gif)
 
-The short link can also be pasted into the [report settings](fact-check-report#set-default-text-for-your-reports) section to follow all fact-check reports sent to tipline users:
+The short link can also be pasted into the [report settings](https://github.com/meedan/check/wiki/fact-check-reports-guide) section to follow all fact-check reports sent to tipline users:
 
 ![](images/tipline-promotion-tips-elections-special-1.png)
 
@@ -57,4 +57,4 @@ Telemundo ran Facebook ad campaigns from November 1 to November 8 to reach Hispa
 
 **What’s next?**
 
-* Check out our [best practices](best-practices-to-drive-engagement-on-your-tipline) article showing you how to create meaningful tipline user experiences.
+* Check out our [best practices](https://github.com/meedan/check/wiki/tipline-promotion-tips-elections-special) article showing you how to create meaningful tipline user experiences.

@@ -8,7 +8,7 @@
 4. Click **Select**, choose a value for the category, and click **Done**.
 5. Click **Apply** to filter your search results.
 
-If you plan on using the same filters again, save your filters to a custom list by clicking **Save**. Learn more about [saving searches](custom-lists#h_32586a425f) into custom lists.
+If you plan on using the same filters again, save your filters to a custom list by clicking **Save**. Learn more about [saving searches](https://github.com/meedan/check/wiki/custom-lists#create-a-custom-list-from-scratch) into custom lists.
 
 To remove a filter, hover over the icon next to the filter’s name. Click the red **X** that appears.
 

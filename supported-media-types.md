@@ -2,11 +2,11 @@
 
 This document describes the media Check supports to be added onto your workspace either manually, using the browser extension or Tiplines.
 
-* [Links](#h_33243db7cb)
-* [Texts](#h_8517628365)
-* [Images](#h_b0abe3c1d4)
-* [Video](#h_ba47eeb32f)
-* [Audio](#h_4c0f9416e2)
+* [Links](#links)
+* [Texts](#texts)
+* [Images](#images)
+* [Video](#videos)
+* [Audio](#audios)
 
 You can upload the following file types to your Check workspace:
 
@@ -16,7 +16,7 @@ Used to capture social media posts, web articles, images, and videos that are ho
 
 # Texts
 
-If you are receiving items via a [Check tipline](creating-your-tipline-bot), an item will be of the type text only if none of the other supported item types are associated with it.
+If you are receiving items via a [Check tipline](https://github.com/meedan/check/wiki/setup-your-tipline-bot), an item will be of the type text only if none of the other supported item types are associated with it.
 
 Some messaging services may limit the number of characters users can send through Tiplines.
 
@@ -29,7 +29,7 @@ The requirements for submitting images are:
 * Min dimensions: 1px wide X 1px high.
 * Max dimensions: 10,000px wide X 10,000px high.
 
-From within the fact-check panel, by clicking on the **Image actions** is possible to download the file, extract transcription and do a [reverse image search](reverse-image-search).
+From within the fact-check panel, by clicking on the **Image actions** is possible to download the file, extract transcription and do a [reverse image search](https://github.com/meedan/check/wiki/reverse-image-search).
 
 # Videos
 
@@ -39,7 +39,7 @@ The requirements for submitting videos are:
 * For Tipline: Max size: depends on the platform: WhatsApp - 10MB; Facebook Messenger - 10 MB; Twitter DMs - 10MB
 * Supported file types: mp4, ogg, ogv, webm, mov, m4v
 
-From within the fact-check panel, by clicking on the **Video actions** is possible to download the file, reverse image search, change playback speed and extract text from the image through [Optical Character Recognition (OCR)](optical-character-recognition-ocr).
+From within the fact-check panel, by clicking on the **Video actions** is possible to download the file, reverse image search, change playback speed and extract text from the image through [Optical Character Recognition (OCR)](https://github.com/meedan/check/wiki/supported-media-types).
 
 Some sources may limit the number of videos that are extracted in a time frame, but the Check item will always be created, regardless of the limitation of the source.
 
@@ -50,4 +50,4 @@ The requirements for submitting audios are:
 * Max size: 954MB
 * Supported file types: mp3, wav, ogg
 
-From within the fact-check panel, by clicking on the **Audio actions** is possible to download, change playback speed, and [extract transcription](audio-transcription).
+From within the fact-check panel, by clicking on the **Audio actions** is possible to download, change playback speed, and [extract transcription](https://github.com/meedan/check/wiki/supported-media-types).

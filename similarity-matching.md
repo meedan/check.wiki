@@ -2,8 +2,8 @@
 
 Items represent a single claim. Because multiple pieces of media can contain the same claim, Check makes it easy to match similar media into the same item. This article explains:
 
-* [How matching works](#h_6207fda77e)
-* [How to train the algorithm by reviewing its suggestions](#h_5e74f8a282)
+* [How matching works](#manual-matching-process)
+* [How to train the algorithm by reviewing its suggestions](#accept-and-reject-suggestions)
 
 # **Basics of similarity matching**
 
@@ -42,7 +42,7 @@ To move another item’s media into an item:
 
 # **Automatic media matching process**
 
-When media is added to your workspace—through a tipline, the [browser extension](check-s-browser-extension#h_d374c7e134), an import, or by manually adding an item—Check automatically evaluates whether it is similar to any existing media. Check then takes one of three steps:
+When media is added to your workspace—through a tipline, the [browser extension](https://github.com/meedan/check/wiki/checks-browser-extension#start-using-the-browser-extension), an import, or by manually adding an item—Check automatically evaluates whether it is similar to any existing media. Check then takes one of three steps:
 
 * **Automatic match** — If the new media is highly similar to some existing media, Check automatically adds the new media to the media pane of the corresponding item. If the existing item has a published fact-check report, Check will also send the fact-check to the user who submitted the new media.
 * **Suggestion** — If the new media is similar to some existing media but we’re not confident that it’s a perfect match, Check adds the new media to the Suggestions tab of the corresponding item.

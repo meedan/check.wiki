@@ -6,18 +6,18 @@ Click the help button at the bottom right of the page. You can choose the option
 
 Click here to jump directly to any topic
 
-* [Check accounts](faq#h_5179f5cb5f)
-* [Workspace settings](faq#h_8a93367968)
-* [Team management](faq#h_3c7396c8df)
-* [User permissions](faq#h_5412c77ea5)
-* [Finding claims and tipline users](faq#h_c5e388514e)
-* [Item pages](faq#h_1379432e53)
-* [Matching content](faq#h_ed229e1b8f)
-* [Publishing reports](faq#h_8fb60cdff7)
-* [Tipline user management](faq#h_aa6a94da10)
-* [Data](faq#h_347f2b3bd6)
-* [Browser extension](faq#h_f29667f2a1)
-* [General questions](faq#h_db9205f377)
+* [Check accounts](https://github.com/meedan/check/wiki/faq#check-accounts)
+* [Workspace settings](https://github.com/meedan/check/wiki/faq#workspace-settings)
+* [Team management](https://github.com/meedan/check/wiki/faq#team-management)
+* [User permissions](https://github.com/meedan/check/wiki/faq#check-user-permissions)
+* [Finding claims and tipline users](https://github.com/meedan/check/wiki/faq#search)
+* [Item pages](https://github.com/meedan/check/wiki/faq#item-pages)
+* [Matching content](https://github.com/meedan/check/wiki/faq#matching-content)
+* [Publishing reports](https://github.com/meedan/check/wiki/faq#publishing-reports)
+* [Tipline user management](https://github.com/meedan/check/wiki/faq#tipline-user-management)
+* [Data](https://github.com/meedan/check/wiki/faq#data)
+* [Browser extension](https://github.com/meedan/check/wiki/faq#browser-extension)
+* [General questions](https://github.com/meedan/check/wiki/faq#general-questions)
 
 ## Check accounts
 
@@ -35,11 +35,11 @@ From your User settings, click the Privacy tab, scroll down then click **Delete 
 
 **Why can't I assign items?**
 
-Check your permission level by clicking the menu on the left bottom of the page. If you are a Collaborator, you will not be able to assign items. Request the Admin of your workspace to upgrade your permission settings. [Learn more about permissions here](team-settings)
+Check your permission level by clicking the menu on the left bottom of the page. If you are a Collaborator, you will not be able to assign items. Request the Admin of your workspace to upgrade your permission settings. [Learn more about permissions here](https://github.com/meedan/check/wiki/team-settings)
 
 **Can I view the workspace in another language other than English?**
 
-Yes, you can view Check's interface in these [languages](languages#h_70541b51ee).
+Yes, you can view Check's interface in these [languages](https://github.com/meedan/check/wiki/languages#interface-language).
 
 ## Search
 
@@ -51,14 +51,14 @@ Whether on a feed or a tipline workspace, users can launch a search based on tex
 
 The item you added has been suggested or automatically matched to another similar item. Toggle on the **Show similar** button.
 
-If the item can still not be found, it may have been sent to [Spam](managing-spam-and-trash). If you send a message to the spam and then a similar message is received it will be also sent to the trash.
+If the item can still not be found, it may have been sent to [Spam](https://github.com/meedan/check/wiki/spam-and-trash). If you send a message to the spam and then a similar message is received it will be also sent to the trash.
 
 **How do I find users and create priority lists to answer?**
 
 * Click 'Search settings' beneath the search bar
 * In the 'Request' section select 'Username / phone number' and then 'Update' the setting.
 * Paste the tipline username or phone number in the search bar, which will display all their requests.
-* Click 'Save' above the requests and input a name for the [custom list](filtered-lists) that will be dynamically updated every time the user submits a request.
+* Click 'Save' above the requests and input a name for the [custom list](https://github.com/meedan/check/wiki/custom-lists) that will be dynamically updated every time the user submits a request.
 
 ## Matching content
 
@@ -84,25 +84,25 @@ Content is either matched or suggested when:
 
 **I incorrectly matched two items with completely different topics. What can I do?**
 
-You can detach items using these [steps](similarity-matching-and-suggestions#h_dcff036280).
+You can detach items using these [steps](https://github.com/meedan/check/wiki/similarity-matching).
 
 ## Item pages
 
 **Why are the Facebook shares, comments, and reactions not displayed on an item page?**
 
-Social share counts may not be visible in folders or within items due to their having sensitive content which is only available for logged-in users. Items taken offline will also not display social share count numbers. Learn more on what metrics are tracked [here](https://help.crowdtangle.comwhat-data-is-crowdtangle-tracking).
+Social share counts may not be visible in folders or within items due to their having sensitive content which is only available for logged-in users. Items taken offline will also not display social share count numbers. Learn more on what metrics are tracked [here](https://help.crowdtangle.com/en/articles/1140930-what-data-is-crowdtangle-tracking).
 
 **I am unable to change the status of this tipline item because it is locked. How can I update it?**
 
-This is because the report has been published. Open the [report editor](fact-check-report#h_ff2b6732ad) and pause it so you can update the status.
+This is because the report has been published. Open the [report editor](https://github.com/meedan/check/wiki/fact-check-reports-guide) and pause it so you can update the status.
 
 ## Check user permissions
 
 **I seem to be able to edit some Check content but not everything. Why is that happening?**
 
-Please know that we have different [permissions](permissions-in-check) for different Check user roles.
+Please know that we have different [permissions](https://github.com/meedan/check/wiki/team-settings) for different Check user roles.
 
-To know the exact permissions granted to each role, please have a look at our [detailed "Roles" guide](permissions-in-check)
+To know the exact permissions granted to each role, please have a look at our [detailed "Roles" guide](https://github.com/meedan/check/wiki/team-settings)
 
 ## Publishing reports
 
@@ -120,7 +120,7 @@ Your tipline users will receive a notification when the search results are ready
 
 **How do I change the status of the items?**
 
-To change the status, you need to have an Admin or Editor [permission](permissions-in-check). Check this item about [editing statuses](status-settings#h_27f92b2d63).
+To change the status, you need to have an Admin or Editor [permission](https://github.com/meedan/check/wiki/team-settings). Check this item about [editing statuses](https://github.com/meedan/check/wiki/item-status).
 
 **What does the green tick mean on the request tab? If it doesn't appear, does it mean that the answer hasn't been sent?**
 
@@ -134,13 +134,13 @@ If there is no green tick, this indicates the tipline user was happy with at lea
 
 **How can I remove a language from my workspace?**
 
-Learn [here](adding-languages-to-your-workspace#h_528e86c5c8) how to do it.
+Learn [here](https://github.com/meedan/check/wiki/languages) how to do it.
 
 ## Browser extension
 
 **How I can see all items from the browser extension?**
 
-From **All items** add a filter, select **Channel,** and click **Browser extension**. You can then save a custom list following these [steps](filtered-lists#h_6c098c4c6a).
+From **All items** add a filter, select **Channel,** and click **Browser extension**. You can then save a custom list following these [steps](https://github.com/meedan/check/wiki/custom-lists).
 
 ## Tipline user management
 
@@ -148,8 +148,8 @@ From **All items** add a filter, select **Channel,** and click **Browser extensi
 
 The bot will not respond to the user, and their future messages won't appear in Check. Note that this will ban the spammer user forever, so please make sure that the user is not liable to submit verifiable fact checks before banning them.
 
-1. [Create](status-settings#h_304168831b) a new status. Example: Ban User
-2. [Create a new rule](automation-and-filtering-rules#h_0db41f17e7) that **IF** 'Item status is' (the name of the status created in step 1)
+1. [Create](https://github.com/meedan/check/wiki/item-status) a new status. Example: Ban User
+2. [Create a new rule](https://github.com/meedan/check/wiki/rules) that **IF** 'Item status is' (the name of the status created in step 1)
 3. **THEN** 'Ban submitter'
 4. Apply the status in step 1 to the message sent by the user you'd like to ban.
 
@@ -206,7 +206,7 @@ Yes, they are.
 
 **Can I view the workspace in another language by adding it from the settings?**
 
-No, doing this adds the language to the tipline. Use these [steps](localization-language) to change the workspace display from the browser settings.
+No, doing this adds the language to the tipline. Use these [steps](https://github.com/meedan/check/wiki/languages) to change the workspace display from the browser settings.
 
 **Sometimes Check pages aren't fully loaded. Why is this happening?**
 

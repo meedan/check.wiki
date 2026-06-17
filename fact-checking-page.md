@@ -13,8 +13,8 @@ Item names are determined by the available information when an item is created. 
 
 The fact-checking process starts with media, like photos, videos, and links. Media can come from several different sources:
 
-* **Tipline** — Tipline source media from readers through messaging services like WhatsApp and Facebook Messenger. Each tipline user request contains a piece of media like text or a photo. Learn more about [setting up a tipline](setup-your-tipline-bot#h_ec472becaf).
-* **Browser extension** — The Check browser extension enables you to add media—in the form of links — while on other web pages. Learn more about using [Check’s browser extension](check-s-browser-extension#h_d374c7e134).
+* **Tipline** — Tipline source media from readers through messaging services like WhatsApp and Facebook Messenger. Each tipline user request contains a piece of media like text or a photo. Learn more about [setting up a tipline](https://github.com/meedan/check/wiki/setup-your-tipline-bot#line).
+* **Browser extension** — The Check browser extension enables you to add media—in the form of links — while on other web pages. Learn more about using [Check’s browser extension](https://github.com/meedan/check/wiki/checks-browser-extension#start-using-the-browser-extension).
 * **Manually adding an item** — It’s also possible to add an item from within the Check workspace. To add an item manually:
 
 1. Navigate to the items page.
@@ -22,13 +22,13 @@ The fact-checking process starts with media, like photos, videos, and links. Med
 3. Add a claim with a link or upload media and choose the item status that represents its position in your editorial workflow.
 4. Click **Submit**.
 
-* **API import** —To import many items, use Check’s API. Learn more about using [Check’s API to import items](check-api-introduction#h_fc87e8e153).
+* **API import** —To import many items, use Check’s API. Learn more about using [Check’s API to import items](https://github.com/meedan/check/wiki/check-api).
 
 # **Group similar media**
 
 All media contain a claim, which is the statement being fact-checked. Check’s basic unit of content is the item, which is a single claim and fact-check with one or more pieces of media.
 
-All media containing the same claim will be automatically added to the same item. Learn more about automatic [similarity matching](similarity-matching#h_d0184e410d). It’s also possible to manually add media to an item.
+All media containing the same claim will be automatically added to the same item. Learn more about automatic [similarity matching](https://github.com/meedan/check/wiki/similarity-matching#basics-of-similarity-matching). It’s also possible to manually add media to an item.
 
 # **Add a claim**
 
@@ -48,11 +48,11 @@ Once you’ve added a claim to the item, add a fact-check. Fact-checks are the c
 * Fact-check title—A brief overview of the fact-check, which will be displayed at the top of the report sent to tipline users.
 * Fact-check summary—Additional context on the fact-check.
 * Published article URL— If your organization published an article to fact-check the claim, you can reference the article in the published article URL field.
-* Language—The fact-check language is the language in which the fact-check has been written. On tiplines that support multiple languages, users will only be sent fact-checks written in their [tipline language](tipline-languages#h_cfd452384c).
+* Language—The fact-check language is the language in which the fact-check has been written. On tiplines that support multiple languages, users will only be sent fact-checks written in their [tipline language](https://github.com/meedan/check/wiki/languages#tipline-language).
 
 # **Publish a fact-check report**
 
-Now you’re ready to send a fact-check report to tipline users. Any tipline user who submitted a request with media containing the claim will receive the fact-check report. Learn more about [fact-check reports](fact-check-reports-guide#h_b949a53b68).
+Now you’re ready to send a fact-check report to tipline users. Any tipline user who submitted a request with media containing the claim will receive the fact-check report. Learn more about [fact-check reports](https://github.com/meedan/check/wiki/fact-check-reports-guide#editing-default-reports-settings).
 
 # **User Conversation history**
 

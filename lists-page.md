@@ -21,4 +21,4 @@ Use filters to narrow down your search. To filter items:
 5. Press **Done**.
 6. Click **Apply**.
 
-Learn more about [applying filters](filters#h_f664a2ced8).
+Learn more about [applying filters](https://github.com/meedan/check/wiki/filters#apply-filters-to-a-search).

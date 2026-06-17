@@ -1,8 +1,8 @@
 # UTM parameters
 
-1. [What is a UTM tracking code?](#h_f432ca4c5c)
-2. [Where can I find UTM tracking codes on Check?](#h_48e4629c60)
-3. [How to track the UTM Codes?](#h_77a940a11d)
+1. [What is a UTM tracking code?](#what-is-a-utm-tracking-code)
+2. [Where can I find UTM tracking codes on Check?](#where-can-i-find-utm-tracking-codes-on-check)
+3. [How to track the UTM Codes?](#how-to-track-the-utm-codes)
 
 ### What is a UTM tracking code?
 
@@ -14,7 +14,7 @@ Links for the Tipline, resources, and reports are automatically added to your UR
 
 UTM parameters enable you to track traffic from:
 
-1. **[Fact-check reports](fact-check-report)** - report links shared from the Tipline can be tracked to their destination. URLs added in the item’s report panel are automatically added to the report editor’s text box.
+1. **[Fact-check reports](https://github.com/meedan/check/wiki/fact-check-reports-guide)** - report links shared from the Tipline can be tracked to their destination. URLs added in the item’s report panel are automatically added to the report editor’s text box.
 
    Once the report is generated, the item’s details card will have UTM code at the end of the link: **utm\_source=check\_report**
 
@@ -22,13 +22,13 @@ UTM parameters enable you to track traffic from:
 
 **Note:** the UTM will not be displayed on the report's visual card.
 
-**2. [Resources](tipline-bot-settings#h_ebfb273af6)** - URLs from RSS feeds or articles added as resources enable you to see where they are shared. Either add resources manually or create RSS feeds.
+**2. [Resources](https://github.com/meedan/check/wiki/design-your-tipline#main-menu-and-resources)** - URLs from RSS feeds or articles added as resources enable you to see where they are shared. Either add resources manually or create RSS feeds.
 
 Once the resource is created, the item’s details card will have UTM code at the end of the link: **utm\_source=check\_resource**
 
 ![](images/utm-parameters-1.png)
 
-3. **[Content & Translation](tipline-bot-settings#h_231d1cf593)** - add URLs to your tipline messages and instructions to help identity which specific links get clicked on.
+3. **[Content & Translation](https://github.com/meedan/check/wiki/design-your-tipline#content-translation)** - add URLs to your tipline messages and instructions to help identity which specific links get clicked on.
 
 Once an URL is added to the menu messages, it will have UTM code at the end of the link: ***utm\_source=check\_resource***
 

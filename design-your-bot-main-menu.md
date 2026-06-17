@@ -1,6 +1,6 @@
 # Design your bot - Main Menu
 
-To get started, learn [here](design-your-tipline) how to access the tipline settings and apply the suggestions outlined in this article.
+To get started, learn [here](https://github.com/meedan/check/wiki/design-your-tipline) how to access the tipline settings and apply the suggestions outlined in this article.
 
 ## 1 - Submission Opt-in
 

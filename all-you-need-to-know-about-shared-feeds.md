@@ -2,18 +2,18 @@
 
 This article explains:
 
-1. [What is a Shared Feed](shared-feed#h_1b83447f80)
-2. [What are the benefits of using a Shared Feed?](shared-feed#h_0d264205c3)
-3. [How does the Shared Feed work?](shared-feed#h_202fe1b292)
+1. [What is a Shared Feed](https://github.com/meedan/check/wiki/all-you-need-to-know-about-shared-feeds#what-is-a-shared-feed)
+2. [What are the benefits of using a Shared Feed?](https://github.com/meedan/check/wiki/all-you-need-to-know-about-shared-feeds#what-are-the-benefits-of-the-shared-feed)
+3. [How does the Shared Feed work?](https://github.com/meedan/check/wiki/all-you-need-to-know-about-shared-feeds#how-does-the-shared-feed-work)
 
-   1. [What are custom lists?](shared-feed#h_9f75cc8227)
-   2. [Why use custom lists?](shared-feed#h_bce5768886)
-   3. [What’s the process for setting up custom lists?](shared-feed#h_de7ccb2fc5)
-4. [What can be shared on the Shared Feed?](shared-feed#h_8a42c6b5de)
-5. [Use case: Distribution](shared-feed#h_1f242d4d12)
-6. [Querying the shared feed](shared-feed#h_354168f91e)
-7. [Common questions about the Shared Feed](shared-feed#h_46e8c085b5)
-8. [Steps to share content on a Shared Feed](shared-feed#h_e241c32f5e)
+   1. [What are custom lists?](https://github.com/meedan/check/wiki/all-you-need-to-know-about-shared-feeds#what-are-custom-lists)
+   2. [Why use custom lists?](https://github.com/meedan/check/wiki/all-you-need-to-know-about-shared-feeds#why-use-custom-lists)
+   3. [What’s the process for setting up custom lists?](https://github.com/meedan/check/wiki/all-you-need-to-know-about-shared-feeds#whats-the-process-for-setting-up-custom-lists)
+4. [What can be shared on the Shared Feed?](https://github.com/meedan/check/wiki/all-you-need-to-know-about-shared-feeds#what-can-be-shared-on-the-shared-feed)
+5. [Use case: Distribution](https://github.com/meedan/check/wiki/all-you-need-to-know-about-shared-feeds#use-case-distribution)
+6. [Querying the shared feed](https://github.com/meedan/check/wiki/all-you-need-to-know-about-shared-feeds#querying-the-shared-feed)
+7. [Common questions about the Shared Feed](https://github.com/meedan/check/wiki/all-you-need-to-know-about-shared-feeds#common-questions-about-the-shared-feed)
+8. [Steps to share content on a Shared Feed](https://github.com/meedan/check/wiki/all-you-need-to-know-about-shared-feeds#steps-to-share-content-on-a-shared-feed)
 
 ## **What is a Shared Feed?**
 
@@ -50,7 +50,7 @@ These lists not only determine what data is shared but also control which conten
 
 ## **Why use custom lists?**
 
-Custom lists provide flexibility and granularity [using filters](filters#h_f664a2ced8), enabling partners to:
+Custom lists provide flexibility and granularity [using filters](https://github.com/meedan/check/wiki/filters#apply-filters-to-a-search), enabling partners to:
 
 * Focus on specific narratives or topics that are most relevant to their needs.
 * Share targeted data without revealing unnecessary details.
@@ -60,7 +60,7 @@ Custom lists provide flexibility and granularity [using filters](filters#h_f664a
 
 To create a custom list:
 
-* Define the criteria for content selection (e.g., specific [keywords or tags](tags#h_8428fa9fc9), start date, type of content shared, etc…).
+* Define the criteria for content selection (e.g., specific [keywords or tags](https://github.com/meedan/check/wiki/tags#automating-tags), start date, type of content shared, etc…).
 * Determine whether the list will be filled manually or automatically.
 * Configure the list settings to control what data is shared through that list.
 

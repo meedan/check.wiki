@@ -1,6 +1,6 @@
 # Security features
 
-Check offers several security features, such as login alerts and two-factor authentication, to help you add an extra layer of protection to your account. To learn more about the steps we take to keep Check safe, read [our approach to security](our-approach-to-security#h_f885f50c59).
+Check offers several security features, such as login alerts and two-factor authentication, to help you add an extra layer of protection to your account. To learn more about the steps we take to keep Check safe, read [our approach to security](https://github.com/meedan/check/wiki/our-approach-to-security#secure-browsing-https).
 
 # **Two-factor authentication**
 
@@ -15,6 +15,6 @@ To enable two-factor authentication in Check:
 
 # **Suspicious activity alerts**
 
-Check sends an alert when someone tries logging in from a device or location we don't recognize or when you failed 4 login attempts. If you don’t recognize a login attempt, we recommend you [change your password](account-page#h_d0db4081a2) immediately.
+Check sends an alert when someone tries logging in from a device or location we don't recognize or when you failed 4 login attempts. If you don’t recognize a login attempt, we recommend you [change your password](https://github.com/meedan/check/wiki/account-page#change-your-password) immediately.
 
-Suspicious activity alerts are enabled by default but can easily be configured in your [email notification settings](email-notification-settings#h_101bec66ad).
+Suspicious activity alerts are enabled by default but can easily be configured in your [email notification settings](https://github.com/meedan/check/wiki/email-notification-settings#disable-workflow-related-notifications).

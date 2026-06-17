@@ -2,7 +2,7 @@
 
 This article explains:
 
-* [How to access your workspace settings](#h_fcac47193c)
+* [How to access your workspace settings](#how-to-access-your-workspace-settings)
 
 # How to access your workspace settings
 

@@ -2,7 +2,7 @@
 
 ## (1). Create your Meta Business Manager
 
-❗**If you already have a business manager, [skip to verify your business](#h_21fb4dba5d).**
+❗**If you already have a business manager, [skip to verify your business](#2-verify-your-business-account).**
 
 Required:
 
@@ -55,7 +55,7 @@ Reasons for business verification request rejections include:
 * The name presented on the document you uploaded doesn't match the business name in your submission.
 
   + Go to Business settings and update the business's legal name exactly as it appears on your supporting document, or provide an accepted document that includes your business's legal name exactly as it appears in Business settings.
-* If you registered at the [news Page](#h_c9135c86a6) and your website fails to load, leads to an error message, or is not HTTPS-compliant.
+* If you registered at the [news Page](#1-create-your-meta-business-manager) and your website fails to load, leads to an error message, or is not HTTPS-compliant.
 
 ## **(3). Get a phone number**
 

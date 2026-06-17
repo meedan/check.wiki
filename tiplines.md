@@ -4,11 +4,11 @@
 
 Learn how to:
 
-* [Connect a tipline](tiplines#h_b3fb0cd49c)
-* [Configure the tipline menu, prompts, and responses](tiplines#h_81dc85bd29)
-* [Send newsletters](tiplines#h_57131f83e5)
-* [Pause the tipline](tiplines#h_2d644f9561)
-* [Disconnect the tipline](tiplines#h_60f7ba2bfb)
+* [Connect a tipline](https://github.com/meedan/check/wiki/tiplines#how-to-connect-a-tipline)
+* [Configure the tipline menu, prompts, and responses](https://github.com/meedan/check/wiki/tiplines#how-to-set-the-tipline-prompts-responses-and-menu)
+* [Send newsletters](https://github.com/meedan/check/wiki/tiplines#how-to-create-a-tipline-newsletter)
+* [Pause the tipline](https://github.com/meedan/check/wiki/tiplines#how-to-pause-the-tipline)
+* [Disconnect the tipline](https://github.com/meedan/check/wiki/tiplines#how-to-disconnect-a-tipline)
 
 ## How to connect a tipline
 
@@ -19,10 +19,10 @@ Check lets you communicate directly with your audience across various messaging 
 Click on any of the options below to dive into the connection steps!
 
 * [WhatsApp](https://docs.google.com/forms/d/e/1FAIpQLScVjcf9pxdB0laYcvaOqv1hqY0tDiLl6PTj49exZKlkkrhNXQ/viewform)
-* [Facebook Messenger](tiplines#h_3c312cd60e)
-* [Telegram](tiplines#h_337164f164)
-* [Viber](tiplines#h_ce2a0777ae)
-* [Line](tiplines#h_a4af16c0cb)
+* [Facebook Messenger](https://github.com/meedan/check/wiki/tiplines#facebook-messenger)
+* [Telegram](https://github.com/meedan/check/wiki/tiplines#telegram)
+* [Viber](https://github.com/meedan/check/wiki/tiplines#viber)
+* [Line](https://github.com/meedan/check/wiki/tiplines#line)
 
 ## Facebook Messenger
 

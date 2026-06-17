@@ -1,6 +1,6 @@
 # Our approach to security
 
-To learn more about the steps you can take to stay safe on Check, read about our [security features](security-features#h_33d48f07be).
+To learn more about the steps you can take to stay safe on Check, read about our [security features](https://github.com/meedan/check/wiki/security-features#two-factor-authentication).
 
 # **Secure browsing (HTTPS)**
 

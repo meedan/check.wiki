@@ -3,9 +3,9 @@
 Tags save time and make it easier to search for specific content.
 
 1. [Creating and adding tags](https://C)
-2. [Automating tags](tags#h_8428fa9fc9)
-3. [Editing tags](tags#h_f03c17a233)
-4. [Deleting tags](tags#h_731198a2a8)
+2. [Automating tags](https://github.com/meedan/check/wiki/tags#automating-tags)
+3. [Editing tags](https://github.com/meedan/check/wiki/tags#editing-tags)
+4. [Deleting tags](https://github.com/meedan/check/wiki/tags#deleting-tags)
 
 ## Creating and adding tags
 
@@ -37,7 +37,7 @@ To tag an item from its page:
 
 ### 1 - Using Tagger
 
-When a new item is created in a workspace (via the web interface or a tipline), [Tagger](tagger#h_c9e8389586) examines the text fields of the item and looks for similar items already in the workspace. It then applies the most common tag on similar items to the new item.
+When a new item is created in a workspace (via the web interface or a tipline), [Tagger](https://github.com/meedan/check/wiki/tagger#how-tagger-works) examines the text fields of the item and looks for similar items already in the workspace. It then applies the most common tag on similar items to the new item.
 
 Tags added by Tagger always start with ⚡so that they can be easily distinguished from tags added manually.
 

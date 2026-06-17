@@ -4,11 +4,11 @@ Both the tipline and articles dashboards, which will be described in greater det
 
 The default **date range** is for the past 30 days, but this can be adjusted to show only the past seven, 14, 30, 90, or 180 days or to show all data from the year up to the present date.
 
-For multilingual tiplines, **language** filters allow you to isolate data pertaining to any [supported language](languages#h_f6423db139) for greater analysis.
+For multilingual tiplines, **language** filters allow you to isolate data pertaining to any [supported language](https://github.com/meedan/check/wiki/languages#languages-available) for greater analysis.
 
 ## The tipline dashboard
 
-Located at the top of the tipline window, this dashboard allows you to access a detailed view of your tipline data, and you can use an additional customizable filter to sort by **platform** for any of the [supported messaging services](setup-your-tipline-bot#h_880e9a4f2c) your tipline uses.
+Located at the top of the tipline window, this dashboard allows you to access a detailed view of your tipline data, and you can use an additional customizable filter to sort by **platform** for any of the [supported messaging services](https://github.com/meedan/check/wiki/setup-your-tipline-bot#available-messaging-platforms) your tipline uses.
 
 From the tipline dashboard, you can review these metrics:
 
@@ -27,7 +27,7 @@ From the tipline dashboard, you can review these metrics:
 * **top requested media clusters:** visual clusters that highlight the most popular groupings of thematically similar user-submitted content.
 * **media received:** an index of tipline queries sorted by media type (text, link, audio file, image, or video).
 
-All [raw data](tipline-engagement-data#h_5f8386b43b) can be exported.
+All [raw data](https://github.com/meedan/check/wiki/tipline-engagement-data#what-type-of-information-is-available) can be exported.
 
 ## The articles dashboard
 

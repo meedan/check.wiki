@@ -13,7 +13,7 @@ To add a content warning to media:
 
 # **Automatically detect sensitive media and add a content warning**
 
-To automatically detect and flag sensitive media, use [Rules](rules#h_7e55c88b6e):
+To automatically detect and flag sensitive media, use [Rules](https://github.com/meedan/check/wiki/rules#create-a-rule):
 
 1. Navigate to the **Rules** settings page.
 2. Click **New Rule**.

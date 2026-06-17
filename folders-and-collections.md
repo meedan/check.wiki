@@ -2,24 +2,24 @@
 
 Folders and collections are a great way to structure your workspace, as well as saving time searching for items. Your Check workspace allows you to easily create folders and also group them in collections.
 
-**Note:** Folders are positioned below ‘All items’ as well as ‘[Tipline inbox](tipline-inbox)’ and ‘Imported reports’ special lists (when enabled).
+**Note:** Folders are positioned below ‘All items’ as well as ‘[Tipline inbox](https://github.com/meedan/check/wiki/tiplines)’ and ‘Imported reports’ special lists (when enabled).
 
 This article explains:
 
-* [Folders](#h_31a2b61b3c)
+* [Folders](#folders)
 
-  + [Creating and renaming new folders](#h_ec40ec27fc)
-  + [Folder sharing and privacy settings](#h_cd86e0e242)
-  + [Deleting folders](#h_5f17f6783b)
-  + [Creating new filters within folders](#h_c071e9f46e)
-  + [Editing filters in folders](#h_3a6a087bf8)
-  + [Adding folders to columns](#h_cce7374910)
-* [Collections](#h_083da7e489)
+  + [Creating and renaming new folders](#folders)
+  + [Folder sharing and privacy settings](#folder-privacy-settings)
+  + [Deleting folders](#deleting-folders)
+  + [Creating new filters within folders](#creating-new-filters-within-folders)
+  + [Editing filters in folders](#editing-filters-in-folders)
+  + [Adding folders to columns](#adding-folders-to-columns)
+* [Collections](#collections)
 
-  + [Creating collections](#h_d2913ed8a3)
-  + [Moving folders to collections](#h_65882fb6ae)
-  + [Renaming collections](#h_6bb225581c)
-  + [Deleting collections](#h_6510cb5e7c)
+  + [Creating collections](#creating-collections)
+  + [Moving folders to collections](#moving-folders-to-collections)
+  + [Renaming collections](#renaming-collections)
+  + [Deleting collections](#deleting-collections)
 
 # Folders
 
@@ -97,7 +97,7 @@ Select one or more filters to apply from the dropdown menu.
   + *Last submitted* - the date an item was last added to Check - this option is valuable when you expect duplicate items to be added to Check.
   + *Updated* - the last time the item was edited by a workspace member.
   + *Published* - The date at which the item’s report was published.
-* **Tag**: Select one or many tags. All [tags available on your workspace](workflow-settings#default-tag-settings) are listed here.
+* **Tag**: Select one or many tags. All [tags available on your workspace](https://github.com/meedan/check/wiki/workspace-settings) are listed here.
 * **Media type**: Select a media type. You can choose multiple media types from this filter. After selecting your preferred media, you can add more by clicking “+” to the right of the displayed filter.
 
 ![](images/folders-and-collections-12.png)
@@ -107,7 +107,7 @@ Select one or more filters to apply from the dropdown menu.
 * **Report Status:** Select one or multiple statuses that have been added to your workspace. When done, you can click “+” to add more filters.
 * **Language**: Select one or multiple languages. All detected languages across your workspace are listed.
 * **Assignment:** Select one or many user(s) assigned to items.
-* **Metadata:** Filter by any [metadata](metadata) available in your workspace. Depending on the type of metadata, a small form will display ad hoc options to specify the filter.
+* **Metadata:** Filter by any [metadata](https://github.com/meedan/check/wiki/annotation) available in your workspace. Depending on the type of metadata, a small form will display ad hoc options to specify the filter.
 
 After choosing the filters, click the play button to apply the filter (**1**), then “Save list” (**2**).
 

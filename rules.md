@@ -1,6 +1,6 @@
 # Rules
 
-Use rules to automate operations like banning tipline submitters and moving items to trash. Note that Rules aren’t used to automate tagging; learn more about automating tagging [here](#h_7e55c88b6e).
+Use rules to automate operations like banning tipline submitters and moving items to trash. Note that Rules aren’t used to automate tagging; learn more about automating tagging [here](#create-a-rule).
 
 ## **Create a rule**
 
@@ -17,7 +17,7 @@ Check offers many conditions. We’ve listed some here that may require addition
 
 * “Content contains one or more of the following keywords” refers to keywords in the claim.
 * “Extracted text contains keyword” identifies text extracted from media.
-* “Item has been detected as” identifies media flagged as containing a specific category of [sensitive content](manage-graphic-content#h_69b5f62833).
+* “Item has been detected as” identifies media flagged as containing a specific category of [sensitive content](https://github.com/meedan/check/wiki/manage-graphic-content#manually-add-a-content-warning-to-media).
 * “Item language is” refers to the language of an item’s fact-check.
 * “Item type is” refers to the type of media (photo, video, etc.) contained in an item.
 

@@ -1,6 +1,6 @@
 # Welcome to Check Wiki
 
-![Check logo](https://meedan.org/images/check_b.svg)
+![Check logo](https://checkmedia.org/images/logo/check.svg)
 
 ## What is Check?
 
